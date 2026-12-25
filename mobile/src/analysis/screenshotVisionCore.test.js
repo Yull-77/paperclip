@@ -1,0 +1,65 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const {analyzeScreenshotRaster}=require("./screenshotVisionCore");
+function raster(w,h,fn){const p=new Uint8Array(w*h*4);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const c=fn(x,y),o=(y*w+x)*4;p[o]=c[0];p[o+1]=c[1];p[o+2]=c[2];p[o+3]=255;}return p;}
+test("rejects invalid raster dimensions, types and buffer lengths",()=>{
+ assert.throws(()=>analyzeScreenshotRaster({pixels:new Uint8Array(4),width:0,height:1}),/positive integers/);
+ assert.throws(()=>analyzeScreenshotRaster({pixels:[0,0,0,255],width:1,height:1}),/8-bit RGBA/);
+ assert.throws(()=>analyzeScreenshotRaster({pixels:new Uint8Array(8),width:1,height:1}),/does not match/);
+});
+test("collects deterministic metrics from a flat raster",()=>{
+ const r=analyzeScreenshotRaster({pixels:raster(64,48,()=>[32,32,32]),width:64,height:48});
+ assert.equal(r.imageQuality.metrics.averageLuminance.value,32);
+ assert.equal(r.imageQuality.metrics.contrastP90P10.value,0);
+ assert.equal(r.imageQuality.metrics.edgeDensity.value,0);
+ assert.deepEqual(r.imageQuality.flags,["low_pixel_contrast","low_visible_edge_activity"]);
+});
+test("measures contrast without claiming readability",()=>{
+ const r=analyzeScreenshotRaster({pixels:raster(120,64,x=>x<60?[0,0,0]:[255,255,255]),width:120,height:64});
+ assert.equal(r.imageQuality.metrics.contrastP90P10.value,255);
+ assert.ok(r.imageQuality.metrics.edgeDensity.value>0);
+ assert.match(r.imageQuality.note,/не оценка читаемости/);
+});
+test("finds unconfirmed detail region and maps to source coordinates",()=>{
+ const r=analyzeScreenshotRaster({pixels:raster(256,256,(x,y)=>{
+   if(x>=64&&x<192&&y>=64&&y<192){const v=(x+y)%2?230:15;return[v,v,v];}
+   return[8,8,8];
+ }),width:256,height:256,sourceWidth:1024,sourceHeight:1024});
+ const region=r.regionCandidates.regions[0];
+ assert.equal(r.regionCandidates.status,"candidate_regions_found");
+ assert.ok(region);
+ assert.equal(region.status,"candidate_only");
+ assert.equal(region.value,"unclassified_visual_detail_region");
+ assert.equal(region.confidence,null);
+ assert.ok(region.coordinates.sourcePixels.x>=200&&region.coordinates.sourcePixels.x<=300);
+ assert.ok(region.coordinates.sourcePixels.width>=400);
+});
+test("never labels pixel candidates as chart/candles/OHLC or trade direction",()=>{
+ const r=analyzeScreenshotRaster({pixels:raster(256,160,(x,y)=>(x%16<2||y%18<2)?[240,240,240]:[12,12,12]),width:256,height:160});
+ assert.equal(r.recognition.status,"not_implemented");
+ assert.equal(r.recognition.chartRegion,"not_confirmed");
+ assert.equal(r.recognition.candles,null);
+ assert.equal(r.recognition.ohlc,null);
+ assert.equal(r.tradeSignals.status,"disabled");
+ assert.equal(r.tradeSignals.buy,null);
+ assert.equal(r.tradeSignals.sell,null);
+ for(const region of r.regionCandidates.regions){
+   assert.equal(region.classification,"unconfirmed_candidate");
+   assert.equal(region.status,"candidate_only");
+   assert.equal(region.confidence,null);
+ }
+});
+test("maps resized analysis coordinates back to the original image frame",()=>{
+ const r=analyzeScreenshotRaster({pixels:raster(200,100,(x,y)=>{
+  if(x>=50&&x<150&&y>=20&&y<80){const v=(x+y)%2?0:255;return[v,v,v];}
+  return[5,5,5];
+ }),width:200,height:100,sourceWidth:1200,sourceHeight:600});
+ const b=r.regionCandidates.regions[0].coordinates.sourcePixels;
+ assert.ok(b.x>=250&&b.x<450);
+ assert.ok(b.y>=100&&b.y<200);
+});
+test("caps the analysis sampling grid",()=>{
+ const r=analyzeScreenshotRaster({pixels:raster(540,360,()=>[100,110,120]),width:540,height:360,maxSampleSide:9999});
+ assert.ok(r.source.sampling.gridWidth<=512&&r.source.sampling.gridHeight<=512);
+ assert.equal(r.source.sampling.sampledPixelCount,r.source.sampling.gridWidth*r.source.sampling.gridHeight);
+});

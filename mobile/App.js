@@ -13,6 +13,8 @@ import {
 import * as ImagePicker from "expo-image-picker";
 
 import { buildScreenshotObservation, formatFileSize } from "./src/analysis/screenshotObservation";
+import { analyzeScreenshotRaster } from "./src/analysis/screenshotVisionCore";
+import { createScreenshotRaster } from "./src/analysis/screenshotVisionRuntime";
 import {
   loadSavedScreenshot,
   removeSavedScreenshot,
@@ -26,6 +28,37 @@ export default function App() {
   const [persistenceStatus, setPersistenceStatus] = useState(
     "Скриншот будет сохранён локально на этом устройстве."
   );
+  const [visionAnalysis, setVisionAnalysis] = useState(null);
+  const [visionStatus, setVisionStatus] = useState("Пиксельная оценка ещё не выполнялась.");
+  const [isVisionBusy, setIsVisionBusy] = useState(false);
+
+  const runVisionAnalysis = async (asset, shouldCommit = () => true) => {
+    if (!asset || typeof asset.uri !== "string" || !asset.uri) {
+      setVisionStatus("Нет изображения для пиксельной оценки.");
+      setVisionAnalysis(null);
+      return;
+    }
+    setIsVisionBusy(true);
+    setVisionStatus("Создаём уменьшенную копию и измеряем визуальные характеристики...");
+    try {
+      const raster = await createScreenshotRaster(asset.uri);
+      const report = analyzeScreenshotRaster({
+        pixels:raster.pixels,width:raster.width,height:raster.height,
+        sourceWidth:asset.width,sourceHeight:asset.height,
+      });
+      if (shouldCommit()) {
+        setVisionAnalysis(report);
+        setVisionStatus("Пиксельная оценка завершена. Области детализации пока не подтверждены как график.");
+      }
+    } catch (error) {
+      if (shouldCommit()) {
+        setVisionAnalysis(null);
+        setVisionStatus("Не удалось измерить пиксели изображения. Повтори проверку; исходный скриншот не изменён.");
+      }
+    } finally {
+      if (shouldCommit()) setIsVisionBusy(false);
+    }
+  };
 
   useEffect(() => {
     let isActive = true;
@@ -39,6 +72,7 @@ export default function App() {
           setChartImage(saved);
           setScreenshotObservation(buildScreenshotObservation(saved));
           setPersistenceStatus("Сохранённый скриншот восстановлен из памяти приложения.");
+          runVisionAnalysis(saved, () => isActive);
         } else {
           setPersistenceStatus("Сохранённого скриншота пока нет.");
         }
@@ -58,7 +92,7 @@ export default function App() {
   }, []);
 
   const chooseScreenshot = async () => {
-    if (isBusy || isRestoring) return;
+    if (isBusy || isRestoring || isVisionBusy) return;
     setIsBusy(true);
 
     try {
@@ -81,6 +115,7 @@ export default function App() {
         setPersistenceStatus(
           "Скриншот сохранён локально. Он восстановится после полного закрытия и повторного открытия приложения."
         );
+        await runVisionAnalysis(savedAsset);
       }
     } catch (error) {
       setPersistenceStatus(
@@ -106,6 +141,8 @@ export default function App() {
       const result = await removeSavedScreenshot();
       setChartImage(null);
       setScreenshotObservation(null);
+      setVisionAnalysis(null);
+      setVisionStatus("Пиксельная оценка ожидает новый скриншот.");
       setPersistenceStatus(
         result.dataCleared
           ? "Скриншот удалён из приложения и локального хранилища."
@@ -138,7 +175,7 @@ export default function App() {
             </Text>
           </View>
           <View style={styles.versionBadge}>
-            <Text style={styles.versionText}>v0.4.7</Text>
+            <Text style={styles.versionText}>v0.4.8</Text>
           </View>
         </View>
 
@@ -229,7 +266,7 @@ export default function App() {
             </View>
             <Text style={styles.observationNote}>{screenshotObservation.checks.resolutionNote}</Text>
             <Text style={styles.observationDisclaimer}>
-              Это проверка метаданных файла, а не оценка содержимого графика. Свечи, уровни и индикаторы пока не распознаются.
+              Метаданные описывают файл. Они не подтверждают содержимое графика.
             </Text>
             <Text style={styles.observationDisclaimer}>
               Точные OHLC, история тиков и скрытые значения индикаторов не содержатся в обычных метаданных скриншота.
@@ -237,8 +274,59 @@ export default function App() {
           </View>
         ) : null}
 
+        {chartImage ? (
+          <View style={styles.visionCard}>
+            <Text style={styles.visionTitle}>3. Первичное зрение изображения</Text>
+            <Text style={styles.visionStatus}>
+              {isVisionBusy ? "ВЫПОЛНЯЕТСЯ ПИКСЕЛЬНАЯ ОЦЕНКА" : visionStatus}
+            </Text>
+            {visionAnalysis ? (
+              <>
+                <View style={styles.visionMetricRow}>
+                  <Text style={styles.visionMetricLabel}>Контраст P90–P10</Text>
+                  <Text style={styles.visionMetricValue}>{visionAnalysis.imageQuality.metrics.contrastP90P10.value} / 255</Text>
+                </View>
+                <View style={styles.visionMetricRow}>
+                  <Text style={styles.visionMetricLabel}>Активность границ</Text>
+                  <Text style={styles.visionMetricValue}>{(visionAnalysis.imageQuality.metrics.edgeDensity.value * 100).toFixed(1)}%</Text>
+                </View>
+                <View style={styles.visionMetricRow}>
+                  <Text style={styles.visionMetricLabel}>Средняя яркость</Text>
+                  <Text style={styles.visionMetricValue}>{visionAnalysis.imageQuality.metrics.averageLuminance.value} / 255</Text>
+                </View>
+                <View style={styles.visionMetricRow}>
+                  <Text style={styles.visionMetricLabel}>Копия для анализа</Text>
+                  <Text style={styles.visionMetricValue}>{visionAnalysis.source.analysisWidth} × {visionAnalysis.source.analysisHeight} px</Text>
+                </View>
+                <Text style={styles.visionSubheading}>Кандидаты областей детализации: {visionAnalysis.regionCandidates.regions.length}</Text>
+                {visionAnalysis.regionCandidates.regions.slice(0,3).map(region => (
+                  <View key={region.id} style={styles.visionRegion}>
+                    <Text style={styles.visionRegionTitle}>{region.id} · НЕ ПОДТВЕРЖДЕНО</Text>
+                    <Text style={styles.visionRegionText}>
+                      X {region.coordinates.sourcePixels.x}, Y {region.coordinates.sourcePixels.y}
+                      {" · "} {region.coordinates.sourcePixels.width} × {region.coordinates.sourcePixels.height} px
+                    </Text>
+                  </View>
+                ))}
+                <Text style={styles.visionDisclaimer}>
+                  Это измерения пикселей и поиск участков с визуальной детализацией. Они не распознают график, свечи, OHLC, шкалы, подписи или индикаторы.
+                </Text>
+              </>
+            ) : (
+              <Text style={styles.visionDisclaimer}>
+                Пиксельные метрики пока недоступны. Исходное изображение сохранено; распознавание графика не заявляется.
+              </Text>
+            )}
+            {!isVisionBusy ? (
+              <Pressable onPress={() => runVisionAnalysis(chartImage)} style={styles.visionRetryButton} accessibilityRole="button">
+                <Text style={styles.visionRetryText}>Повторить пиксельную оценку</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
+
         <View style={styles.sectionHeading}>
-          <Text style={styles.sectionTitle}>3. Аналитические ядра</Text>
+          <Text style={styles.sectionTitle}>4. Аналитические ядра</Text>
           <Text style={styles.sectionHint}>РАЗДЕЛЬНАЯ РАБОТА</Text>
         </View>
 
@@ -269,7 +357,7 @@ export default function App() {
         </View>
 
         <View style={styles.sectionHeading}>
-          <Text style={styles.sectionTitle}>4. Итоговое решение</Text>
+          <Text style={styles.sectionTitle}>5. Итоговое решение</Text>
           <Text style={styles.sectionHint}>ОБЩЕЕ ЯДРО</Text>
         </View>
 
@@ -284,7 +372,7 @@ export default function App() {
         </View>
 
         <Text style={styles.footer}>
-          Binary Intelligence · v0.4.7 · 26.12.2026
+          Binary Intelligence · v0.4.8 · 26.12.2026
         </Text>
       </ScrollView>
     </SafeAreaView>
@@ -501,6 +589,19 @@ const styles = StyleSheet.create({
     lineHeight: 17,
     marginTop: 9,
   },
+  visionCard: { backgroundColor: "#101D2D", borderColor: "#345044", borderWidth: 1, borderRadius: 16, padding: 16, marginBottom: 22 },
+  visionTitle: { color: "#E8EEF6", fontSize: 15, fontWeight: "800", marginBottom: 10 },
+  visionStatus: { color: "#79DDB8", fontSize: 11, lineHeight: 17, fontWeight: "700", marginBottom: 9 },
+  visionMetricRow: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 7, borderBottomColor: "#26364A", borderBottomWidth: 1 },
+  visionMetricLabel: { color: "#91A0B4", fontSize: 11, flex: 1, marginRight: 8 },
+  visionMetricValue: { color: "#EAF2F7", fontSize: 11, fontWeight: "700", textAlign: "right" },
+  visionSubheading: { color: "#E8EEF6", fontSize: 12, fontWeight: "800", marginTop: 13, marginBottom: 6 },
+  visionRegion: { backgroundColor: "#0C1826", borderColor: "#2D4052", borderWidth: 1, borderRadius: 9, padding: 9, marginTop: 6 },
+  visionRegionTitle: { color: "#E9BE72", fontSize: 10, fontWeight: "800" },
+  visionRegionText: { color: "#A0ADBE", fontSize: 10, marginTop: 4 },
+  visionDisclaimer: { color: "#91A0B4", fontSize: 11, lineHeight: 17, marginTop: 11 },
+  visionRetryButton: { alignSelf: "flex-start", borderColor: "#42536A", borderWidth: 1, borderRadius: 9, paddingHorizontal: 12, paddingVertical: 8, marginTop: 11 },
+  visionRetryText: { color: "#B8C4D3", fontSize: 10, fontWeight: "700" },
   engineCard: {
     backgroundColor: "#101D2D",
     borderColor: "#26364A",

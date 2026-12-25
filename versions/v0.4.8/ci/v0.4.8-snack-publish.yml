@@ -1,0 +1,85 @@
+name: Publish Binary Intelligence v0.4.8 Screenshot Vision pixel foundation
+
+on:
+  push:
+    branches:
+      - candidate/v0.4.8-screenshot-vision-pixel-foundation
+    paths:
+      - "mobile/App.js"
+      - "mobile/app.json"
+      - "mobile/package.json"
+      - "mobile/src/analysis/**"
+      - "mobile/src/storage/**"
+      - ".github/workflows/v0.4.8-snack-publish.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: binary-intelligence-v048-snack
+  cancel-in-progress: false
+jobs:
+  publish-snack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.1"
+      - name: Install Snack SDK
+        run: npm install --no-save --no-audit --no-fund snack-sdk@latest
+      - name: Validate SDK 58 dependencies and publish
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          import { Snack } from 'snack-sdk';
+          const read = (path) => readFileSync(path, 'utf8');
+          const pkg = JSON.parse(read('mobile/package.json'));
+          const expo = JSON.parse(read('mobile/app.json')).expo;
+          if (pkg.version !== '0.4.8' || expo.version !== '0.4.8' || expo.ios?.buildNumber !== '14') throw new Error('Version/build mismatch.');
+          if (pkg.dependencies['expo-file-system']) throw new Error('FileSystem must be absent.');
+          const expected = {
+            'expo-image-picker': '58.0.10',
+            'expo-image-manipulator': '58.0.16',
+            '@react-native-async-storage/async-storage': '2.2.0',
+            '@shopify/react-native-skia': '2.14.0',
+          };
+          for (const [name, version] of Object.entries(expected)) {
+            const actual = pkg.dependencies[name];
+            if (typeof actual !== 'string' || actual.replace(/^[~^]/, '') !== version) throw new Error('Manifest mismatch: ' + name);
+          }
+          const files = {
+            'App.js': { type: 'CODE', contents: read('mobile/App.js') },
+            'src/analysis/screenshotObservation.js': { type: 'CODE', contents: read('mobile/src/analysis/screenshotObservation.js') },
+            'src/analysis/screenshotVisionCore.js': { type: 'CODE', contents: read('mobile/src/analysis/screenshotVisionCore.js') },
+            'src/analysis/screenshotVisionRuntime.js': { type: 'CODE', contents: read('mobile/src/analysis/screenshotVisionRuntime.js') },
+            'src/storage/screenshotStorage.js': { type: 'CODE', contents: read('mobile/src/storage/screenshotStorage.js') },
+            'src/storage/screenshotBase64StorageCore.js': { type: 'CODE', contents: read('mobile/src/storage/screenshotBase64StorageCore.js') },
+          };
+          const sources = Object.values(files).map(file => file.contents);
+          if (sources.some(s => /expo-file-system/i.test(s))) throw new Error('FileSystem import detected.');
+          const runtime = files['src/analysis/screenshotVisionRuntime.js'].contents;
+          const vision = files['src/analysis/screenshotVisionCore.js'].contents;
+          const app = files['App.js'].contents;
+          if (!runtime.includes('ImageManipulator.manipulate') || !runtime.includes('readPixels') || !runtime.includes('Skia.Image.MakeImageFromEncoded')) throw new Error('Pixel runtime incomplete.');
+          if (!vision.includes('candidate_only') || !vision.includes('chartRegion:"not_confirmed"') || !vision.includes('tradeSignals')) throw new Error('Vision output must remain unconfirmed and signal-disabled.');
+          if (!app.includes('analyzeScreenshotRaster') || !app.includes('createScreenshotRaster')) throw new Error('App is not wired to Screenshot Vision.');
+          const depsIn = Object.fromEntries(Object.entries(expected).map(([n,v]) => [n,{version:v}]));
+          const preflight = new Snack({name:'Binary Intelligence v0.4.8 preflight',description:'Pixel metrics and unconfirmed detail candidates only.',sdkVersion:'58.0.0',files,dependencies:depsIn});
+          console.log('SNACK_RESOLUTION_STAGE=started');
+          const state = await preflight.getStateAsync();
+          const deps = state.dependencies || {};
+          if (Object.keys(state.missingDependencies || {}).length) throw new Error('Missing peer dependencies: '+JSON.stringify(state.missingDependencies));
+          for (const [name,version] of Object.entries(expected)) if (!deps[name] || deps[name].version !== version || deps[name].error) throw new Error('Invalid Snack dependency state: '+name);
+          if (!deps['expo-image-picker'].handle) throw new Error('ImagePicker external handle missing.');
+          for (const name of ['expo-image-manipulator','@react-native-async-storage/async-storage','@shopify/react-native-skia']) if (deps[name].handle) throw new Error('Expected SDK58 runtime module: '+name);
+          if (deps['expo-file-system']) throw new Error('FileSystem appeared unexpectedly.');
+          console.log('SNACK_RESOLUTION_STAGE=complete');
+          const snack = new Snack({name:'Binary Intelligence v0.4.8 — Screenshot Vision pixel foundation',description:'Stage 3.1 pixel metrics and unconfirmed visual-detail candidates. No chart/candle/OHLC recognition, no engines or signals.',sdkVersion:'58.0.0',files,dependencies:deps});
+          const saved = await snack.saveAsync({ignoreUser:true});
+          if (!saved?.id || !saved?.url) throw new Error('Snack save did not return a URL.');
+          const url = 'https://snack.expo.dev/' + saved.id;
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# Binary Intelligence v0.4.8 Snack\n\n**Snack:** '+url+'\n**Vision:** bounded RGBA metrics and unconfirmed detail candidates.\n**Physical device:** still requires validation.\n');
+          console.log('EXPO_SNACK_URL='+url);
+          console.log('EXPO_SNACK_ID='+saved.id);
+          NODE

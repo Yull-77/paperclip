@@ -1,3 +1,17 @@
+## v0.4.8 — 2026-12-26 — Stage 3.1 Screenshot Vision pixel foundation
+
+Status: separate candidate; not promoted to main.
+
+- Base branch: candidate/v0.4.7-asyncstorage-base64-screenshot; base commit: 1b2107ad62a09410119590cb42f8fd9d37a2586a.
+- App/package version 0.4.8; iOS build 14; Expo SDK 58.
+- Adds bounded 1024 × 1024 max analysis copy using Expo ImageManipulator and RGBA pixel decode through Skia.
+- Measures average luminance, luminance spread, P90–P10 contrast and edge density.
+- Finds connected areas with local texture/edge activity, maps them to original-image coordinates, labels them unconfirmed candidate-only with confidence null.
+- Chart/candle/OHLC/scale/label/indicator/instrument/timeframe recognition remains unimplemented.
+- Original image and Stage 2 storage remain unchanged; pixel buffers are transient.
+- Trade fields stay disabled; both analytical engines remain disconnected.
+- Automated tests, Expo export, Snack publication and physical-device pixel-decoding tests pending.
+
 ## v0.4.7 — 2026-12-26 — AsyncStorage Base64 screenshot persistence
 
 Status: separate candidate; not promoted to main.

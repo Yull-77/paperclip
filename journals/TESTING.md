@@ -1,3 +1,32 @@
+## TEST-0018 — v0.4.8 Stage 3.1 Screenshot Vision pixel foundation
+
+**Date:** 2026-12-26  
+**Branch:** candidate/v0.4.8-screenshot-vision-pixel-foundation  
+**Base commit:** 1b2107ad62a09410119590cb42f8fd9d37a2586a
+
+### Automated tests
+- [ ] Vision core unit tests pass.
+- [ ] Full mobile suite passes.
+- [ ] Expo iOS JavaScript export passes.
+- [ ] Snack dependency-state validation and publication pass.
+
+### Physical iPhone / Expo Go
+- [ ] v0.4.8 opens without module errors.
+- [ ] Known chart screenshot passes ImageManipulator and Skia pixel decoding.
+- [ ] Pixel metrics render.
+- [ ] Candidate boxes are inspected against the real chart boundaries, while remaining candidate-only.
+- [ ] A non-chart photograph is not labeled as a chart.
+- [ ] The previous 2268 × 4032 source image completes bounded decode without memory failure.
+- [ ] Stage 2 save/restore/replace/clear behavior remains unchanged.
+
+### Semantic boundaries
+- [ ] No chart/candle/OHLC/scale/label/indicator/instrument/timeframe output is fabricated.
+- [ ] No BUY/SELL/WAIT fields are enabled.
+- [ ] Neither analytical engine is imported or modified.
+- [ ] No screenshot pixels are stored in GitHub or uploaded to a remote service.
+
+Pure tests cover deterministic math only. They do not establish native Skia decoding or recognition usefulness on a physical iPhone.
+
 ## TEST-0017 — v0.4.7 deletion persists after full Expo Go restart
 
 **Date:** 2026-12-26  

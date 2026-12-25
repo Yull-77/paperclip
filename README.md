@@ -9,7 +9,7 @@ The app is being developed incrementally. The two engines must remain independen
 
 ## Current status
 
-- Latest application candidate: **v0.4.7** — AsyncStorage Base64 screenshot persistence.
+- Latest application candidate: **v0.4.8** — Stage 3.1 Screenshot Vision pixel foundation (based on v0.4.7 persistence).
 - Candidate branch: candidate/v0.4.7-asyncstorage-base64-screenshot.
 - Baseline: candidate/v0.4.6-snack-preloaded-dependency-manifest at 2d946ee117b25a8fb3e7da5c900dd5f98e13cbea.
 - v0.4.5 and v0.4.6 are preserved; the user reproduced Unable to resolve module expo-file-system.js on iPhone in both.
@@ -18,7 +18,7 @@ The app is being developed incrementally. The two engines must remain independen
 - Expo Snack: https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ (dependency validation/publication passed).
 - Physical iPhone runtime and persistence: pending.
 - main remains unchanged; user approval is required for promotion.
-- Screenshot recognition, both engine integrations, combined decisions, and BUY / SELL / WAIT outputs are not implemented.
+- Full chart/candle/scale/label/indicator recognition, both engine integrations, combined decisions, and BUY / SELL / WAIT outputs are not implemented.
 
 ## Start here
 

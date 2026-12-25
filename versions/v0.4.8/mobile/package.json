@@ -1,0 +1,21 @@
+{
+  "name": "binary-intelligence-mobile",
+  "version": "0.4.8",
+  "private": true,
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "test": "node --test src/analysis/screenshotObservation.test.js src/storage/screenshotStorageUtils.test.js src/storage/screenshotStorageCore.test.js src/storage/analysisHistoryStorageCore.test.js src/storage/screenshotBase64StorageCore.test.js src/analysis/screenshotVisionCore.test.js"
+  },
+  "dependencies": {
+    "expo": "~58.0.0",
+    "expo-image-picker": "~58.0.10",
+    "react": "19.3.0",
+    "react-native": "0.88.0",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo-image-manipulator": "~58.0.16",
+    "@shopify/react-native-skia": "2.14.0"
+  },
+  "description": "Binary Intelligence v0.4.8 — initial local pixel-measurement and visual-detail candidate stage."
+}

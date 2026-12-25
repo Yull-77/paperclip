@@ -1,3 +1,24 @@
+## 2026-12-26 — Screenshot Vision feasibility and initial pixel pipeline
+
+Question: add local image-content inspection in Expo Go SDK58 without repeating module-resolution failures or sending screenshots to a remote service?
+
+Evidence:
+- Expo SDK58 ImageManipulator is included in Expo Go. Its bounded decode maxWidth/maxHeight downscales while decoding, and ImageRef.saveAsync({base64:true}) provides a reduced analysis copy.
+- Expo SDK58 React Native Skia is included in Expo Go and exposes image decode and RGBA readPixels.
+- Expo SDK58 Snack bundled module manifest lists expo-image-manipulator@~58.0.16 and @shopify/react-native-skia@2.14.0.
+
+v0.4.8 design:
+- Preserve original screenshot storage exactly; create a separate in-memory analysis copy with maximum dimension 1024.
+- Compute deterministic luminance/contrast/edge metrics.
+- Extract connected regions of local pixel activity only; candidates keep source-pixel coordinates, source and null confidence.
+- Never label regions as chart, candle, level, label or indicator without later recognition/validation.
+- No remote AI or image upload.
+
+Limitations:
+- Pixel metrics are not a chart detector or readability model.
+- Photographs and app UI can create similar local detail.
+- Native iPhone decoding, candidate usefulness and memory/latency require physical verification.
+
 # Research journal
 
 Append-only record of research questions, evidence, assumptions, and conclusions.

@@ -3,7 +3,20 @@
 Last updated: 2026-12-26  
 Repository: `Yull-77/Binary-Intelligence` (private)
 
-## Current candidate — v0.4.7 AsyncStorage Base64 screenshot storage
+## Current candidate — v0.4.8 Screenshot Vision pixel foundation
+
+- Candidate branch: candidate/v0.4.8-screenshot-vision-pixel-foundation
+- Base branch: candidate/v0.4.7-asyncstorage-base64-screenshot
+- Base commit: 1b2107ad62a09410119590cb42f8fd9d37a2586a
+- App/package version: 0.4.8; iOS build 14; Expo SDK 58.
+- Plan: journal 5100, Stage 3 — Screenshot Vision Engine.
+- Increment 3.1: bounded pixel decode (1024 × 1024 max), pixel metrics and unconfirmed visual-detail candidates.
+- No chart classification, candle/OHLC, price/time scales, labels, indicators, instrument/timeframe inference, engine integration or signals.
+- Original screenshot and Stage 2 persistence are unchanged; pixel buffers are transient in memory.
+- Automated tests, iOS export, Snack publication and physical iPhone pixel decode: pending.
+
+## Preserved v0.4.7 Stage 2 candidate
+
 
 - Candidate branch: candidate/v0.4.7-asyncstorage-base64-screenshot
 - Baseline branch: candidate/v0.4.6-snack-preloaded-dependency-manifest
@@ -98,3 +111,9 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 ## 2026-12-26 Stage 2 completion addendum
 
 Physical-device deletion test passed: app confirmed local removal; after full Expo Go close/reopen it showed «Сохранённого скриншота пока нет» and no image returned. TEST-0017 and versions/v0.4.7/VERIFICATION.md record the evidence. The prepared local analysis-history scaffold and its automated tests are present. Primary Stage 2 acceptance is complete on candidate v0.4.7; app remains unpromoted.
+
+## Journal 5100 progress update
+
+- Stage 2 primary acceptance: complete on v0.4.7 candidate.
+- Stage 3.1 pixel foundation: implemented on v0.4.8 candidate; CI and device validation pending.
+- Full Stage 3 (candles, scales, labels, visible indicators and structured recognition) is not complete.

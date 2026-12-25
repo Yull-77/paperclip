@@ -57,3 +57,11 @@ Snack projects can be opened by people who obtain the link. Do not publish crede
 **Status:** Adopted for v0.3.3 candidate only
 
 The repository may produce an unsigned iOS IPA on a GitHub-hosted macOS/Xcode runner. The user signs and installs that IPA locally through Sideloadly with their own Apple ID. No Apple password, certificate, or provisioning profile is collected or stored in the repository. This does not remove Apple's free Personal Team limits (including seven-day profile validity and a three-app limit). The IPA must not be described as directly installable by tapping it on the iPhone.
+
+
+## DEC-0009 — Screenshot Vision starts with bounded local pixel metrics, not chart classification
+
+**Date:** 2026-12-26  
+**Status:** Adopted for v0.4.8 Stage 3.1 candidate; pending device verification.
+
+Use a reduced local analysis copy and deterministic RGBA metrics. Connected regions remain unconfirmed visual-detail candidates with source coordinates and null confidence. This is not chart recognition. The original screenshot remains local and unchanged. Further candle/scale/label/indicator recognition must arrive in separate increments. No engine outputs or trade signals are allowed from this initial pixel layer.

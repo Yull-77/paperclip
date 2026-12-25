@@ -1,49 +1,35 @@
 # Binary Intelligence — mobile app
 
-Candidate version: **v0.4.7**  
+Candidate version: **v0.4.8**  
 Framework: **Expo SDK 58 / React Native 0.88**  
 Target: **iPhone / iOS**  
 Bundle identifier: com.yull77.binaryintelligence
 
-## Current scope
+## Stage 3.1 — initial Screenshot Vision pixel foundation
 
-- Select one chart screenshot from the device photo library.
-- Request a JPEG Base64 representation from Expo ImagePicker at maximum quality, without crop.
-- Keep the JPEG Base64 data and a versioned metadata record in local AsyncStorage.
-- Restore the screenshot after the app is reopened.
-- Replace the previous screenshot through a two-slot write: stage and verify the new record, switch the active pointer, then clean the inactive slot.
-- If staging or active-pointer switching fails, preserve or restore the previous active screenshot.
-- Clear the active reference and both local screenshot slots.
-- Display image metadata only; chart recognition is not implemented.
-- Keep Binary Indicator Lab and Интеллект700 separate and disconnected.
-- Keep BUY / SELL / WAIT disabled.
+- Creates a separate downsampled analysis copy (maximum 1024 × 1024) using Expo ImageManipulator.
+- Decodes the bounded copy to RGBA pixels using React Native Skia.
+- Measures sampled luminance, luminance spread, P90–P10 contrast and edge density.
+- Finds connected areas with elevated local texture/edge activity.
+- Maps candidate-region rectangles back to original screenshot coordinates.
+- Reports candidates only as unconfirmed_candidate/candidate_only; no chart classification or confidence score is assigned.
+- Explicitly leaves chart region, candles, bodies/wicks, OHLC, price/time scales, grid lines, labels, indicators, instrument and timeframe unavailable.
+- Keeps trade signal fields disabled/null.
 
-## Local data handling
+The original screenshot stored by v0.4.7 is not modified. The reduced raster exists only in memory during analysis; pixel arrays are not persisted or uploaded.
 
-Screenshot data remains in the device's app-local AsyncStorage. The app does not upload screenshots, use cloud sync or send images to analytics/AI services. The stored image is JPEG Base64; Base64 adds roughly one-third to the encoded payload length and can increase memory use for large images. If a storage write fails, the previous active screenshot is intended to remain available.
+## Dependencies
+- expo-image-picker@58.0.10
+- expo-image-manipulator@58.0.16
+- @react-native-async-storage/async-storage@2.2.0
+- @shopify/react-native-skia@2.14.0
 
-The analysis-history storage scaffold remains separate and does not yet receive analysis records.
+ImageManipulator uses bounded decode options to avoid decoding the full original-resolution image for analysis. The original asset is unchanged.
 
-## Expo Snack dependencies
-
-- expo-image-picker@58.0.10 — externally bundled by Snackager.
-- @react-native-async-storage/async-storage@2.2.0 — provided by the SDK 58 Snack runtime.
-- expo-file-system — not used or declared by the v0.4.7 app.
-
-The publish workflow verifies the dependency state and checks that the app storage adapter contains no FileSystem import. Published v0.4.7 Snack: https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ. Mobile CI passed (29 tests, iOS export 606 modules). Snack publication is not proof of physical-device runtime or persistence.
+## Not implemented
+Confirmed chart-area detection; candle/body/wick or OHLC extraction; price/time scale or tick-label OCR; indicator names/values; instrument/timeframe inference; market structure; either analytical engine; trading signals; network upload/cloud sync/remote AI.
 
 ## Checks
+Run npm test and npx expo export --platform ios. Native Skia pixel decoding and memory behavior still require physical iPhone verification.
 
-Run npm test. The suite includes the prior metadata/history/storage-core tests plus nine Base64 persistence tests using a deterministic in-memory adapter. These tests do not replace actual iPhone testing.
-
-## Not implemented in v0.4.7
-
-- OCR/computer vision or candle/level recognition.
-- Binary Indicator Lab integration.
-- Интеллект700 integration.
-- Trading signals or combined decision logic.
-- Market-data feeds, server upload or multi-device history.
-
-## Version rule
-
-Do not overwrite files under ../versions/. Every code iteration receives a new version and immutable snapshot. Candidate work stays off main until the user explicitly approves promotion.
+Version snapshots are immutable. Candidate only; no main promotion without user approval.

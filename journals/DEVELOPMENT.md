@@ -1,3 +1,28 @@
+## 2026-12-26 — v0.4.8 Stage 3.1 Screenshot Vision pixel foundation
+
+**Branch:** candidate/v0.4.8-screenshot-vision-pixel-foundation  
+**Base:** candidate/v0.4.7-asyncstorage-base64-screenshot at 1b2107ad62a09410119590cb42f8fd9d37a2586a.  
+**Scope:** first independent Screenshot Vision increment, before candle recognition or engine integration.
+
+Research:
+- Re-read agents.md and journal 5100 Stage 3.
+- Expo SDK58 ImageManipulator is included in Expo Go and supports maxWidth/maxHeight bounded decode plus Base64 save.
+- Expo SDK58 React Native Skia is included in Expo Go and exposes image decode and RGBA readPixels.
+- Snack SDK58 bundled module manifest lists expo-image-manipulator ~58.0.16 and @shopify/react-native-skia 2.14.0.
+
+Implementation:
+- Bounded analysis copy (1024 × 1024 max); original saved screenshot is not modified.
+- RGBA pixel decode; measured luminance, contrast, luminance spread and edge density.
+- Connected areas with local texture/edge activity, mapped to source screenshot coordinates.
+- Each area explicitly unconfirmed/candidate_only, source retained, confidence null.
+- Chart/candle/OHLC/scales/labels/indicators/instrument/timeframe remain unavailable; trade signal fields disabled.
+- Pure core tests cover invalid buffers, flat/contrast rasters, candidate regions, coordinate mapping, sample cap and non-classification.
+- New immutable v0.4.8 snapshot; app/package version 0.4.8, iOS build 14.
+
+Verification at initial code commit:
+- Pure core tests, full mobile tests, iOS export, Snack publication and physical iPhone pixel decode: pending.
+- No engine integration, signal logic, remote image transfer or chart-recognition claims.
+
 ## 2026-12-26 — v0.4.7 deletion after full Expo Go restart; Stage 2 acceptance
 
 **Branch:** candidate/v0.4.7-asyncstorage-base64-screenshot  
