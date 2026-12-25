@@ -1,0 +1,43 @@
+name: Binary Intelligence v0.3.2 Expo Go preview CI
+
+on:
+  push:
+    branches:
+      - candidate/v0.3.2-expo-go-preview-fix
+    paths:
+      - "mobile/**"
+      - "versions/v0.3.2/**"
+      - ".github/workflows/v0.3.2-expo-go-preview-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: binary-intelligence-v032-preview
+  cancel-in-progress: false
+
+jobs:
+  validate-ios-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out v0.3.2 preview candidate
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        working-directory: mobile
+        run: npm install --no-audit --no-fund
+
+      - name: Run unit tests
+        working-directory: mobile
+        run: npm test
+
+      - name: Export iOS JavaScript bundle
+        working-directory: mobile
+        run: npx expo export --platform ios --output-dir dist-ios
