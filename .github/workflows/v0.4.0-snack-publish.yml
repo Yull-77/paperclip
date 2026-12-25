@@ -1,0 +1,126 @@
+name: Publish Binary Intelligence v0.4.0 to Expo Snack
+
+on:
+  push:
+    branches:
+      - candidate/v0.4.0-persistent-screenshot
+    paths:
+      - "mobile/App.js"
+      - "mobile/package.json"
+      - "mobile/src/analysis/**"
+      - "mobile/src/storage/**"
+      - ".github/workflows/v0.4.0-snack-publish.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: binary-intelligence-v040-snack
+  cancel-in-progress: false
+
+jobs:
+  publish-snack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out v0.4.0 candidate
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.1"
+
+      - name: Install Snack SDK
+        run: npm install --no-save --no-audit --no-fund snack-sdk@latest
+
+      - name: Publish source with explicit Expo Go dependencies
+        env:
+          GITHUB_STEP_SUMMARY: \${{ github.step_summary }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          import { Snack } from 'snack-sdk';
+
+          const read = (path) => readFileSync(path, 'utf8');
+          const packageJson = JSON.parse(read('mobile/package.json'));
+
+          if (packageJson.version !== '0.4.0') {
+            throw new Error('Expected mobile package version 0.4.0.');
+          }
+
+          const files = {
+            'App.js': { type: 'CODE', contents: read('mobile/App.js') },
+            'src/analysis/screenshotObservation.js': {
+              type: 'CODE',
+              contents: read('mobile/src/analysis/screenshotObservation.js'),
+            },
+            'src/storage/screenshotStorage.js': {
+              type: 'CODE',
+              contents: read('mobile/src/storage/screenshotStorage.js'),
+            },
+            'src/storage/screenshotStorageUtils.js': {
+              type: 'CODE',
+              contents: read('mobile/src/storage/screenshotStorageUtils.js'),
+            },
+            'src/storage/screenshotStorageCore.js': {
+              type: 'CODE',
+              contents: read('mobile/src/storage/screenshotStorageCore.js'),
+            },
+          };
+
+          const appCode = files['App.js'].contents;
+          for (const required of [
+            'loadSavedScreenshot',
+            'saveScreenshot',
+            'removeSavedScreenshot',
+            'persistenceStatus',
+          ]) {
+            if (!appCode.includes(required)) {
+              throw new Error('App.js is missing persistence integration: ' + required);
+            }
+          }
+
+          const snack = new Snack({
+            name: 'Binary Intelligence v0.4.0 — local screenshot persistence',
+            description: 'Expo Go candidate. Screenshots stay in app-private device storage. No cloud upload, no chart recognition, no connected engines or trading signals.',
+            sdkVersion: '58.0.0',
+            files,
+            dependencies: {
+              'expo-image-picker': { version: packageJson.dependencies['expo-image-picker'] },
+              'expo-file-system': { version: packageJson.dependencies['expo-file-system'] },
+              '@react-native-async-storage/async-storage': {
+                version: packageJson.dependencies['@react-native-async-storage/async-storage'],
+              },
+            },
+          });
+
+          console.log('PUBLISH_STAGE=before_saveAsync');
+          const saved = await snack.saveAsync({ ignoreUser: true });
+          console.log('PUBLISH_STAGE=after_saveAsync');
+
+          if (!saved?.id || !saved?.url) {
+            throw new Error('Snack save did not return both an id and a URL.');
+          }
+
+          const url = 'https://snack.expo.dev/' + saved.id;
+          const summary = [
+            '# Binary Intelligence v0.4.0 Expo Snack',
+            '',
+            '**Snack URL:** ' + url,
+            '**Expo SDK:** 58.0.0',
+            '**Persistent dependencies:** expo-file-system ' +
+              packageJson.dependencies['expo-file-system'] +
+              '; AsyncStorage ' +
+              packageJson.dependencies['@react-native-async-storage/async-storage'],
+            '**Storage:** app-private local Documents directory + local AsyncStorage metadata.',
+            '**Privacy:** no upload of user screenshots from this workflow.',
+            '',
+            'Snack save confirms source publication only. Runtime dependency resolution, image-picker behavior, persistence after force-close/reopen, replacement and deletion still require physical iPhone verification.',
+          ].join('\n') + '\n';
+
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+          console.log('EXPO_SNACK_URL=' + url);
+          console.log('EXPO_SNACK_ID=' + saved.id);
+          NODE
