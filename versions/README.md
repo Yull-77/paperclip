@@ -14,6 +14,7 @@ Version snapshots:
 - `versions/v0.3.3/` — initial standalone iPhone IPA candidate; native Xcode build failed and remains preserved.
 - `versions/v0.3.4/` — Swift module scanning workaround candidate; build failed because the wrong nested workspace was selected.
 - `versions/v0.3.5/` — top-level CocoaPods workspace detection correction; build pending.
+- `versions/v0.4.0/` — local persistent screenshot foundation and analysis-history storage scaffold; automated checks passed, physical iPhone verification pending.
 - `versions/project-foundation-v1.0.0/` — project governance/documentation baseline.
 
 Never edit a historical snapshot in place and never delete one. A correction or improvement receives a new version directory. Each snapshot should include a README and a verification record. The current candidate and approval state are tracked in `journals/MASTER.md`.
