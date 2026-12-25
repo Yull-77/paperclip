@@ -2,6 +2,19 @@
 
 Append-only test evidence. Include exact command, branch/commit, platform, environment, result, and limitations.
 
+## TEST-0004 — v0.3.1 Expo Go UI preview
+
+**Date:** 2026-12-25  
+**Source branch:** `candidate/v0.3.1-expo-go-preview`  
+**Result:** IMPLEMENTED, NOT VERIFIED at the time of this entry.
+
+- App source and dependency manifest updated for the preview-only build.
+- `expo-file-system` and AsyncStorage are not included in this preview package.
+- Screenshot picker uses `expo-image-picker ~58.0.10`.
+- Automated CI test and iOS export: pending.
+- Physical iPhone runtime, photo permission, selection, preview, and removal: pending user/device check.
+- Persistence after closing app: intentionally not included in v0.3.1; remains part of v0.3.0 acceptance.
+
 ## TEST-0001 — v0.3.0 automated CI validation
 
 **Date:** 2026-12-25  
