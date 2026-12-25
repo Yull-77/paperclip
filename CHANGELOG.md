@@ -1,3 +1,41 @@
+## v0.4.2 — 2026-12-26 — Snack version-guard correction
+
+Status: separate candidate; not promoted to `main`.
+
+Purpose:
+- Correct the v0.4.1 Snack workflow, which stopped before publication because its hard-coded package version assertion still expected 0.4.0.
+
+Included:
+- App/package version 0.4.2; iOS build number 8.
+- Corrected Snack workflow version guard for 0.4.2.
+- Updated app version label/footer and immutable snapshot under `versions/v0.4.2/`.
+- Persistent screenshot save/restore/replace/clear behavior and local analysis-history scaffold are carried forward unchanged from v0.4.0.
+
+Verification:
+- v0.4.2 Snack publication: PASS; https://snack.expo.dev/PvYwyVhk4HRybJMvPnLlH.
+- Mobile validation: pending final GitHub Actions run at time of this entry.
+- Physical iPhone/Expo Go persistence flow: NOT RUN.
+
+Snapshot: `versions/v0.4.2/`.
+
+## v0.4.1 — 2026-12-26 — Candidate version synchronization
+
+Status: preserved candidate; Snack validation failed before publication.
+
+Included:
+- Synchronized app/package version to 0.4.1 and iOS build number 7.
+- Corrected visible version label/footer and retained the v0.4.0 persistence implementation.
+- Immutable snapshot under `versions/v0.4.1/`.
+
+Verification:
+- Mobile validation: PASS; 20 tests and iOS JavaScript export.
+- Snack publication: FAIL before save because the workflow still asserted package version 0.4.0.
+- This was a workflow guard error; the failure did not come from the storage test suite.
+- The correction is preserved separately in v0.4.2 rather than overwriting v0.4.1.
+
+Snapshot: `versions/v0.4.1/`.
+
+---
 ## v0.4.0 — 2026-12-26 — Local persistent screenshot foundation
 
 Status: separate candidate; not promoted to `main`.
