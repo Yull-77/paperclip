@@ -1,3 +1,23 @@
+## KI-0001 investigation update — 2026-12-25
+
+Status: investigation only; no application release/version created and no mobile app source code changed.
+
+Findings:
+- Official Expo SDK 58 documentation recommends `expo-file-system ~58.0.18`, lists Expo Go support, and documents the modern `File`, `Directory`, and `Paths` import used by v0.3.0.
+- Snack SDK documentation says `getStateAsync()` waits for dependency resolution. The resolved dependency state can expose a package `handle`; `missingDependencies` separately reports missing peer dependencies.
+- Therefore, an empty `missingDependencies` object alone does not prove the app runtime can import the module.
+
+Diagnostic tooling:
+- Added an isolated SDK 58 FileSystem smoke-test workflow and README on `candidate/diagnostic-snack-sdk58-filesystem`.
+- A separate draft diagnostic PR #1 was opened against `main`; it is not merged.
+- No workflow run or successful Snack runtime result has yet been observed. The original app branch and v0.3.0 snapshot remain unchanged.
+- KI-0001 remains open. No dependency downgrade, API replacement, or persistence removal was made.
+
+Sources:
+- https://docs.expo.dev/versions/v58.0.0/sdk/filesystem/
+- https://github.com/expo/snack/blob/main/docs/snack-sdk.md
+- https://github.com/expo/snack/blob/main/docs/snack-sdk-api/README.md
+
 ## Project documentation foundation v1.0.0 — 2026-12-25
 
 Status: candidate documentation baseline on `project/foundation-v1.0.0`; not promoted to `main`. No application behavior or engine logic was changed.
