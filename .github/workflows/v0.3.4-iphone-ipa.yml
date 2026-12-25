@@ -3,7 +3,7 @@ name: Binary Intelligence v0.3.4 iPhone IPA
 on:
   push:
     branches:
-      - candidate/v0.3.4-iphone-installer
+      - candidate/v0.3.4-ios-module-scan-fix
     paths:
       - "mobile/**"
       - "versions/v0.3.4/**"
