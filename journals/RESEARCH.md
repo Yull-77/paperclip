@@ -2,6 +2,10 @@
 
 Append-only record of research questions, evidence, assumptions, and conclusions.
 
+## R-0001 addendum — Resolver step did not return in first attempts
+
+The first isolated workflow runs passed setup and Snack SDK installation but remained in the resolver/publish step without exposing a result. Added a five-minute step timeout and before/after logs around `getStateAsync()` and `saveAsync()`. This does not establish whether Snack's resolver is failing or just slow; the cause remains unresolved. Next evidence must come from the timeout-adjusted run logs and then physical iPhone runtime.
+
 ## R-0001 — Expo Snack module-resolution failure
 
 **Date:** 2026-12-25  
