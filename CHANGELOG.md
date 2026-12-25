@@ -12,8 +12,8 @@ Included:
 - Persistent screenshot save/restore/replace/clear behavior and local analysis-history scaffold are carried forward unchanged from v0.4.0.
 
 Verification:
-- v0.4.2 Snack publication: PASS; https://snack.expo.dev/PvYwyVhk4HRybJMvPnLlH.
-- Mobile validation: pending final GitHub Actions run at time of this entry.
+- v0.4.2 Snack publication: PASS; workflow 51843418221; https://snack.expo.dev/PvYwyVhk4HRybJMvPnLlH.
+- Mobile validation: PASS; workflow 51843639960; 20 tests passed, 0 failed; Expo iOS bundle exported (625 modules).
 - Physical iPhone/Expo Go persistence flow: NOT RUN.
 
 Snapshot: `versions/v0.4.2/`.
