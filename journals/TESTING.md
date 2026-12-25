@@ -2,6 +2,15 @@
 
 Append-only test evidence. Include exact command, branch/commit, platform, environment, result, and limitations.
 
+## TEST-0005 — Resolver timeout safeguard
+
+**Date:** 2026-12-25  
+**Branch:** `candidate/diagnostic-snack-sdk58-filesystem`  
+**Commit:** `c43300b1a5e410a7ac452871bf3c864ed846165f`  
+**Result:** Workflow updated; post-change Actions run pending observation.
+
+Added a five-minute timeout to the resolver/publication step and explicit stage logs before and after dependency resolution/publication. No app source was changed. This provides a bounded failure result but is not evidence that module import or iPhone runtime now works.
+
 ## TEST-0004 — Isolated Snack SDK 58 FileSystem diagnostic
 
 **Date:** 2026-12-25  
