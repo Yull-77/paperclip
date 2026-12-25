@@ -37,6 +37,9 @@ Important recorded limitations:
 - Screenshot recognition, market-data augmentation, both engine integrations, combined decisions, and trading signals remain unimplemented.
 - The documentation foundation does not promote an application candidate or modify `main`.
 
+## KI-0001 diagnostic refinement — 2026-12-25
+
+The first isolated Snack diagnostic runs passed environment setup and Snack SDK installation but remained in the combined resolver/publication step without a result. The workflow now applies a five-minute step timeout and logs immediately before/after `getStateAsync()` and `saveAsync()`. This only improves observability; KI-0001 remains open. No application source or version was changed.
 # Changelog
 
 All project changes are recorded here. Version snapshots are retained under `versions/`.
