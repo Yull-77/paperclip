@@ -84,11 +84,29 @@ jobs:
 
           // Snack resolves and pre-bundles dependencies asynchronously. Use exact
           // package versions and wait for the iOS bundle handles before saving.
-          const requestedDependencies = {
-            'expo-image-picker': { version: '58.0.10' },
-            'expo-file-system': { version: '58.0.18' },
-            '@react-native-async-storage/async-storage': { version: '2.2.0' },
+          const requestedVersions = {
+            'expo-image-picker': '58.0.10',
+            'expo-file-system': '58.0.18',
+            '@react-native-async-storage/async-storage': '2.2.0',
           };
+
+          for (const [name, exactVersion] of Object.entries(requestedVersions)) {
+            const manifestVersion = packageJson.dependencies[name];
+            if (typeof manifestVersion !== 'string' ||
+                manifestVersion.replace(/^[~^]/, '') !== exactVersion) {
+              throw new Error(
+                'Dependency manifest mismatch for ' + name +
+                ': expected ' + exactVersion + ', found ' + manifestVersion
+              );
+            }
+          }
+
+          const requestedDependencies = Object.fromEntries(
+            Object.entries(requestedVersions).map(([name, version]) => [
+              name,
+              { version },
+            ])
+          );
 
           const resolverSnack = new Snack({
             name: 'Binary Intelligence v0.4.3 — dependency resolver preflight',
@@ -99,15 +117,16 @@ jobs:
           });
 
           console.log('SNACK_RESOLUTION_STAGE=started');
+          let resolutionTimeout;
           const resolutionState = await Promise.race([
             resolverSnack.getStateAsync(),
-            new Promise((_, reject) =>
-              setTimeout(
+            new Promise((_, reject) => {
+              resolutionTimeout = setTimeout(
                 () => reject(new Error('Snack dependency resolution timed out after 240 seconds.')),
                 240000
-              )
-            ),
-          ]);
+              );
+            }),
+          ]).finally(() => clearTimeout(resolutionTimeout));
 
           const dependencies = resolutionState.dependencies || {};
           const missingDependencies = resolutionState.missingDependencies || {};
