@@ -53,13 +53,19 @@ The user opened the v0.4.6 Snack on a physical iPhone and again received Unable 
 - Selected image metadata shown by the app: JPEG, 1170 × 2532 px, 1.42 MB.
 - The UI displayed the successful local-save confirmation. The v0.4.7 storage core sets this status only after writing the staged Base64 record, reading it back, verifying its data, switching the active-slot pointer and confirming that pointer in the current session.
 
-**Still pending:**
-1. Force-close Expo Go completely and reopen v0.4.7; confirm the saved image restores without selecting it again.
-2. Replace the screenshot, restart and confirm only the new screenshot is restored.
-3. Clear the screenshot, restart and confirm it does not return.
-4. Test a larger screenshot and record storage/memory behavior.
+**Restore after full close/reopen: PASS (user-provided iPhone screenshots, 2026-12-26).**
+- The user fully closed Expo Go and reopened the same v0.4.7 Snack.
+- The previously saved image automatically reappeared.
+- The user did not select the image again.
+- The app showed the status text: "Сохранённый скриншот восстановлен из памяти приложения."
+- The restored image retained the same filename and metadata: 1170 × 2532 px, 1.42 MB JPEG.
 
-The screenshots confirm the current-session intake and save path, not persistence across process termination. The version is therefore not yet fully device-verified for the complete Stage 2 acceptance criteria.
+**Still pending:**
+1. Replace the screenshot, fully close/reopen Expo Go, and confirm only the new screenshot is restored.
+2. Clear the screenshot, fully close/reopen Expo Go, and confirm the screenshot stays absent.
+3. Test a larger screenshot and record storage/memory behavior.
+
+Current physical-device status: startup, picker, preview, current-session save/read-back and restore after full app closure are confirmed. Replacement and deletion across restarts remain unverified. The entire Stage 2 device acceptance is therefore still open.
 
 Passing automated tests, JavaScript export or Snack save does not substitute for these physical-device checks.
 

@@ -17,7 +17,7 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 - Image recognition and both analytical engines remain unimplemented. BUY / SELL / WAIT remain disabled.
 - Mobile validation: PASS — workflow 51849035308; 29 tests passed, 0 failed; iOS export passed (606 modules).
 - Snack dependency-state validation/publication: PASS — workflow 51849035333; https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ.
-- Physical iPhone first session: PASS — app UI starts without the FileSystem error; ImagePicker selection, preview and successful local-save/read-back confirmation are visible (1170 × 2532 JPEG, 1.42 MB). Force-close/reopen, replacement and deletion tests remain pending.
+- Physical iPhone: PASS for launch, image selection, preview, current-session save/read-back and persistence across a full Expo Go close/reopen. The screenshot automatically reappeared without reselection (1170 × 2532 JPEG, 1.42 MB). Replacement and deletion across restarts remain pending.
 - main: unchanged; candidate is not promoted.
 
 ## Preserved v0.4.6 candidate
@@ -47,8 +47,8 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 - Stage 1 source map: [5100-stage-1-source-map.md](5100-stage-1-source-map.md), branch `research/5100-stage-1-source-map`.
 - Stage 1 static source mapping: recorded.
 - Stage 2 app foundation: v0.4.0–v0.4.6 local persistence candidates are preserved. v0.4.5 and v0.4.6 failed to start on the physical iPhone because FileSystem could not be resolved. v0.4.7 removes that runtime dependency; mobile CI and Snack publication passed; physical iPhone verification pending.
-- Stage 2 physical iPhone/Expo Go: initial launch, image selection, preview and current-session save/read-back confirmed. Full app force-close/reopen restore, replacement and deletion still pending.
-- Next: force-close Expo Go completely, reopen the same v0.4.7 Snack and confirm the saved image appears without choosing it again. Then test replace and clear across full restarts.
+- Stage 2 physical iPhone/Expo Go: launch, image selection, preview, current-session save/read-back and full-close/reopen restoration confirmed. Replacement and deletion across restarts still pending.
+- Next: test replacement: select a different screenshot, save it, fully close/reopen Expo Go, and confirm the new image appears without reselection. After that test clear across a full restart.
 
 ## Main project constraints
 

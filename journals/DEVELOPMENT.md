@@ -1,3 +1,23 @@
+## 2026-12-26 — v0.4.7 restore after full Expo Go restart
+
+**Branch:** candidate/v0.4.7-asyncstorage-base64-screenshot  
+**Candidate commit before evidence update:** ac8486316bff4926a6d1b46a152cbd39b27a3462  
+**Evidence:** three user-provided iPhone screenshots showing the same v0.4.7 app after full Expo Go close/reopen.
+
+Confirmed:
+- The user fully closed Expo Go and reopened the same v0.4.7 Snack.
+- The previously saved screenshot appeared automatically; no second picker selection was made.
+- The app status text explicitly reads: "Сохранённый скриншот восстановлен из памяти приложения."
+- The restored record retains the filename shown previously and image metadata of JPEG, 1170 × 2532 px, 1.42 MB.
+- This establishes a real physical-device persistence/restore pass across an app process termination for this image.
+
+Still unverified:
+- Replace the screenshot, then full-close/reopen and confirm the new image restored.
+- Clear the screenshot, then full-close/reopen and confirm no image returns.
+- Larger image and storage/memory limits.
+
+No application code changed in this evidence update. No user screenshot bytes were committed to GitHub. Candidate remains unpromoted.
+
 ## 2026-12-26 — v0.4.7 first physical iPhone session
 
 **Branch:** candidate/v0.4.7-asyncstorage-base64-screenshot  

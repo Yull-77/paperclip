@@ -29,12 +29,12 @@ The user opened v0.4.6 on a physical iPhone and again received Unable to resolve
 - [x] ImagePicker selection and in-app preview are displayed.
 - [x] The selected image is reported as JPEG, 1170 × 2532 px, 1.42 MB.
 - [x] The app displayed its successful local-save confirmation. In v0.4.7 this confirmation is only set after the storage core writes the Base64 record, reads it back, verifies it and confirms the active-slot pointer within the current session.
-- [ ] Force-close Expo Go and reopen v0.4.7; confirm the saved image restores without selecting it again.
+- [x] Force-close Expo Go completely and reopen v0.4.7; the previous screenshot reappeared automatically without selecting it again. User-provided iPhone evidence, 2026-12-26.
 - [ ] Replace the screenshot, force-close/reopen, and confirm the new screenshot restores.
 - [ ] Clear the screenshot, force-close/reopen, and confirm it stays absent.
 - [ ] Test a larger screenshot and record storage/memory behavior.
 
-Current result: startup, picker, preview and current-session save/read-back are confirmed. Full persistence lifecycle is still pending. The displayed content was used to test intake/storage only; chart recognition is not implemented.
+Current result: startup, picker, preview, current-session save/read-back, and persistence across a full Expo Go close/reopen are confirmed on the iPhone. Replacement and clear across full restarts remain pending. The displayed content was used to test intake/storage only; chart recognition is not implemented.
 
 The isolated in-memory core tests do not prove AsyncStorage persistence or Expo Go runtime. Do not close KI-0001/KI-0002 until physical-device evidence is recorded.
 

@@ -28,7 +28,7 @@ Verification:
 - Local isolated Base64 core tests: PASS — 9/9.
 - Mobile validation: PASS — workflow 51849035308; 29 tests passed, 0 failed; iOS export passed with 606 modules.
 - Snack dependency validation/publication: PASS — workflow 51849035333; https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ.
-- Physical iPhone first session: PASS — no FileSystem error; image selection, preview and current-session AsyncStorage save/read-back confirmation succeeded. Force-close/reopen, replacement and clear remain pending.
+- Physical iPhone: PASS — no FileSystem error; image selection, preview and current-session AsyncStorage save/read-back succeeded. Full Expo Go close/reopen: PASS — saved screenshot automatically restored without reselection; same 1170 × 2532 JPEG, 1.42 MB. Replacement and clear across restarts remain pending.
 
 No screenshot recognition, engine integration or trading signal logic added. v0.4.5 and v0.4.6 remain preserved with physical-device errors documented. No promotion to main.
 
