@@ -41,6 +41,8 @@ Last reviewed: 2026-12-26
 
 **2026-12-26 v0.4.5 physical-device failure:** The user opened the v0.4.5 Snack on iPhone and received `Unable to resolve module 'expo-file-system.js'`. This confirms the v0.4.5 correction did not fix runtime resolution. The v0.4.6 candidate registers FileSystem and AsyncStorage in the saved Snack dependency manifest at exact versions while relying on SDK 58 to skip external bundles. CI and iPhone verification are pending. Keep KI-0001 open until the app starts on iPhone and the screenshot flow passes.
 
+**2026-12-26 v0.4.6 publication update:** The corrected Snack dependency-manifest workflow passed. The published project is https://snack.expo.dev/AL8-CFcItJXsJPF6ttdCj. CI confirmed FileSystem 58.0.18 and AsyncStorage 2.2.0 remain in the saved dependency state as SDK 58 preloaded modules without external bundle handles, and ImagePicker 58.0.10 resolved externally. This is not physical-device verification. KI-0001 remains open pending iPhone startup and persistence tests.
+
 ## KI-0002 — v0.3.0 persistence not yet verified on physical iPhone
 
 **Status:** Open  

@@ -31,10 +31,19 @@ The screenshot storage implementation is carried forward unchanged.
 
 ## Automated checks
 
-- Mobile unit tests: PENDING.
-- Expo iOS JavaScript export: PENDING.
-- Snack dependency-state validation: PENDING.
-- Snack source publication: PENDING.
+- Mobile unit tests: PENDING; workflow 51847684339 remains in progress at the dependency-install step.
+- Expo iOS JavaScript export: PENDING; workflow 51847684339 has not reached the export step.
+- Snack dependency-state validation: PASS; workflow 51847684556.
+- Snack source publication: PASS; workflow 51847684556; Snack: https://snack.expo.dev/AL8-CFcItJXsJPF6ttdCj.
+
+## Snack dependency-state and publication results
+
+- FileSystem entry in Snack SDK state: PASS — 58.0.18, no external bundle handle.
+- AsyncStorage entry in Snack SDK state: PASS — 2.2.0, no external bundle handle.
+- ImagePicker external bundle handle: PASS — 58.0.10.
+- Missing peer dependencies and dependency errors: none reported by the workflow.
+- Snack saveAsync: PASS — https://snack.expo.dev/AL8-CFcItJXsJPF6ttdCj.
+- Workflow: https://github.com/Yull-77/Binary-Intelligence/actions/runs/51847684556.
 
 ## Physical iPhone / Expo Go
 

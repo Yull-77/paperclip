@@ -26,8 +26,9 @@ v0.4.6 correction:
 - No chart recognition, engine integration or signal logic added.
 
 Verification:
-- Mobile unit tests, Expo iOS export, Snack dependency-state validation and Snack publication: pending.
-- Physical iPhone / Expo Go: pending.
+- Snack dependency-state validation and source publication: PASS; workflow 51847684556; https://snack.expo.dev/AL8-CFcItJXsJPF6ttdCj.
+- Mobile unit tests and Expo iOS export: pending; workflow 51847684339 remained in progress at dependency installation when recorded.
+- Physical iPhone / Expo Go: pending; the published v0.4.6 link has not yet been retested on-device.
 
 Snapshot: `versions/v0.4.6/`.
 

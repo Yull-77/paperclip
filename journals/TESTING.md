@@ -14,13 +14,13 @@ Snack SDK source inspection showed that SDK 58 marks FileSystem and AsyncStorage
 
 ### v0.4.6 verification
 
-- [ ] Exact entries exist in Snack SDK state: ImagePicker 58.0.10, FileSystem 58.0.18, AsyncStorage 2.2.0.
-- [ ] ImagePicker external bundle handle is present.
-- [ ] FileSystem and AsyncStorage are manifest entries with no external bundle handles.
-- [ ] No missing peer dependencies or dependency errors.
-- [ ] Mobile unit tests pass.
-- [ ] Expo iOS JavaScript export passes.
-- [ ] Snack source save succeeds.
+- [x] Exact entries exist in Snack SDK state: ImagePicker 58.0.10, FileSystem 58.0.18, AsyncStorage 2.2.0.
+- [x] ImagePicker external bundle handle is present.
+- [x] FileSystem and AsyncStorage are manifest entries with no external bundle handles.
+- [x] No missing peer dependencies or dependency errors were reported.
+- [x] Snack source save succeeded: https://snack.expo.dev/AL8-CFcItJXsJPF6ttdCj (workflow 51847684556).
+- [ ] Mobile unit tests pass — workflow 51847684339 is still in progress at dependency installation.
+- [ ] Expo iOS JavaScript export passes — workflow 51847684339 has not reached the export step.
 - [ ] Physical iPhone opens v0.4.6 without module-resolution errors.
 - [ ] Photos picker, screenshot save/preview, full restart restore, replacement and clear pass.
 

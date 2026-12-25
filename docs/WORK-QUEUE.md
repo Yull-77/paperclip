@@ -5,7 +5,7 @@ Prioritization: blockers first, then prerequisites, then dependent capabilities.
 
 | ID | Priority | Work item | Status | Depends on |
 |---|---|---|---|---|
-| W-001 | P0 | Resolve Snack/runtime module-resolution blocker without removing persistence | Still open: v0.4.5 failed on iPhone because preloaded dependency entries were omitted from Snack manifest; corrected in v0.4.6, verification pending | v0.4.6 |
+| W-001 | P0 | Resolve Snack/runtime module-resolution blocker without removing persistence | Snack manifest correction and publication PASS in v0.4.6; physical iPhone runtime/persistence still pending | v0.4.6 |
 | W-002 | P0 | Verify screenshot save, full restart restore, replace, and delete on physical iPhone | Implemented in code; physical-device test pending with v0.4.6 | W-001 |
 | W-003 | P1 | Inspect source and define the next app-code version scope | Completed for v0.4.0 scope | W-002 |
 | W-004 | P1 | Research screenshot recognition feasibility and define observation schema | Not started | W-002 |
