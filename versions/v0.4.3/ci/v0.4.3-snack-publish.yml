@@ -1,0 +1,211 @@
+name: Publish Binary Intelligence v0.4.3 with verified dependencies
+
+on:
+  push:
+    branches:
+      - candidate/v0.4.3-snack-dependency-resolution
+    paths:
+      - "mobile/App.js"
+      - "mobile/package.json"
+      - "mobile/src/analysis/**"
+      - "mobile/src/storage/**"
+      - ".github/workflows/v0.4.3-snack-publish.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: binary-intelligence-v043-snack
+  cancel-in-progress: false
+
+jobs:
+  publish-snack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out v0.4.3 candidate
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.1"
+
+      - name: Install Snack SDK
+        run: npm install --no-save --no-audit --no-fund snack-sdk@latest
+
+      - name: Resolve and verify native package bundles before publishing
+        env:
+          GITHUB_STEP_SUMMARY: ${{ github.step_summary }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          import { Snack } from 'snack-sdk';
+
+          const read = (path) => readFileSync(path, 'utf8');
+          const packageJson = JSON.parse(read('mobile/package.json'));
+
+          if (packageJson.version !== '0.4.3') {
+            throw new Error('Expected mobile package version 0.4.3.');
+          }
+
+          const files = {
+            'App.js': { type: 'CODE', contents: read('mobile/App.js') },
+            'src/analysis/screenshotObservation.js': {
+              type: 'CODE',
+              contents: read('mobile/src/analysis/screenshotObservation.js'),
+            },
+            'src/storage/screenshotStorage.js': {
+              type: 'CODE',
+              contents: read('mobile/src/storage/screenshotStorage.js'),
+            },
+            'src/storage/screenshotStorageUtils.js': {
+              type: 'CODE',
+              contents: read('mobile/src/storage/screenshotStorageUtils.js'),
+            },
+            'src/storage/screenshotStorageCore.js': {
+              type: 'CODE',
+              contents: read('mobile/src/storage/screenshotStorageCore.js'),
+            },
+          };
+
+          const appCode = files['App.js'].contents;
+          for (const required of [
+            'loadSavedScreenshot',
+            'saveScreenshot',
+            'removeSavedScreenshot',
+            'persistenceStatus',
+          ]) {
+            if (!appCode.includes(required)) {
+              throw new Error('App.js is missing persistence integration: ' + required);
+            }
+          }
+
+          // Snack resolves and pre-bundles dependencies asynchronously. Use exact
+          // package versions and wait for the iOS bundle handles before saving.
+          const requestedVersions = {
+            'expo-image-picker': '58.0.10',
+            'expo-file-system': '58.0.18',
+            '@react-native-async-storage/async-storage': '2.2.0',
+          };
+
+          for (const [name, exactVersion] of Object.entries(requestedVersions)) {
+            const manifestVersion = packageJson.dependencies[name];
+            if (typeof manifestVersion !== 'string' ||
+                manifestVersion.replace(/^[~^]/, '') !== exactVersion) {
+              throw new Error(
+                'Dependency manifest mismatch for ' + name +
+                ': expected ' + exactVersion + ', found ' + manifestVersion
+              );
+            }
+          }
+
+          const requestedDependencies = Object.fromEntries(
+            Object.entries(requestedVersions).map(([name, version]) => [
+              name,
+              { version },
+            ])
+          );
+
+          const resolverSnack = new Snack({
+            name: 'Binary Intelligence v0.4.3 — dependency resolver preflight',
+            description: 'Preflight only. Wait for all Snackager dependency bundles.',
+            sdkVersion: '58.0.0',
+            files,
+            dependencies: requestedDependencies,
+          });
+
+          console.log('SNACK_RESOLUTION_STAGE=started');
+          let resolutionTimeout;
+          const resolutionState = await Promise.race([
+            resolverSnack.getStateAsync(),
+            new Promise((_, reject) => {
+              resolutionTimeout = setTimeout(
+                () => reject(new Error('Snack dependency resolution timed out after 240 seconds.')),
+                240000
+              );
+            }),
+          ]).finally(() => clearTimeout(resolutionTimeout));
+
+          const dependencies = resolutionState.dependencies || {};
+          const missingDependencies = resolutionState.missingDependencies || {};
+          if (Object.keys(missingDependencies).length > 0) {
+            throw new Error(
+              'Snack reports missing peer dependencies: ' +
+              JSON.stringify(missingDependencies)
+            );
+          }
+
+          const fileSystemDependency = dependencies['expo-file-system'];
+          if (!fileSystemDependency) {
+            throw new Error('Snack did not return an expo-file-system dependency record.');
+          }
+          if (fileSystemDependency.error) {
+            throw new Error(
+              'Snackager failed to bundle expo-file-system: ' +
+              String(fileSystemDependency.error.message || fileSystemDependency.error)
+            );
+          }
+          if (!fileSystemDependency.handle) {
+            throw new Error(
+              'Snackager returned no pre-bundled handle for expo-file-system@58.0.18; refusing to publish an unusable Snack.'
+            );
+          }
+
+          for (const [name, dependency] of Object.entries(dependencies)) {
+            if (dependency.error) {
+              throw new Error(
+                'Snackager dependency error for ' + name + ': ' +
+                String(dependency.error.message || dependency.error)
+              );
+            }
+            console.log(
+              'SNACK_DEPENDENCY_RESOLVED=' + name +
+              '@' + dependency.version +
+              '; handle=' + (dependency.handle ? 'present' : 'preloaded-or-not-required')
+            );
+          }
+
+          console.log('SNACK_RESOLUTION_STAGE=complete');
+
+          // Reuse the resolved dependency handles so the saved Snack points at
+          // bundles that the preflight has already proven available.
+          const publishSnack = new Snack({
+            name: 'Binary Intelligence v0.4.3 — persistent screenshot storage',
+            description: 'Expo Go candidate. Screenshots stay in app-private device storage. Native package bundles are resolved before publication. No cloud upload, chart recognition, connected engines or trading signals.',
+            sdkVersion: '58.0.0',
+            files,
+            dependencies,
+          });
+
+          console.log('SNACK_PUBLISH_STAGE=before_saveAsync');
+          const saved = await publishSnack.saveAsync({ ignoreUser: true });
+          console.log('SNACK_PUBLISH_STAGE=after_saveAsync');
+
+          if (!saved?.id || !saved?.url) {
+            throw new Error('Snack save did not return both an id and a URL.');
+          }
+
+          const url = 'https://snack.expo.dev/' + saved.id;
+          const summary = [
+            '# Binary Intelligence v0.4.3 Expo Snack',
+            '',
+            '**Snack URL:** ' + url,
+            '**Expo SDK:** 58.0.0',
+            '**Dependency resolution:** passed before source publication.',
+            '**expo-file-system:** 58.0.18; pre-bundled handle verified.',
+            '**expo-image-picker:** 58.0.10.',
+            '**AsyncStorage:** 2.2.0.',
+            '**Storage:** app-private local Documents directory + local AsyncStorage metadata.',
+            '**Privacy:** this workflow does not upload user screenshots.',
+            '',
+            'A passing dependency-resolution preflight verifies Snackager produced a bundle handle; physical iPhone startup and persistence still require device testing.',
+          ].join('
+') + '
+';
+
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+          console.log('EXPO_SNACK_URL=' + url);
+          console.log('EXPO_SNACK_ID=' + saved.id);
+          NODE
