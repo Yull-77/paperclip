@@ -1,3 +1,22 @@
+## Project documentation foundation v1.0.0 — 2026-12-25
+
+Status: candidate documentation baseline on `project/foundation-v1.0.0`; not promoted to `main`. No application behavior or engine logic was changed.
+
+Added:
+- Repository-wide `agents.md` with non-negotiable source-preservation, testing, privacy, versioning, and approval rules.
+- Project charter and staged development roadmap.
+- Provisional separate interface contracts for Binary Indicator Lab and Интеллект700.
+- Work queue, known-issue register, test strategy, privacy/data policy, and release/versioning process.
+- Master, development, decision, research, and testing journals.
+- Journal entry templates and a version directory index.
+- Immutable documentation snapshot under `versions/project-foundation-v1.0.0/`.
+
+Important recorded limitations:
+- v0.3.0 physical iPhone persistence remains unverified.
+- The user-reported Expo Snack `expo-file-system` runtime resolution error remains open.
+- Screenshot recognition, market-data augmentation, both engine integrations, combined decisions, and trading signals remain unimplemented.
+- The documentation foundation does not promote an application candidate or modify `main`.
+
 # Changelog
 
 All project changes are recorded here. Version snapshots are retained under `versions/`.
