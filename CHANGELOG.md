@@ -36,3 +36,26 @@ Added:
 
 Not included:
 - image recognition, candle extraction, market-data processing, analysis engines, combined decision logic, or trading signals.
+
+
+## v0.3.0 — 2026-12-25 — Persistent screenshot storage
+
+Status: candidate; not promoted to `main`. Physical iPhone verification is pending.
+
+Added:
+- Copy of the selected screenshot into the app's persistent Documents directory.
+- Local storage of the saved file URI and metadata in AsyncStorage.
+- Automatic restoration of the last saved screenshot when the app is reopened.
+- Explicit status text for restoration, save success, and save failure.
+- Removal of the app-managed image copy together with its saved metadata when the user clears the screenshot.
+- Helper tests for supported file extensions, managed-storage path safety, and saved-record validation.
+- Expo FileSystem and AsyncStorage dependencies pinned to SDK 58-compatible versions.
+- Immutable source snapshot under `versions/v0.3.0/`.
+
+Not included:
+- Cloud upload or sync, OCR, computer vision, candle/level recognition, either trading engine, combined decisions, or BUY / SELL / WAIT output.
+
+Verification:
+- Source reviewed against Expo SDK 58 FileSystem and AsyncStorage documentation.
+- Five storage-helper tests are included; execution on the GitHub Actions runner is pending.
+- Physical iPhone save/restart/restore/delete test is pending.
