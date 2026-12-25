@@ -18,6 +18,8 @@ Last reviewed: 2026-12-25
 - The isolated minimal SDK 58 smoke-test workflow is prepared on `candidate/diagnostic-snack-sdk58-filesystem`, but no workflow run or device result has yet been recorded.
 - The issue has not been reproduced and fixed with a passing iPhone runtime test.
 
+- A first attempt at the minimal diagnostic passed environment setup but stayed in the dependency resolver/publication step; a five-minute workflow timeout and stage logs have now been added. This is not a fix and the issue remains open.
+
 **Required investigation:**
 1. Run the isolated minimal Snack test and inspect its SDK preload and dependency-resolver output.
 2. Open the generated minimal Snack in Expo Go on the physical iPhone; record whether File, Directory, and Paths load.
