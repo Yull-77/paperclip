@@ -91,7 +91,7 @@ export default function App() {
                 <Text style={styles.imageDimensions}>
                   {chartImage.width} × {chartImage.height}
                 </Text>
-                <Text style={styles.screenshotStatus}>{screenshotStatus}</Text>
+                <Text style={styles.screenshotStatus}>{persistenceStatus}</Text>
               </View>
               <Pressable
                 onPress={clearScreenshot}
@@ -114,7 +114,7 @@ export default function App() {
                 Выбери изображение из галереи iPhone.
               </Text>
               <Text style={styles.screenshotStatus}>
-                {screenshotStatus}
+                {isRestoring ? "Проверяем сохранённый скриншот..." : persistenceStatus}
               </Text>
               <Pressable
                 onPress={chooseScreenshot}
