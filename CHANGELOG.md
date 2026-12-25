@@ -1,3 +1,36 @@
+## v0.4.0 — 2026-12-26 — Local persistent screenshot foundation
+
+Status: separate candidate; not promoted to `main`.
+
+Baseline:
+- App base: `candidate/v0.3.5-cocoapods-workspace-fix` at `d87f4146456ae104ab160b671346cabce45c93b3`.
+- Work plan: `journals/5100.md`, Stage 2.
+- Package/app version: 0.4.0; iOS build number 6; bundle ID `com.yull77.binaryintelligence`.
+
+Included:
+- Restored app-private screenshot persistence using Expo SDK 58 FileSystem and AsyncStorage.
+- Startup restore, save, replace, clear and managed-directory path checks.
+- Transaction-like replacement: new file and metadata are verified before the old saved file is removed; failure keeps the prior saved record.
+- Honest deletion status if metadata clears but file cleanup fails.
+- Separate analysis-history storage scaffold with a versioned local envelope.
+- Separate Snack publication workflow that supplies FileSystem and AsyncStorage dependencies explicitly.
+- Immutable source snapshot at `versions/v0.4.0/`.
+
+Verification:
+- GitHub Actions mobile validation: PASS; 20 unit tests, 0 failures; iOS JS bundle exported (625 modules).
+- Expo Snack source save: PASS; project saved at https://snack.expo.dev/Sk8NQvN54OihPTVzQKlee.
+- Physical iPhone / Expo Go runtime, Photos permission, persistence after full restart, replacement and deletion: NOT RUN.
+
+Explicit exclusions:
+- Screenshot recognition and chart analysis.
+- Binary Indicator Lab and Интеллект700 adapters.
+- BUY / SELL / WAIT outputs.
+- Market-data feed, cloud sync or paid AI service.
+
+Snapshot: `versions/v0.4.0/`.
+Approval: candidate only; user approval is required before promotion.
+
+---
 ## v0.3.5 — 2026-12-25 — CocoaPods workspace detection correction
 
 Status: separate candidate; not promoted to `main`.
