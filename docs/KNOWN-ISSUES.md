@@ -11,19 +11,20 @@ Last reviewed: 2026-12-25
 
 **What is known:**
 - The v0.3.0 application imports the modern `Directory`, `File`, and `Paths` API from `expo-file-system`.
-- `mobile/package.json` declares `expo-file-system` as an SDK 58-compatible dependency.
-- Snack SDK publication diagnostics reported an empty missing-dependency list, and Snack IDs were successfully created.
-- A successful Snack save/publish does not prove that its runtime bundler installed and resolved native modules.
-- The error has not been reproduced and fixed with a passing iPhone runtime test.
+- `mobile/package.json` declares `expo-file-system ~58.0.18`.
+- Official Expo SDK 58 documentation recommends `~58.0.18`, lists Expo Go support, and documents the exact modern API import used by the app: https://docs.expo.dev/versions/v58.0.0/sdk/filesystem/
+- Snack SDK documentation confirms that `getStateAsync()` waits for dependency resolution and that the resulting dependency object can expose a resolved `handle`: https://github.com/expo/snack/blob/main/docs/snack-sdk.md
+- Snack SDK's `missingDependencies` report is a separate check for missing peer dependencies; its absence alone does not prove that a module is importable in the app runtime.
+- The isolated minimal SDK 58 smoke-test workflow is prepared on `candidate/diagnostic-snack-sdk58-filesystem`, but no workflow run or device result has yet been recorded.
+- The issue has not been reproduced and fixed with a passing iPhone runtime test.
 
 **Required investigation:**
-1. Confirm Expo SDK 58 dependency compatibility and the exact package API.
-2. Compare Snack's resolved dependency graph with the app package manifest.
-3. Inspect the runtime bundle error and package resolver logs.
-4. Test a minimal isolated project using the same SDK and filesystem API.
-5. Determine whether the failure is missing dependency registration, Snack runtime limitation, version mismatch, or module API mismatch.
-6. Preserve persistent screenshot saving; do not remove it as a workaround.
-7. Publish a new candidate Snack only after the actual runtime test succeeds.
+1. Run the isolated minimal Snack test and inspect its SDK preload and dependency-resolver output.
+2. Open the generated minimal Snack in Expo Go on the physical iPhone; record whether File, Directory, and Paths load.
+3. If the minimal test passes, isolate the additional dependencies/files in the full v0.3.0 Snack and inspect resolver logs.
+4. If the minimal test fails, investigate Snack runtime/SDK 58 package registration rather than changing app persistence code.
+5. Preserve persistent screenshot saving; do not remove it as a workaround.
+6. Publish a new full-app candidate Snack only after the actual runtime test succeeds.
 
 **Acceptance:** The app opens without a module-resolution error in the target iPhone runtime; select/save/force-close/reopen/restore/delete tests pass. Update this issue with evidence and close it only after those checks.
 
