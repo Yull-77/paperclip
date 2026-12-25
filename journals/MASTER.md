@@ -3,6 +3,10 @@
 Last updated: 2026-12-25  
 Repository: `Yull-77/Binary-Intelligence` (private)
 
+## Latest W-001 update
+
+The SDK 58 package version and modern FileSystem API are documented as supported. The isolated Snack resolver step did not return a result during the first attempts. A five-minute timeout and stage logs have been added. No app code changed; KI-0001 remains open pending a completed diagnostic and physical iPhone runtime check.
+
 ## Current status
 
 The project is at the mobile foundation/prototype stage. The latest application implementation candidate is **v0.3.0 — persistent screenshot storage**.
