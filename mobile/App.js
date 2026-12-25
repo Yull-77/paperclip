@@ -12,7 +12,7 @@ import {
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 
-const { buildScreenshotObservation, formatFileSize } = require("./src/analysis/screenshotObservation");
+import { buildScreenshotObservation, formatFileSize } from "./src/analysis/screenshotObservation";
 import {
   loadSavedScreenshot,
   removeSavedScreenshot,
