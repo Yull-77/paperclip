@@ -1,0 +1,20 @@
+{
+  "name": "binary-intelligence-mobile",
+  "version": "0.4.0",
+  "private": true,
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "test": "node --test src/analysis/screenshotObservation.test.js src/storage/screenshotStorageUtils.test.js src/storage/screenshotStorageCore.test.js src/storage/analysisHistoryStorageCore.test.js"
+  },
+  "dependencies": {
+    "expo": "~58.0.0",
+    "expo-image-picker": "~58.0.10",
+    "react": "19.3.0",
+    "react-native": "0.88.0",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo-file-system": "~58.0.18"
+  },
+  "description": "Binary Intelligence v0.4.0 — Expo SDK 58 with local persistent screenshot storage and analysis-history storage scaffold."
+}
