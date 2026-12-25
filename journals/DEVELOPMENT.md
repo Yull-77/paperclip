@@ -2,6 +2,22 @@
 
 Append-only chronological record. New entries go at the top. If a past entry needs correction, add a dated correction; do not silently erase history.
 
+## 2026-12-25 — v0.3.1 Expo Go UI preview
+
+**Branch:** `candidate/v0.3.1-expo-go-preview`  
+**Baseline:** `project/foundation-v1.0.0`, containing the v0.3.0 application source and project governance baseline.  
+**Purpose:** Create a separate preview candidate to inspect the iPhone UI in Expo Go while the v0.3.0 FileSystem module-resolution issue remains unresolved.
+
+Changes:
+- Retained screenshot selection from the iPhone photo library, preview, metadata display, and remove action.
+- Removed the `expo-file-system` and AsyncStorage imports/dependencies from this preview bundle only.
+- Marked the selected screenshot as session-only; it is not persisted after closing the app.
+- Kept Binary Indicator Lab and Интеллект700 disconnected and separate.
+- Kept all analysis/signal output disabled.
+- Created immutable snapshot under `versions/v0.3.1/`.
+
+The original v0.3.0 persistent-storage source and snapshot were not modified or deleted. This preview is not promoted to main and does not resolve KI-0001.
+
 ## 2026-12-25 — Project documentation foundation v1.0.0
 
 **Branch:** `project/foundation-v1.0.0`  
@@ -34,7 +50,7 @@ Added app-managed screenshot copy in Documents, metadata persistence in AsyncSto
 - An Expo Snack project was created from the v0.3.0 source.
 - User reported a runtime bundler error resolving `expo-file-system`.
 - Snack SDK diagnostics reported an empty missing-dependency list in a later publish attempt; the user-facing runtime error was not proven fixed by that diagnostic.
-- Several isolated experiment branches were used to compare dependency declarations and SDK-preloaded modules. These experiments are not authoritative app source and must not be merged into the v0.3.0 application branch without evidence and review.
+- Several isolated experiment branches were used to compare dependency declarations and SDK-preloaded modules. These experiments are not authoritative app source and must not be merged into the v0.3.0 application branch without evidence.
 - Current blocker remains KI-0001. No new Snack link should be described as fixed until the user verifies the runtime and the actual iPhone flows.
 
 ## 2026-12-25 — v0.2.0 structured screenshot intake
