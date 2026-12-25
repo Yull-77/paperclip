@@ -1,6 +1,6 @@
 # Binary Intelligence — mobile app
 
-Candidate version: **v0.3.3**  
+Candidate version: **v0.3.4**  
 Framework: **Expo SDK 58 / React Native 0.88**  
 Target: **iPhone / iOS 16.4+**  
 Bundle identifier: `com.yull77.binaryintelligence`
@@ -18,7 +18,7 @@ Bundle identifier: `com.yull77.binaryintelligence`
 
 This source builds an **unsigned IPA**. The IPA cannot be installed by tapping it on the iPhone. Use Sideloadly on Windows to sign it with your own Apple ID and install it over USB.
 
-See [the Windows installation guide](../versions/v0.3.3/INSTALL-WINDOWS.md).
+See [the Windows installation guide](../versions/v0.3.4/INSTALL-WINDOWS.md).
 
 The free Apple signing profile expires after 7 days. Sideloadly offers automatic refresh, subject to the computer being available and the iPhone being reachable. A free Apple account is limited to three simultaneously sideloaded apps. See the [Sideloadly FAQ](https://sideloadly.io/faq.html).
 

@@ -11,7 +11,8 @@ Version snapshots:
 - `versions/v0.3.0/` — persistent screenshot-storage candidate.
 - `versions/v0.3.1/` — separate session-only Expo Go UI preview; not a replacement for v0.3.0.
 - `versions/v0.3.2/` — corrected session-only Expo Go UI preview; not a replacement for v0.3.0.
-- `versions/v0.3.3/` — standalone iPhone unsigned IPA candidate and Sideloadly installation guide.
+- `versions/v0.3.3/` — initial standalone iPhone IPA candidate; native Xcode build failed and remains preserved.
+- `versions/v0.3.4/` — separate Xcode module-scanning workaround candidate; build result pending.
 - `versions/project-foundation-v1.0.0/` — project governance/documentation baseline.
 
 Never edit a historical snapshot in place and never delete one. A correction or improvement receives a new version directory. Each snapshot should include a README and a verification record. The current candidate and approval state are tracked in `journals/MASTER.md`.

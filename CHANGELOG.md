@@ -1,3 +1,25 @@
+## v0.3.4 — 2026-12-25 — Xcode Swift module scanning compatibility candidate
+
+Status: separate candidate; not promoted to `main`.
+
+Purpose:
+- Correct the native iOS build failure first observed in the v0.3.3 Xcode 27 IPA attempt.
+
+Included:
+- App/package version 0.3.4 and iOS build number 4.
+- Xcode build setting `SWIFT_ENABLE_EXPLICIT_MODULES=NO` added to the unsigned iOS compile command.
+- All v0.3.3 screenshot UI and disconnected-engine behavior retained.
+- Separate build workflow, immutable snapshot, and Windows install guide.
+
+Evidence:
+- v0.3.3 passed dependency installation, unit tests, Expo configuration validation, Expo Prebuild, and Xcode workspace detection.
+- Xcode 27 Release compilation failed because Swift bridging-header dependency scanning could not find `EXConstants.modulemap`.
+- The v0.3.4 retry is pending.
+
+No Apple account credentials are stored in GitHub. Physical iPhone verification remains pending.
+
+Snapshot: `versions/v0.3.4/`.
+
 ## v0.3.3 — 2026-12-25 — Standalone iPhone IPA candidate
 
 Status: separate candidate; not promoted to `main`.

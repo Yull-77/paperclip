@@ -1,3 +1,30 @@
+## TEST-0008 — v0.3.3 native iOS build failure and v0.3.4 fix attempt
+
+**Date:** 2026-12-25  
+**Source branch:** `candidate/v0.3.3-iphone-installer`  
+**Commit:** `8ba528295d38a0fad92be942ef93893c1118d9f9`  
+**Workflow:** https://github.com/Yull-77/Binary-Intelligence/actions/runs/51825139277  
+**Result:** UNIT TESTS AND EXPO PREBUILD PASSED; NATIVE XCODE BUILD FAILED.
+
+Passed:
+- Dependency installation.
+- Existing unit tests.
+- Expo configuration validation.
+- Expo Prebuild and CocoaPods workspace generation.
+- Xcode workspace/scheme detection.
+
+Failure:
+- Xcode 27 failed at Release compilation with Swift bridging header dependency scanning error:
+  `module map file .../Release-iphoneos/EXConstants/EXConstants.modulemap not found`.
+- IPA packaging and artifact upload were skipped.
+- This is a build-system failure; it does not establish a runtime defect in the app code.
+
+Follow-up:
+- Created v0.3.4 as a separate candidate branch.
+- Added `SWIFT_ENABLE_EXPLICIT_MODULES=NO` to the Xcode build invocation, a documented React Native workaround for builds using precompiled modules.
+- v0.3.4 retry result: pending.
+- Sideloadly signing/installation and physical iPhone checks: pending.
+
 ## TEST-0007 — v0.3.3 unsigned iPhone IPA workflow
 
 **Date:** 2026-12-25  

@@ -9,14 +9,14 @@ The app is being developed incrementally. The two engines must remain independen
 
 ## Current status
 
-- Latest application candidate: **v0.3.3** — standalone iPhone IPA build candidate.
-- Candidate branch: `candidate/v0.3.3-iphone-installer`.
+- Latest application candidate: **v0.3.4** — standalone iPhone IPA build candidate.
+- Candidate branch: `candidate/v0.3.4-iphone-installer`.
 - Baseline: `candidate/v0.3.2-expo-go-preview-fix`.
 - Approved release line: `main`; do not promote candidates without the user's explicit approval.
-- v0.3.3 adds the native iOS build configuration and unsigned IPA workflow; see [versions/v0.3.3/README.md](versions/v0.3.3/README.md).
+- v0.3.4 adds the native iOS build configuration and unsigned IPA workflow; see [versions/v0.3.4/README.md](versions/v0.3.4/README.md).
 - The IPA is signed and installed on Windows through Sideloadly using the user's own Apple ID. The IPA itself is unsigned in CI.
 - Physical iPhone installation, first launch, Photos permission, screenshot selection, preview, and removal must still be tested.
-- Persistent screenshot storage remains preserved separately in v0.3.0; it is not part of the v0.3.3 UI candidate.
+- Persistent screenshot storage remains preserved separately in v0.3.0; it is not part of the v0.3.4 UI candidate.
 - Screenshot recognition, market-data augmentation, both engine integrations, combined decisions, and BUY / SELL / WAIT outputs are not implemented.
 
 ## Start here

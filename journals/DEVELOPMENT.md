@@ -1,3 +1,18 @@
+## 2026-12-25 — v0.3.4 Xcode module scanning compatibility candidate
+
+**Branch:** `candidate/v0.3.4-ios-module-scan-fix`  
+**Baseline:** `candidate/v0.3.3-iphone-installer` at `8ba528295d38a0fad92be942ef93893c1118d9f9`.
+
+The v0.3.3 iOS workflow passed dependency installation, unit tests, Expo config validation, Expo Prebuild, and Xcode workspace detection. Native Xcode Release compilation failed when Swift bridging-header dependency scanning could not find the generated `EXConstants.modulemap`.
+
+A separate v0.3.4 candidate was created. It:
+- Bumps the visible/package/app version and iOS build number.
+- Adds `SWIFT_ENABLE_EXPLICIT_MODULES=NO` to the Xcode invocation.
+- Retains the same app logic and installation strategy.
+- Adds a separate immutable snapshot and CI workflow.
+
+This is a build-setting compatibility fix, not an analytical logic change. The native rebuild is pending. v0.3.3 remains preserved with failure evidence. No branch was promoted to main.
+
 ## 2026-12-25 — v0.3.3 standalone iPhone IPA candidate
 
 **Branch:** `candidate/v0.3.3-iphone-installer`  

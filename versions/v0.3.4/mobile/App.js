@@ -1,0 +1,505 @@
+import React, { useState } from "react";
+import {
+  Alert,
+  Image,
+  Pressable,
+  SafeAreaView,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import * as ImagePicker from "expo-image-picker";
+
+import { buildScreenshotObservation, formatFileSize } from "./src/analysis/screenshotObservation";
+export default function App() {
+  const [chartImage, setChartImage] = useState(null);
+  const [screenshotObservation, setScreenshotObservation] = useState(null);
+  const [screenshotStatus, setScreenshotStatus] = useState(
+    "Тестовая сборка: скриншот хранится только до закрытия приложения."
+  );
+
+  const chooseScreenshot = async () => {
+    try {
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ["images"],
+        allowsEditing: false,
+        quality: 1,
+      });
+
+      if (!result.canceled && result.assets && result.assets.length > 0) {
+        const selectedAsset = result.assets[0];
+        setChartImage(selectedAsset);
+        setScreenshotObservation(buildScreenshotObservation(selectedAsset));
+        setScreenshotStatus(
+          "Скриншот загружен в текущий сеанс. Он не отправляется на сервер и не сохранится после закрытия приложения."
+        );
+      }
+    } catch (error) {
+      Alert.alert(
+        "Не удалось открыть изображения",
+        "Попробуй выбрать скриншот ещё раз. Если ошибка повторится, пришли текст ошибки."
+      );
+    }
+  };
+
+  const clearScreenshot = () => {
+    setChartImage(null);
+    setScreenshotObservation(null);
+    setScreenshotStatus("Скриншот убран из текущего сеанса.");
+  };
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <StatusBar barStyle="light-content" backgroundColor="#08111F" />
+      <ScrollView
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.header}>
+          <View>
+            <Text style={styles.eyebrow}>BINARY • INTELLIGENCE</Text>
+            <Text style={styles.title}>Анализ графика</Text>
+            <Text style={styles.subtitle}>
+              Два независимых аналитических ядра. Одно рабочее пространство.
+            </Text>
+          </View>
+          <View style={styles.versionBadge}>
+            <Text style={styles.versionText}>v0.3.4 TEST</Text>
+          </View>
+        </View>
+
+        <View style={styles.sectionHeading}>
+          <Text style={styles.sectionTitle}>1. Скриншот графика</Text>
+          <Text style={styles.sectionHint}>ИСТОЧНИК ДАННЫХ</Text>
+        </View>
+
+        <View style={styles.uploadCard}>
+          {chartImage ? (
+            <>
+              <Image
+                source={{ uri: chartImage.uri }}
+                style={styles.preview}
+                resizeMode="contain"
+                accessibilityLabel="Выбранный скриншот графика"
+              />
+              <View style={styles.imageMeta}>
+                <Text style={styles.imageName} numberOfLines={1}>
+                  {chartImage.fileName || "Выбранный скриншот"}
+                </Text>
+                <Text style={styles.imageDimensions}>
+                  {chartImage.width} × {chartImage.height}
+                </Text>
+                <Text style={styles.screenshotStatus}>{screenshotStatus}</Text>
+              </View>
+              <Pressable
+                onPress={clearScreenshot}
+                style={({ pressed }) => [
+                  styles.secondaryButton,
+                  pressed && styles.buttonPressed,
+                ]}
+                accessibilityRole="button"
+              >
+                <Text style={styles.secondaryButtonText}>Убрать скриншот</Text>
+              </Pressable>
+            </>
+          ) : (
+            <>
+              <View style={styles.uploadIcon}>
+                <Text style={styles.uploadIconText}>＋</Text>
+              </View>
+              <Text style={styles.uploadTitle}>Добавь скриншот графика</Text>
+              <Text style={styles.uploadDescription}>
+                Выбери изображение из галереи iPhone.
+              </Text>
+              <Text style={styles.screenshotStatus}>
+                {screenshotStatus}
+              </Text>
+              <Pressable
+                onPress={chooseScreenshot}
+                style={({ pressed }) => [
+                  styles.primaryButton,
+                  pressed && styles.buttonPressed,
+                ]}
+                accessibilityRole="button"
+              >
+                <Text style={styles.primaryButtonText}>Выбрать скриншот</Text>
+              </Pressable>
+            </>
+          )}
+        </View>
+
+        {screenshotObservation ? (
+          <View style={styles.observationCard}>
+            <Text style={styles.observationTitle}>2. Карточка входных данных</Text>
+            <View style={styles.observationRow}>
+              <Text style={styles.observationLabel}>Размер изображения</Text>
+              <Text style={styles.observationValue}>
+                {screenshotObservation.source.width && screenshotObservation.source.height
+                  ? `${screenshotObservation.source.width} × ${screenshotObservation.source.height} px`
+                  : "не определён"}
+              </Text>
+            </View>
+            <View style={styles.observationRow}>
+              <Text style={styles.observationLabel}>Размер файла</Text>
+              <Text style={styles.observationValue}>
+                {formatFileSize(screenshotObservation.source.fileSizeBytes)}
+              </Text>
+            </View>
+            <View style={styles.observationRow}>
+              <Text style={styles.observationLabel}>Формат</Text>
+              <Text style={styles.observationValue}>
+                {screenshotObservation.source.mimeType || "не указан"}
+              </Text>
+            </View>
+            <Text style={styles.observationNote}>{screenshotObservation.checks.resolutionNote}</Text>
+            <Text style={styles.observationDisclaimer}>
+              Это проверка метаданных файла, а не оценка содержимого графика. Свечи, уровни и индикаторы пока не распознаются.
+            </Text>
+            <Text style={styles.observationDisclaimer}>
+              Точные OHLC, история тиков и скрытые значения индикаторов не содержатся в обычных метаданных скриншота.
+            </Text>
+          </View>
+        ) : null}
+
+        <View style={styles.sectionHeading}>
+          <Text style={styles.sectionTitle}>3. Аналитические ядра</Text>
+          <Text style={styles.sectionHint}>РАЗДЕЛЬНАЯ РАБОТА</Text>
+        </View>
+
+        <View style={styles.engineCard}>
+          <View style={styles.engineTopRow}>
+            <Text style={styles.engineIndex}>01</Text>
+            <View style={styles.pendingBadge}>
+              <Text style={styles.pendingText}>НЕ ПОДКЛЮЧЕНО</Text>
+            </View>
+          </View>
+          <Text style={styles.engineName}>Binary Indicator Lab</Text>
+          <Text style={styles.engineDescription}>
+            Существующая логика сигналов. Не заменяется новым алгоритмом.
+          </Text>
+        </View>
+
+        <View style={styles.engineCard}>
+          <View style={styles.engineTopRow}>
+            <Text style={styles.engineIndex}>02</Text>
+            <View style={styles.pendingBadge}>
+              <Text style={styles.pendingText}>НЕ ПОДКЛЮЧЕНО</Text>
+            </View>
+          </View>
+          <Text style={styles.engineName}>Интеллект700</Text>
+          <Text style={styles.engineDescription}>
+            Аналитический контекст, сценарии и оценка опасных состояний рынка.
+          </Text>
+        </View>
+
+        <View style={styles.sectionHeading}>
+          <Text style={styles.sectionTitle}>4. Итоговое решение</Text>
+          <Text style={styles.sectionHint}>ОБЩЕЕ ЯДРО</Text>
+        </View>
+
+        <View style={styles.decisionCard}>
+          <Text style={styles.decisionStatus}>АНАЛИЗ ЕЩЁ НЕ ВЫПОЛНЯЕТСЯ</Text>
+          <Text style={styles.decisionTitle}>Решение не сформировано</Text>
+          <Text style={styles.decisionDescription}>
+            Сигналы BUY / SELL / WAIT не выдаются, пока оба аналитических ядра
+            не подключены и не проверены. Сейчас доступен только импорт
+            и просмотр скриншота.
+          </Text>
+        </View>
+
+        <Text style={styles.footer}>
+          Binary Intelligence · v0.3.4 iPhone candidate · 25.12.2026
+        </Text>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: "#08111F",
+  },
+  container: {
+    paddingHorizontal: 20,
+    paddingTop: 18,
+    paddingBottom: 36,
+  },
+  header: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
+    marginBottom: 28,
+  },
+  eyebrow: {
+    color: "#69D6B0",
+    fontSize: 11,
+    fontWeight: "800",
+    letterSpacing: 1.8,
+    marginBottom: 9,
+  },
+  title: {
+    color: "#F4F7FB",
+    fontSize: 29,
+    fontWeight: "800",
+    letterSpacing: -0.8,
+  },
+  subtitle: {
+    color: "#8E9BAE",
+    fontSize: 13,
+    lineHeight: 19,
+    marginTop: 8,
+    maxWidth: 265,
+  },
+  versionBadge: {
+    backgroundColor: "#142A36",
+    borderColor: "#285344",
+    borderWidth: 1,
+    borderRadius: 20,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    marginTop: 2,
+  },
+  versionText: {
+    color: "#82E2C1",
+    fontSize: 11,
+    fontWeight: "700",
+  },
+  sectionHeading: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: 8,
+    marginBottom: 12,
+  },
+  sectionTitle: {
+    color: "#E8EEF6",
+    fontSize: 16,
+    fontWeight: "700",
+  },
+  sectionHint: {
+    color: "#718198",
+    fontSize: 9,
+    fontWeight: "800",
+    letterSpacing: 1,
+  },
+  uploadCard: {
+    minHeight: 220,
+    backgroundColor: "#101D2D",
+    borderColor: "#26364A",
+    borderWidth: 1,
+    borderRadius: 18,
+    padding: 18,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 24,
+  },
+  uploadIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 15,
+    backgroundColor: "#16372F",
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 14,
+  },
+  uploadIconText: {
+    color: "#7CE0B8",
+    fontSize: 30,
+    fontWeight: "400",
+    lineHeight: 34,
+  },
+  uploadTitle: {
+    color: "#F0F4F8",
+    fontSize: 16,
+    fontWeight: "700",
+  },
+  uploadDescription: {
+    color: "#91A0B4",
+    fontSize: 12,
+    lineHeight: 18,
+    textAlign: "center",
+    marginTop: 7,
+    marginBottom: 18,
+    maxWidth: 260,
+  },
+  primaryButton: {
+    backgroundColor: "#55C79E",
+    borderRadius: 12,
+    paddingVertical: 13,
+    paddingHorizontal: 22,
+    minWidth: 190,
+    alignItems: "center",
+  },
+  primaryButtonText: {
+    color: "#071A17",
+    fontSize: 14,
+    fontWeight: "800",
+  },
+  buttonPressed: {
+    opacity: 0.78,
+  },
+  preview: {
+    width: "100%",
+    height: 230,
+    backgroundColor: "#08111F",
+    borderRadius: 12,
+  },
+  imageMeta: {
+    width: "100%",
+    marginTop: 12,
+    marginBottom: 12,
+  },
+  imageName: {
+    color: "#E9F0F7",
+    fontSize: 12,
+    fontWeight: "700",
+  },
+  imageDimensions: {
+    color: "#8090A4",
+    fontSize: 11,
+    marginTop: 4,
+  },
+  secondaryButton: {
+    borderColor: "#42536A",
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+  },
+  secondaryButtonText: {
+    color: "#B8C4D3",
+    fontSize: 12,
+    fontWeight: "700",
+  },
+  screenshotStatus: {
+    color: "#82E2C1",
+    fontSize: 11,
+    lineHeight: 16,
+    marginTop: 7,
+  },
+  observationCard: {
+    backgroundColor: "#101D2D",
+    borderColor: "#345044",
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 22,
+  },
+  observationTitle: {
+    color: "#E8EEF6",
+    fontSize: 15,
+    fontWeight: "800",
+    marginBottom: 14,
+  },
+  observationRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    paddingVertical: 7,
+    borderBottomColor: "#26364A",
+    borderBottomWidth: 1,
+  },
+  observationLabel: {
+    color: "#91A0B4",
+    fontSize: 12,
+    flex: 1,
+    marginRight: 12,
+  },
+  observationValue: {
+    color: "#EAF2F7",
+    fontSize: 12,
+    fontWeight: "700",
+    flexShrink: 1,
+    textAlign: "right",
+  },
+  observationNote: {
+    color: "#E9BE72",
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 13,
+  },
+  observationDisclaimer: {
+    color: "#91A0B4",
+    fontSize: 11,
+    lineHeight: 17,
+    marginTop: 9,
+  },
+  engineCard: {
+    backgroundColor: "#101D2D",
+    borderColor: "#26364A",
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 10,
+  },
+  engineTopRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 12,
+  },
+  engineIndex: {
+    color: "#6B7D93",
+    fontSize: 11,
+    fontWeight: "800",
+    letterSpacing: 1,
+  },
+  pendingBadge: {
+    backgroundColor: "#332B1D",
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+  },
+  pendingText: {
+    color: "#E9BE72",
+    fontSize: 8,
+    fontWeight: "800",
+    letterSpacing: 0.7,
+  },
+  engineName: {
+    color: "#F0F4F8",
+    fontSize: 16,
+    fontWeight: "800",
+  },
+  engineDescription: {
+    color: "#91A0B4",
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 6,
+  },
+  decisionCard: {
+    backgroundColor: "#111C2A",
+    borderColor: "#5A492B",
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 17,
+    marginTop: 1,
+  },
+  decisionStatus: {
+    color: "#E9BE72",
+    fontSize: 9,
+    fontWeight: "800",
+    letterSpacing: 1,
+  },
+  decisionTitle: {
+    color: "#F0F4F8",
+    fontSize: 18,
+    fontWeight: "800",
+    marginTop: 9,
+  },
+  decisionDescription: {
+    color: "#A0ADBE",
+    fontSize: 12,
+    lineHeight: 19,
+    marginTop: 8,
+  },
+  footer: {
+    color: "#58677B",
+    fontSize: 10,
+    textAlign: "center",
+    marginTop: 24,
+  },
+});

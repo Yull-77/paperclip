@@ -1,0 +1,170 @@
+name: Binary Intelligence v0.3.4 iPhone IPA
+
+on:
+  push:
+    branches:
+      - candidate/v0.3.4-iphone-installer
+    paths:
+      - "mobile/**"
+      - "versions/v0.3.4/**"
+      - ".github/workflows/v0.3.4-iphone-ipa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: binary-intelligence-v034-iphone-ipa
+  cancel-in-progress: false
+
+jobs:
+  build-unsigned-ipa:
+    name: Build unsigned iPhone IPA
+    runs-on: xcode-27
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: mobile
+
+    steps:
+      - name: Check out v0.3.4 candidate
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.1"
+
+      - name: Show native toolchain
+        working-directory: .
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          node --version
+          npm --version
+
+      - name: Install JavaScript dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run existing unit tests
+        run: npm test
+
+      - name: Validate Expo iOS configuration
+        run: |
+          set -euo pipefail
+          npx expo config --type public --json > "$RUNNER_TEMP/expo-config.json"
+          node - <<'NODE'
+          const fs = require("fs");
+          const config = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/expo-config.json", "utf8"));
+          const expected = "com.yull77.binaryintelligence";
+          if (config.ios?.bundleIdentifier !== expected) {
+            throw new Error("Unexpected iOS bundle identifier: " + config.ios?.bundleIdentifier);
+          }
+          if (config.version !== "0.3.4") {
+            throw new Error("Unexpected app version: " + config.version);
+          }
+          console.log("Expo config validated:", config.ios.bundleIdentifier, config.version);
+          NODE
+
+      - name: Generate native iOS project and CocoaPods workspace
+        run: npx expo prebuild --platform ios --clean
+
+      - name: Verify generated Xcode workspace
+        id: xcode
+        run: |
+          set -euo pipefail
+          WORKSPACE="$(find ios -maxdepth 2 -type d -name '*.xcworkspace' -not -path '*/Pods/*' | sort | head -n 1)"
+          if [[ -z "$WORKSPACE" ]]; then
+            echo "::error::Expo prebuild did not produce an Xcode workspace."
+            exit 1
+          fi
+          SCHEME="$(xcodebuild -workspace "$WORKSPACE" -list -json | python3 -c 'import json,sys; d=json.load(sys.stdin); r=d.get("workspace") or d.get("project") or {}; s=r.get("schemes") or []; print(s[0] if s else "")')"
+          if [[ -z "$SCHEME" ]]; then
+            echo "::error::No shared Xcode scheme was found."
+            exit 1
+          fi
+          echo "workspace=$WORKSPACE" >> "$GITHUB_OUTPUT"
+          echo "scheme=$SCHEME" >> "$GITHUB_OUTPUT"
+          echo "Workspace: $WORKSPACE"
+          echo "Scheme: $SCHEME"
+
+      - name: Compile Release app without Apple signing
+        working-directory: .
+        env:
+          XCODE_WORKSPACE: ${{ steps.xcode.outputs.workspace }}
+          XCODE_SCHEME: ${{ steps.xcode.outputs.scheme }}
+        run: |
+          set -euo pipefail
+          DERIVED="$RUNNER_TEMP/binary-intelligence-derived"
+          rm -rf "$DERIVED"
+          xcodebuild \
+            -workspace "mobile/$XCODE_WORKSPACE" \
+            -scheme "$XCODE_SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath "$DERIVED" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            SWIFT_ENABLE_EXPLICIT_MODULES=NO \
+            build
+
+          PRODUCT_DIR="$DERIVED/Build/Products/Release-iphoneos"
+          APP_PATH="$(find "$PRODUCT_DIR" -maxdepth 1 -type d -name '*.app' | sort | head -n 1)"
+          if [[ -z "$APP_PATH" || ! -d "$APP_PATH" ]]; then
+            echo "::error::The Release iphoneos .app product was not found."
+            exit 1
+          fi
+
+          BUNDLE_ID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP_PATH/Info.plist")
+          APP_VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP_PATH/Info.plist")
+          EXECUTABLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist")
+          if [[ "$BUNDLE_ID" != "com.yull77.binaryintelligence" || "$APP_VERSION" != "0.3.4" ]]; then
+            echo "::error::Unexpected app metadata: bundle=$BUNDLE_ID version=$APP_VERSION"
+            exit 1
+          fi
+          if [[ ! -x "$APP_PATH/$EXECUTABLE" ]]; then
+            echo "::error::The app executable is missing."
+            exit 1
+          fi
+
+          mkdir -p "$GITHUB_WORKSPACE/dist/Payload"
+          ditto "$APP_PATH" "$GITHUB_WORKSPACE/dist/Payload/$(basename "$APP_PATH")"
+          (
+            cd "$GITHUB_WORKSPACE/dist"
+            /usr/bin/zip -qry "Binary-Intelligence-v0.3.4-unsigned.ipa" Payload
+          )
+
+          IPA="$GITHUB_WORKSPACE/dist/Binary-Intelligence-v0.3.4-unsigned.ipa"
+          test -s "$IPA"
+          unzip -t "$IPA"
+          shasum -a 256 "$IPA" > "$GITHUB_WORKSPACE/dist/SHA256SUMS.txt"
+
+          {
+            echo "## Binary Intelligence v0.3.4 — iPhone IPA"
+            echo ""
+            echo "| Check | Result |"
+            echo "| --- | --- |"
+            echo "| Xcode | `$(xcodebuild -version | head -n 1)` |"
+            echo "| Bundle ID | `$BUNDLE_ID` |"
+            echo "| App version | `$APP_VERSION` |"
+            echo "| Signing | `Unsigned — to be signed by Sideloadly` |"
+            echo "| IPA size | `$(du -h "$IPA" | awk '{print $1}')` |"
+            echo "| SHA-256 | `$(awk '{print $1}' "$GITHUB_WORKSPACE/dist/SHA256SUMS.txt")` |"
+            echo ""
+            echo "The IPA is not directly installable by tapping it on iPhone. Use Sideloadly on Windows to sign and install it."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Include installation guide
+        working-directory: .
+        run: cp versions/v0.3.4/INSTALL-WINDOWS.md dist/INSTALL-WINDOWS.md
+
+      - name: Upload IPA and installation guide
+        uses: actions/upload-artifact@v4
+        with:
+          name: binary-intelligence-v0.3.4-unsigned-ipa
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
