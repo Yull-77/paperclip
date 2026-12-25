@@ -66,7 +66,7 @@ export default function App() {
             </Text>
           </View>
           <View style={styles.versionBadge}>
-            <Text style={styles.versionText}>v0.3.1 TEST</Text>
+            <Text style={styles.versionText}>v0.3.2 TEST</Text>
           </View>
         </View>
 
@@ -114,7 +114,7 @@ export default function App() {
                 Выбери изображение из галереи iPhone.
               </Text>
               <Text style={styles.screenshotStatus}>
-                screenshotStatus
+                {screenshotStatus}
               </Text>
               <Pressable
                 onPress={chooseScreenshot}
@@ -210,7 +210,7 @@ export default function App() {
         </View>
 
         <Text style={styles.footer}>
-          Binary Intelligence · v0.3.1 Preview · 25.12.2026
+          Binary Intelligence · v0.3.2 Preview · 25.12.2026
         </Text>
       </ScrollView>
     </SafeAreaView>
