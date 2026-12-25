@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   Alert,
   Image,
@@ -13,50 +13,12 @@ import {
 import * as ImagePicker from "expo-image-picker";
 
 import { buildScreenshotObservation, formatFileSize } from "./src/analysis/screenshotObservation";
-import {
-  loadSavedScreenshot,
-  removeSavedScreenshot,
-  saveScreenshot,
-} from "./src/storage/screenshotStorage";
-
 export default function App() {
   const [chartImage, setChartImage] = useState(null);
   const [screenshotObservation, setScreenshotObservation] = useState(null);
-  const [isRestoring, setIsRestoring] = useState(true);
-  const [persistenceStatus, setPersistenceStatus] = useState(
-    "Выбранный скриншот будет сохранён на этом устройстве."
+  const [screenshotStatus, setScreenshotStatus] = useState(
+    "Тестовая сборка: скриншот хранится только до закрытия приложения."
   );
-
-  useEffect(() => {
-    let isActive = true;
-
-    const restoreScreenshot = async () => {
-      try {
-        const saved = await loadSavedScreenshot();
-        if (!isActive) return;
-
-        if (saved) {
-          setChartImage(saved);
-          setScreenshotObservation(buildScreenshotObservation(saved));
-          setPersistenceStatus("Сохранённый скриншот восстановлен из памяти приложения.");
-        } else {
-          setPersistenceStatus("Сохранённого скриншота пока нет.");
-        }
-      } catch (error) {
-        if (isActive) {
-          setPersistenceStatus("Не удалось восстановить сохранённый скриншот.");
-        }
-      } finally {
-        if (isActive) setIsRestoring(false);
-      }
-    };
-
-    restoreScreenshot();
-
-    return () => {
-      isActive = false;
-    };
-  }, []);
 
   const chooseScreenshot = async () => {
     try {
@@ -68,27 +30,16 @@ export default function App() {
 
       if (!result.canceled && result.assets && result.assets.length > 0) {
         const selectedAsset = result.assets[0];
-        setPersistenceStatus("Сохраняем копию изображения на устройстве...");
-
-        try {
-          const savedAsset = await saveScreenshot(selectedAsset);
-          setChartImage(savedAsset);
-          setScreenshotObservation(buildScreenshotObservation(savedAsset));
-          setPersistenceStatus("Сохранено на устройстве. Изображение восстановится после повторного открытия.");
-        } catch (saveError) {
-          setChartImage(selectedAsset);
-          setScreenshotObservation(buildScreenshotObservation(selectedAsset));
-          setPersistenceStatus("Не удалось сохранить копию. После перезапуска изображение может быть недоступно.");
-          Alert.alert(
-            "Скриншот не сохранён",
-            "Изображение можно просмотреть сейчас, но постоянное сохранение не удалось. Попробуй выбрать его ещё раз."
-          );
-        }
+        setChartImage(selectedAsset);
+        setScreenshotObservation(buildScreenshotObservation(selectedAsset));
+        setScreenshotStatus(
+          "Скриншот загружен в текущий сеанс. Он не отправляется на сервер и не сохранится после закрытия приложения."
+        );
       }
     } catch (error) {
       Alert.alert(
         "Не удалось открыть изображения",
-        "Попробуй выбрать скриншот ещё раз. Если ошибка повторится, пришли её текст."
+        "Попробуй выбрать скриншот ещё раз. Если ошибка повторится, пришли текст ошибки."
       );
     }
   };
@@ -96,6 +47,7 @@ export default function App() {
   const clearScreenshot = () => {
     setChartImage(null);
     setScreenshotObservation(null);
+    setScreenshotStatus("Скриншот убран из текущего сеанса.");
   };
 
   return (
@@ -114,7 +66,7 @@ export default function App() {
             </Text>
           </View>
           <View style={styles.versionBadge}>
-            <Text style={styles.versionText}>v0.3.0</Text>
+            <Text style={styles.versionText}>v0.3.1 TEST</Text>
           </View>
         </View>
 
@@ -139,7 +91,7 @@ export default function App() {
                 <Text style={styles.imageDimensions}>
                   {chartImage.width} × {chartImage.height}
                 </Text>
-                <Text style={styles.persistenceStatus}>{persistenceStatus}</Text>
+                <Text style={styles.screenshotStatus}>{screenshotStatus}</Text>
               </View>
               <Pressable
                 onPress={clearScreenshot}
@@ -159,10 +111,10 @@ export default function App() {
               </View>
               <Text style={styles.uploadTitle}>Добавь скриншот графика</Text>
               <Text style={styles.uploadDescription}>
-                Выбери изображение из галереи iPhone или компьютера.
+                Выбери изображение из галереи iPhone.
               </Text>
-              <Text style={styles.persistenceStatus}>
-                {isRestoring ? "Проверяем сохранённый скриншот..." : persistenceStatus}
+              <Text style={styles.screenshotStatus}>
+                screenshotStatus
               </Text>
               <Pressable
                 onPress={chooseScreenshot}
@@ -258,7 +210,7 @@ export default function App() {
         </View>
 
         <Text style={styles.footer}>
-          Binary Intelligence · v0.3.0 · 25.12.2026
+          Binary Intelligence · v0.3.1 Preview · 25.12.2026
         </Text>
       </ScrollView>
     </SafeAreaView>
@@ -422,7 +374,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "700",
   },
-  persistenceStatus: {
+  screenshotStatus: {
     color: "#82E2C1",
     fontSize: 11,
     lineHeight: 16,
