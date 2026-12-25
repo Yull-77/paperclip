@@ -3,7 +3,7 @@ name: Publish Binary Intelligence v0.3.0 to Expo Snack
 on:
   push:
     branches:
-      - candidate/v0.3.0-snack-diagnostics
+      - candidate/v0.3.0-snack-online-resolve
     paths:
       - .github/workflows/publish-binary-intelligence-snack.yml
 
@@ -55,6 +55,7 @@ jobs:
             name: 'Binary Intelligence v0.3.0',
             description: 'Screenshot intake and persistent local screenshot storage prototype.',
             sdkVersion: '58.0.0',
+            online: true,
             files,
             dependencies: {
               'expo-image-picker': { version: '~58.0.10' },
@@ -63,6 +64,7 @@ jobs:
             },
           });
 
+          snack.setOnline(true);
           const state = await snack.getStateAsync();
           console.log('SNACK_SDK_VERSION=' + state.sdkVersion);
           console.log('SNACK_DEPENDENCIES=' + JSON.stringify(state.dependencies, null, 2));
