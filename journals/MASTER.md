@@ -5,11 +5,12 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 
 ## Current status
 
-The project is at the mobile foundation/prototype stage. The persistent screenshot-storage candidate remains **v0.3.0**. A separate **v0.3.1 Expo Go preview** has been created solely to inspect the UI and screenshot-picker flow while the Snack FileSystem issue is unresolved.
+The persistent screenshot-storage candidate remains **v0.3.0**. The current UI preview candidate is **v0.3.2**, a session-only Expo Go build created to inspect the iPhone interface and screenshot-picker flow while the FileSystem runtime issue in v0.3.0 remains unresolved.
 
 - Persistent-storage candidate: `candidate/v0.3.0-persistent-screenshot`
-- Separate UI preview: `candidate/v0.3.1-expo-go-preview`
-- Preview limitation: selected screenshot is held in memory for the current app session only.
+- Preview candidate: `candidate/v0.3.2-expo-go-preview-fix`
+- Historical preview v0.3.1: preserved separately.
+- Preview limitation: selected screenshot is held in app memory only; it is not restored after the app closes.
 - Documentation/governance baseline: `project/foundation-v1.0.0`
 - Approved release status: not promoted; `main` remains unchanged.
 - Binary Indicator Lab integration: not implemented.
@@ -27,16 +28,16 @@ The preserved v0.3.0 candidate contains:
 - Record device-provided file metadata.
 - App-managed persistent Documents copy with AsyncStorage metadata and startup restoration (implementation exists; physical iPhone test remains pending).
 
-## v0.3.1 preview capability
+## v0.3.2 preview capability
 
 The separate preview candidate contains:
-- Same visible application sections and screenshot selection / preview / remove flow.
-- Metadata-only observation card.
+- Screenshot selection from iPhone photo library, preview, metadata display, and remove action.
+- Correctly rendered current-session status message.
 - Both engines shown separately as disconnected.
 - No analysis or trading signal output.
 - Session-only screenshot state; no permanent copy or automatic restore.
 
-Do not treat the preview as a replacement for the v0.3.0 persistent-storage candidate. Do not interpret any implementation status as physical-device verified. See `journals/TESTING.md` and `docs/KNOWN-ISSUES.md`.
+Do not treat the preview as a replacement for v0.3.0. Do not interpret implementation as physical-device verified. See `journals/TESTING.md` and `docs/KNOWN-ISSUES.md`.
 
 ## Main project constraints
 
@@ -69,11 +70,12 @@ Do not treat the preview as a replacement for the v0.3.0 persistent-storage cand
 - v0.1.0 — initial mobile foundation and screenshot intake.
 - v0.2.0 — structured screenshot metadata.
 - v0.3.0 — persistent screenshot storage candidate; physical verification pending.
-- v0.3.1 — separate session-only Expo Go UI preview; physical verification pending.
+- v0.3.1 — separate session-only UI preview; preserved historical candidate.
+- v0.3.2 — session-only Expo Go UI preview with live status text correction.
 - project documentation foundation v1.0.0 — governance and documentation baseline.
 
 ## Immediate next actions
 
-1. Verify the v0.3.1 preview opens on the user's physical iPhone in Expo Go and that image picking/preview/removal works.
-2. Continue investigating KI-0001 and restore reliable Expo Go testing for the persistent v0.3.0 storage flow.
+1. Verify the v0.3.2 preview opens on the user's physical iPhone in Expo Go and that image picking/preview/removal works.
+2. Continue investigating KI-0001 and restore the persistent v0.3.0 storage flow.
 3. Keep both engines, visual recognition, and signal output disabled until their source adapters and tests are independently implemented and verified.
