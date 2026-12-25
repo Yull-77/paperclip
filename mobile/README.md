@@ -1,34 +1,35 @@
 # Binary Intelligence — mobile app
 
-Candidate version: **v0.1.0**  
+Candidate version: **v0.2.0**  
 Framework: **Expo SDK 58 / React Native 0.88**  
 Platforms: iOS and Android
 
 ## Current scope
 
-This is the first app foundation. It currently supports:
-- selecting a chart screenshot from the device library;
-- previewing and removing the selected screenshot;
-- showing the two future analysis engines as separate modules;
-- making it explicit that no trading signal is calculated yet.
+- Select, preview, and remove a chart screenshot from the device library.
+- Build a local structured observation record containing image filename, MIME type, dimensions, and file size when supplied by the platform.
+- Flag missing or small image dimensions for manual review; this is not a visual-quality verdict.
+- Keep Binary Indicator Lab and Интеллект700 as separate, unconnected placeholders.
+- Explicitly state which market data cannot be recovered from image metadata alone.
+- Keep BUY / SELL / WAIT disabled until both analytical engines are integrated and verified.
 
-The following are **not implemented in v0.1.0**:
-- chart recognition or candle extraction;
-- Binary Indicator Lab integration;
-- Интеллект700 integration;
-- combined decision logic or BUY / SELL / WAIT output;
-- server, account system, or analysis history.
+## Not implemented in v0.2.0
 
-## Run locally
+- Computer vision, OCR, candle or price-level recognition.
+- Binary Indicator Lab integration.
+- Интеллект700 integration.
+- Combined decision logic, trading signals, server, account system, or persistent analysis history.
 
-1. Install Node.js 22.13.x or newer on the supported Node.js release lines.
-2. Open a terminal in this `mobile` folder.
-3. Run `npm install`.
-4. Run `npx expo start`.
-5. Scan the QR code using a compatible Expo Go app on the iPhone.
+## Checks
 
-Do not install a beta Expo SDK for this candidate. The project is pinned to stable SDK 58.
+Run the pure metadata helper tests with:
+
+```sh
+npm test
+```
+
+These tests do not validate the Expo app on a physical iPhone. Device launch and image-picker permission still require a separate iPhone test.
 
 ## Version rule
 
-Do not overwrite files under `../versions/`. Every accepted code iteration must receive a new version snapshot and a matching entry in the root `CHANGELOG.md`. The candidate branch must not replace the working `main` branch without explicit user approval.
+Do not overwrite files under `../versions/`. Every code iteration gets a new version snapshot and a matching root `CHANGELOG.md` entry. Candidate work stays off `main` until the user explicitly approves promotion.
