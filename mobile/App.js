@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Alert,
   Image,
@@ -13,14 +13,54 @@ import {
 import * as ImagePicker from "expo-image-picker";
 
 import { buildScreenshotObservation, formatFileSize } from "./src/analysis/screenshotObservation";
+import {
+  loadSavedScreenshot,
+  removeSavedScreenshot,
+  saveScreenshot,
+} from "./src/storage/screenshotStorage";
 export default function App() {
   const [chartImage, setChartImage] = useState(null);
   const [screenshotObservation, setScreenshotObservation] = useState(null);
-  const [screenshotStatus, setScreenshotStatus] = useState(
-    "Тестовая сборка: скриншот хранится только до закрытия приложения."
+  const [isRestoring, setIsRestoring] = useState(true);
+  const [isBusy, setIsBusy] = useState(false);
+  const [persistenceStatus, setPersistenceStatus] = useState(
+    "Скриншот будет сохранён локально на этом устройстве."
   );
 
+  useEffect(() => {
+    let isActive = true;
+
+    const restoreScreenshot = async () => {
+      try {
+        const saved = await loadSavedScreenshot();
+        if (!isActive) return;
+
+        if (saved) {
+          setChartImage(saved);
+          setScreenshotObservation(buildScreenshotObservation(saved));
+          setPersistenceStatus("Сохранённый скриншот восстановлен из памяти приложения.");
+        } else {
+          setPersistenceStatus("Сохранённого скриншота пока нет.");
+        }
+      } catch (error) {
+        if (isActive) {
+          setPersistenceStatus("Не удалось проверить сохранённый скриншот.");
+        }
+      } finally {
+        if (isActive) setIsRestoring(false);
+      }
+    };
+
+    restoreScreenshot();
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
   const chooseScreenshot = async () => {
+    if (isBusy || isRestoring) return;
+    setIsBusy(true);
+
     try {
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ["images"],
@@ -30,24 +70,53 @@ export default function App() {
 
       if (!result.canceled && result.assets && result.assets.length > 0) {
         const selectedAsset = result.assets[0];
-        setChartImage(selectedAsset);
-        setScreenshotObservation(buildScreenshotObservation(selectedAsset));
-        setScreenshotStatus(
-          "Скриншот загружен в текущий сеанс. Он не отправляется на сервер и не сохранится после закрытия приложения."
+        setPersistenceStatus("Сохраняем копию скриншота на устройстве...");
+
+        const savedAsset = await saveScreenshot(selectedAsset);
+        setChartImage(savedAsset);
+        setScreenshotObservation(buildScreenshotObservation(savedAsset));
+        setPersistenceStatus(
+          "Скриншот сохранён локально. Он восстановится после полного закрытия и повторного открытия приложения."
         );
       }
     } catch (error) {
-      Alert.alert(
-        "Не удалось открыть изображения",
-        "Попробуй выбрать скриншот ещё раз. Если ошибка повторится, пришли текст ошибки."
+      setPersistenceStatus(
+        chartImage
+          ? "Новый скриншот не сохранён. Предыдущая сохранённая копия оставлена без изменений."
+          : "Не удалось сохранить выбранный скриншот."
       );
+      Alert.alert(
+        "Скриншот не сохранён",
+        "Не удалось создать и подтвердить локальную копию. Предыдущий сохранённый скриншот не заменён."
+      );
+    } finally {
+      setIsBusy(false);
     }
   };
 
-  const clearScreenshot = () => {
-    setChartImage(null);
-    setScreenshotObservation(null);
-    setScreenshotStatus("Скриншот убран из текущего сеанса.");
+  const clearScreenshot = async () => {
+    if (isBusy || isRestoring) return;
+    setIsBusy(true);
+    setPersistenceStatus("Удаляем сохранённый скриншот...");
+
+    try {
+      const result = await removeSavedScreenshot();
+      setChartImage(null);
+      setScreenshotObservation(null);
+      setPersistenceStatus(
+        result.fileDeleted
+          ? "Скриншот удалён из приложения и локального хранилища."
+          : "Скриншот удалён из истории приложения, но файл не удалось очистить автоматически."
+      );
+    } catch (error) {
+      setPersistenceStatus("Не удалось завершить удаление. Сохранённая копия не подтверждена как удалённая.");
+      Alert.alert(
+        "Не удалось удалить скриншот",
+        "Приложение не подтвердило удаление сохранённой записи. Попробуй ещё раз."
+      );
+    } finally {
+      setIsBusy(false);
+    }
   };
 
   return (
@@ -66,7 +135,7 @@ export default function App() {
             </Text>
           </View>
           <View style={styles.versionBadge}>
-            <Text style={styles.versionText}>v0.3.5 TEST</Text>
+            <Text style={styles.versionText}>v0.4.0</Text>
           </View>
         </View>
 
@@ -95,6 +164,7 @@ export default function App() {
               </View>
               <Pressable
                 onPress={clearScreenshot}
+                disabled={isBusy || isRestoring}
                 style={({ pressed }) => [
                   styles.secondaryButton,
                   pressed && styles.buttonPressed,
@@ -118,6 +188,7 @@ export default function App() {
               </Text>
               <Pressable
                 onPress={chooseScreenshot}
+                disabled={isBusy || isRestoring}
                 style={({ pressed }) => [
                   styles.primaryButton,
                   pressed && styles.buttonPressed,
