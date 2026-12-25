@@ -1,31 +1,44 @@
 # Binary Intelligence — master journal
 
-Last updated: 2026-12-25  
+Last updated: 2026-12-26  
 Repository: `Yull-77/Binary-Intelligence` (private)
 
-## Current candidate — v0.3.5 iPhone installer
+## Current candidate — v0.4.0 persistent screenshot foundation
 
-- Candidate branch: `candidate/v0.3.5-cocoapods-workspace-fix`
-- Baseline: `candidate/v0.3.4-ios-module-scan-fix`
-- Purpose: build standalone iOS package using the top-level CocoaPods workspace.
-- App version: 0.3.5; bundle ID: `com.yull77.binaryintelligence`.
-- Workspace discovery: top-level `ios/*.xcworkspace` only; the project-internal `.xcodeproj/project.xcworkspace` is rejected.
-- Retains `SWIFT_ENABLE_EXPLICIT_MODULES=NO`.
-- v0.3.3: Xcode compile failed when modulemap files were missing.
-- v0.3.4: Xcode compile failed because the script selected the nested project workspace and omitted Pods dependencies; see TEST-0009.
-- v0.3.5 native build: pending.
-- Sideloadly installation and physical iPhone testing: pending.
-- No Apple credentials or signing certificates are stored in repository.
-- `main`: unchanged; no candidate is promoted.
+- Candidate branch: `candidate/v0.4.0-persistent-screenshot`
+- Baseline: `candidate/v0.3.5-cocoapods-workspace-fix` at `d87f4146456ae104ab160b671346cabce45c93b3`
+- App/package version: 0.4.0; iOS build number 6; bundle ID `com.yull77.binaryintelligence`
+- Scope: journal 5100, Stage 2 — local screenshot persistence and app foundation.
+- Screenshot selection now calls the persistent storage layer.
+- Startup restore, replacement and clear are wired to the screen.
+- Screenshot bytes remain in app-private Documents storage; metadata remains in local AsyncStorage.
+- A local analysis-history storage scaffold is present; no analysis records are produced yet.
+- Expo SDK 58 storage dependencies are explicitly declared in both package.json and the Snack workflow.
+- Mobile CI: PASS; 20 unit tests passed, iOS JS bundle exported (625 modules).
+- Snack publication: PASS; https://snack.expo.dev/Sk8NQvN54OihPTVzQKlee
+- Physical iPhone runtime and full persistence flow: NOT RUN; KI-0001, KI-0002 and KI-0007 remain open.
+- Screenshot recognition and both analytical engines remain unimplemented. BUY / SELL / WAIT remain disabled.
+- `main`: unchanged; candidate is not promoted.
 
 ## Preserved prior candidates
 
+- v0.3.0: original persistent screenshot implementation, retained as historical snapshot.
+- v0.3.1 and v0.3.2: session-only Expo Go previews, preserved.
 - v0.3.3: initial standalone IPA workflow; failed Xcode compile preserved.
-- v0.3.4: explicit Swift module scanning workaround; actual root cause was workspace selection; preserved.
-- v0.3.2: session-only Expo Go preview; preserved.
-- v0.3.0: persistent screenshot storage; preserved and not replaced.
+- v0.3.4: Swift module scan workaround; failed due wrong workspace selection; preserved.
+- v0.3.5: top-level CocoaPods workspace detection correction; preserved.
+- project documentation foundation v1.0.0: governance baseline.
 
-The v0.3.5 app retains the session-only screenshot-preview behavior. It does not implement persistent storage, screenshot recognition, either analytical engine, or BUY / SELL / WAIT outputs.
+v0.4.0 continues the standalone iPhone installer line while restoring persistent screenshot storage. No previous version or branch was overwritten or removed.
+
+## Journal 5100 progress
+
+- Main plan: [journals/5100.md](5100.md)
+- Stage 1 source map: [journals/5100-stage-1-source-map.md](5100-stage-1-source-map.md) in branch `research/5100-stage-1-source-map`.
+- Stage 1 static source mapping is recorded.
+- Stage 2 app foundation is implemented in candidate v0.4.0 and passed automated tests/export.
+- Stage 2 physical iPhone/Expo Go verification is still pending.
+- Next: open the v0.4.0 Snack on the iPhone; test Photos permission, save, force-close/reopen, replace and clear. Record device/iOS/Expo Go versions and results.
 
 ## Main project constraints
 
@@ -46,6 +59,7 @@ The v0.3.5 app retains the session-only screenshot-preview behavior. It does not
 - Engine contracts: `docs/INTERFACE-CONTRACTS.md`
 - Work queue: `docs/WORK-QUEUE.md`
 - Known issues: `docs/KNOWN-ISSUES.md`
+- Storage design: `docs/SCREENSHOT-STORAGE-v0.4.0.md`
 - Tests: `docs/TEST-STRATEGY.md`, `journals/TESTING.md`
 - Privacy: `docs/PRIVACY-AND-DATA.md`
 - Release/versioning: `docs/RELEASE-AND-VERSIONING.md`
@@ -55,21 +69,12 @@ The v0.3.5 app retains the session-only screenshot-preview behavior. It does not
 ## Version history
 
 - v0.1.0 — initial mobile foundation and screenshot intake.
-- v0.2.0 — structured screenshot metadata.
-- v0.3.0 — persistent screenshot storage candidate.
+- v0.2.0 — structured screenshot intake metadata.
+- v0.3.0 — persistent screenshot-storage candidate.
 - v0.3.1 — separate session-only UI preview.
 - v0.3.2 — corrected session-only Expo Go preview.
 - v0.3.3 — initial standalone IPA candidate; native build failed.
 - v0.3.4 — Swift module scan workaround; failed due wrong workspace selection.
-- v0.3.5 — top-level CocoaPods workspace detection correction; build pending.
+- v0.3.5 — top-level CocoaPods workspace detection correction.
+- v0.4.0 — persistent screenshot foundation restored and wired to app; automated checks passed, physical iPhone verification pending.
 - project documentation foundation v1.0.0 — governance baseline.
-
-## Immediate next actions
-
-1. Verify v0.3.5 uses the top-level CocoaPods workspace and includes Pods dependencies.
-2. Complete Xcode Release build and generate unsigned IPA.
-3. Verify IPA archive and SHA-256.
-4. Install through Sideloadly on the user's iPhone.
-5. Verify first launch, Photos permission, selection, preview, and removal.
-6. Continue investigating preserved v0.3.0 persistence blocker.
-7. Keep both engines, visual recognition, and signal output disabled until independently integrated and verified.
