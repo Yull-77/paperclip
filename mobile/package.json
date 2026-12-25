@@ -1,6 +1,6 @@
 {
   "name": "binary-intelligence-mobile",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "private": true,
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
@@ -16,5 +16,5 @@
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo-file-system": "~58.0.18"
   },
-  "description": "Binary Intelligence v0.4.4 — persistent screenshots with Snackager pre-bundle verification."
+  "description": "Binary Intelligence v0.4.5 — persistent screenshots using Expo SDK 58 preloaded Snack modules."
 }
