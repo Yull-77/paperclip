@@ -7,15 +7,19 @@ Append-only record of research questions, evidence, assumptions, and conclusions
 **Date:** 2026-12-25  
 **Question:** Why did the v0.3.0 Snack runtime fail to resolve `expo-file-system`?
 
-**Evidence:**
+**Evidence reviewed on 2026-12-25:**
 - App source imports `Directory`, `File`, and `Paths` from `expo-file-system`.
-- The mobile package manifest declares `expo-file-system` for its Expo SDK.
-- Snack SDK diagnostics listed the dependency and returned no missing-dependency entries.
-- The user still observed a bundler/runtime error for the package.
+- The mobile package manifest declares `expo-file-system ~58.0.18`.
+- Official Expo SDK 58 documentation (modified 2026-12-04) recommends `~58.0.18`, lists iOS/Android/Expo Go support, and documents the same modern API import used by v0.3.0: https://docs.expo.dev/versions/v58.0.0/sdk/filesystem/
+- Snack SDK documentation states that `getStateAsync()` waits for dependency-resolution operations and that resolved dependencies may expose a `handle`: https://github.com/expo/snack/blob/main/docs/snack-sdk.md
+- Snack SDK state documentation separates resolved `dependencies` from `missingDependencies` and notes that SDK-preloaded packages may be omitted from the dependency list: https://github.com/expo/snack/blob/main/docs/snack-sdk-api/README.md
+- Earlier Snack diagnostics listed dependencies and showed no missing-dependency entries, but the user still observed the runtime module error.
 
-**Conclusion:** Cause is unresolved. A dependency being listed by Snack SDK is not proof that the actual runtime bundle resolves it. Candidate hypotheses include Snack dependency graph/installation behavior, version compatibility, package resolver constraints, and API/runtime mismatch.
+**Updated conclusion:** The current evidence does not point to an incorrect SDK 58 FileSystem package version or an unsupported modern API import. It also does not prove the Snack runtime can load the package. The actual failure may still be in Snack dependency registration/preloading, resolver bundle generation, or client runtime integration; no one hypothesis is confirmed.
 
-**Next research:** Minimal reproducible Snack using the same SDK, isolate FileSystem import/API, inspect exact bundler logs, compare a package-resolved Expo project build. Do not remove persistence as a workaround.
+**Next experiment:** Run the minimal isolated test on `candidate/diagnostic-snack-sdk58-filesystem`. The test logs Snack's SDK 58 preload classification, dependency resolver state/handle, and publishes an app that imports only File, Directory, and Paths. The workflow has not yet produced an observed run result, and the physical iPhone runtime has not been checked.
+
+**Decision:** Do not downgrade the dependency, swap to the legacy API, or remove persistent storage without evidence. Keep KI-0001 open.
 
 ## R-0002 — Screenshot visual recognition
 
