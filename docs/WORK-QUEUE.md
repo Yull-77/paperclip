@@ -1,13 +1,13 @@
 # Work queue
 
-Last updated: 2026-12-25  
+Last updated: 2026-12-26  
 Prioritization: blockers first, then prerequisites, then dependent capabilities.
 
 | ID | Priority | Work item | Status | Depends on |
 |---|---|---|---|---|
-| W-001 | P0 | Resolve Snack/runtime module-resolution blocker without removing persistence | Blocked / investigation open | v0.3.0 |
-| W-002 | P0 | Verify screenshot save, full restart restore, replace, and delete on physical iPhone | Implemented, not verified | W-001 |
-| W-003 | P1 | Inspect source and define the next app-code version scope | Not started | W-002 |
+| W-001 | P0 | Resolve Snack/runtime module-resolution blocker without removing persistence | In progress — v0.4.0 Snack saved with explicit dependencies; device runtime pending | v0.4.0 |
+| W-002 | P0 | Verify screenshot save, full restart restore, replace, and delete on physical iPhone | Implemented, not device-verified | W-001 |
+| W-003 | P1 | Inspect source and define the next app-code version scope | Completed for v0.4.0 scope | W-002 |
 | W-004 | P1 | Research screenshot recognition feasibility and define observation schema | Not started | W-002 |
 | W-005 | P1 | Catalogue required data inputs for each existing analytical engine | Not started | Source project access |
 | W-006 | P1 | Define market-data gap analysis and approved provider requirements | Not started | W-005 |
