@@ -1,3 +1,51 @@
+## TEST-0014 — v0.4.5 SDK58 Snack preloaded module correction
+
+**Date:** 2026-12-26  
+**Branch:** `candidate/v0.4.5-snack-preloaded-expo-modules`  
+**Base:** `candidate/v0.4.4-snackager-prebundle-verification`.
+
+### User-reported runtime failure
+
+The user shared iPhone screenshots of a red Snack runtime error:
+`Unable to fetch module expo-file-system@~58.0.18 for ios`.
+
+The stack reached `src/storage/screenshotStorage.js` while evaluating `App.js`; the UI never started.
+
+### Root-cause evidence
+
+- Expo SDK58 package manifest confirms `expo-file-system` version 58.0.18.
+- Official Snack SDK58 module map lists both FileSystem and AsyncStorage as preloaded/bundled modules.
+- Snack SDK's resolver does not create an external package bundle handle for a preloaded module.
+- v0.4.2 had incorrectly listed the two preloaded modules as external dependencies.
+- v0.4.4's required FileSystem handle check was therefore not valid; run 51845092851 failed because it treated an expected preloaded-module state as a failure.
+
+### v0.4.5 checks
+
+**Mobile workflow:** https://github.com/Yull-77/Binary-Intelligence/actions/runs/51845711955  
+**Result:** PASS.
+- Dependencies installed.
+- 20 tests passed, 0 failed.
+- Expo iOS JavaScript export passed (625 modules).
+
+**Snack workflow:** https://github.com/Yull-77/Binary-Intelligence/actions/runs/51845521777  
+**Result:** PASS.
+- Snack SDK installed.
+- `expo-image-picker@58.0.10` resolved with a pre-bundled handle.
+- SDK58 FileSystem and AsyncStorage were left to the preloaded runtime.
+- Snack source saveAsync passed.
+- Published Snack: https://snack.expo.dev/hJzLRU_BEkrYYoBnASatx.
+
+### Physical-device test still pending
+
+The user must open the v0.4.5 Snack in Expo Go and verify:
+1. The red FileSystem module-fetch error is gone.
+2. The app displays its UI.
+3. Photos permission and image picker work.
+4. Screenshot selection and preview work.
+5. Full app close/reopen restores the screenshot.
+6. Replacement and clear work across a full app restart.
+
+The Snack save/CI result is not a physical-device test. KI-0001 and KI-0002 remain open until the user confirms these steps.
 ## TEST-0013 — v0.4.2 final mobile validation result
 
 **Date:** 2026-12-26  
