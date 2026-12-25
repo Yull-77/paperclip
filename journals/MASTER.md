@@ -5,11 +5,12 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 
 ## Current status
 
-The project is at the mobile foundation/prototype stage. The latest application implementation candidate is **v0.3.0 — persistent screenshot storage**.
+The project is at the mobile foundation/prototype stage. The persistent screenshot-storage candidate remains **v0.3.0**. A separate **v0.3.1 Expo Go preview** has been created solely to inspect the UI and screenshot-picker flow while the Snack FileSystem issue is unresolved.
 
-- Baseline branch: `candidate/v0.3.0-persistent-screenshot`
-- Baseline commit recorded at foundation start: `c8aad026e146044522e1c96d008fdd9da528fec5`
-- Documentation/governance branch: `project/foundation-v1.0.0`
+- Persistent-storage candidate: `candidate/v0.3.0-persistent-screenshot`
+- Separate UI preview: `candidate/v0.3.1-expo-go-preview`
+- Preview limitation: selected screenshot is held in memory for the current app session only.
+- Documentation/governance baseline: `project/foundation-v1.0.0`
 - Approved release status: not promoted; `main` remains unchanged.
 - Binary Indicator Lab integration: not implemented.
 - Интеллект700 integration: not implemented.
@@ -17,16 +18,25 @@ The project is at the mobile foundation/prototype stage. The latest application 
 - Combined decision logic: not implemented.
 - BUY / SELL / WAIT outputs: disabled/not implemented.
 
-## Current app capability
+## v0.3.0 persistent app capability
 
-Recorded in the candidate source:
+The preserved v0.3.0 candidate contains:
 - Expo/React Native mobile UI.
 - Select chart screenshot from iPhone photo library.
 - Preview and clear selected screenshot.
 - Record device-provided file metadata.
-- Attempt to persist the screenshot in app Documents and metadata in AsyncStorage, restoring the most recent item on app open.
+- App-managed persistent Documents copy with AsyncStorage metadata and startup restoration (implementation exists; physical iPhone test remains pending).
 
-Do not interpret "implemented" as physical-device verified. See `journals/TESTING.md` and `docs/KNOWN-ISSUES.md`.
+## v0.3.1 preview capability
+
+The separate preview candidate contains:
+- Same visible application sections and screenshot selection / preview / remove flow.
+- Metadata-only observation card.
+- Both engines shown separately as disconnected.
+- No analysis or trading signal output.
+- Session-only screenshot state; no permanent copy or automatic restore.
+
+Do not treat the preview as a replacement for the v0.3.0 persistent-storage candidate. Do not interpret any implementation status as physical-device verified. See `journals/TESTING.md` and `docs/KNOWN-ISSUES.md`.
 
 ## Main project constraints
 
@@ -54,13 +64,16 @@ Do not interpret "implemented" as physical-device verified. See `journals/TESTIN
 - Decisions: `journals/DECISIONS.md`
 - Research: `journals/RESEARCH.md`
 
-## Version history at repository baseline
+## Version history
 
 - v0.1.0 — initial mobile foundation and screenshot intake.
-- v0.2.0 — structured screenshot metadata observation.
-- v0.3.0 — persistent screenshot storage implementation; physical iPhone verification remains pending.
-- project documentation foundation v1.0.0 — this governance/documentation baseline, held on a separate candidate branch and not an app release.
+- v0.2.0 — structured screenshot metadata.
+- v0.3.0 — persistent screenshot storage candidate; physical verification pending.
+- v0.3.1 — separate session-only Expo Go UI preview; physical verification pending.
+- project documentation foundation v1.0.0 — governance and documentation baseline.
 
-## Immediate next action
+## Immediate next actions
 
-Resolve KI-0001 and then complete the physical iPhone persistence test matrix. Do not start engine integration until the user and team have reviewed the roadmap and authoritative source versions for both engines.
+1. Verify the v0.3.1 preview opens on the user's physical iPhone in Expo Go and that image picking/preview/removal works.
+2. Continue investigating KI-0001 and restore reliable Expo Go testing for the persistent v0.3.0 storage flow.
+3. Keep both engines, visual recognition, and signal output disabled until their source adapters and tests are independently implemented and verified.
