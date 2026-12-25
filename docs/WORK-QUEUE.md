@@ -5,7 +5,7 @@ Prioritization: blockers first, then prerequisites, then dependent capabilities.
 
 | ID | Priority | Work item | Status | Depends on |
 |---|---|---|---|---|
-| W-001 | P0 | Resolve Snack/runtime module-resolution blocker without removing persistence | v0.4.6 failed on physical iPhone with Unable to resolve module expo-file-system.js; v0.4.7 removes FileSystem import and uses AsyncStorage JPEG Base64. Automated/device verification pending | v0.4.6 |
+| W-001 | P0 | Resolve Snack/runtime module-resolution blocker without removing persistence | v0.4.7 removes FileSystem import; mobile CI PASS (29 tests, 606-module iOS export) and Snack publication PASS; physical iPhone runtime/persistence pending | v0.4.6 |
 | W-002 | P0 | Verify screenshot save, full restart restore, replace, and delete on physical iPhone | Implemented in v0.4.7 candidate; physical-device test pending | W-001 |
 | W-003 | P1 | Inspect source and define the next app-code version scope | Completed for v0.4.0 scope | W-002 |
 | W-004 | P1 | Research screenshot recognition feasibility and define observation schema | Not started | W-002 |

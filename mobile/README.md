@@ -30,7 +30,7 @@ The analysis-history storage scaffold remains separate and does not yet receive 
 - @react-native-async-storage/async-storage@2.2.0 — provided by the SDK 58 Snack runtime.
 - expo-file-system — not used or declared by the v0.4.7 app.
 
-The publish workflow verifies the dependency state and checks that the app storage adapter contains no FileSystem import. Snack publication is not proof of physical-device runtime or persistence.
+The publish workflow verifies the dependency state and checks that the app storage adapter contains no FileSystem import. Published v0.4.7 Snack: https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ. Mobile CI passed (29 tests, iOS export 606 modules). Snack publication is not proof of physical-device runtime or persistence.
 
 ## Checks
 

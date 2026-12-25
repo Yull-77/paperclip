@@ -47,6 +47,8 @@ Last reviewed: 2026-12-26
 
 **v0.4.7 alternative implementation:** The new candidate removes the app's FileSystem import and dependency. It obtains JPEG Base64 from Expo ImagePicker and stores the image plus metadata in AsyncStorage. A two-slot replacement process verifies the staged record and active pointer before cleaning the prior slot. This is a new persistence backend, not proof of resolution: mobile CI, Snack publication and physical-device testing are still required. KI-0001 remains OPEN until the user sees the v0.4.7 interface and completes the screenshot lifecycle tests.
 
+**2026-12-26 v0.4.7 update:** v0.4.7 removes the app's FileSystem import/dependency and instead uses ImagePicker JPEG Base64 with local AsyncStorage. Mobile CI passed (29/29 tests; iOS export 606 modules) and Snack dependency validation/publication passed: https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ. This removes the specific unresolved FileSystem import path from the app source, but does not establish that Expo Go launches successfully or that AsyncStorage persists on the user's device. Keep KI-0001 OPEN until physical iPhone startup and screenshot save/restart/restore/replace/clear are confirmed.
+
 ## KI-0002 — v0.3.0 persistence not yet verified on physical iPhone
 
 **Status:** Open  

@@ -14,7 +14,8 @@ The app is being developed incrementally. The two engines must remain independen
 - Baseline: candidate/v0.4.6-snack-preloaded-dependency-manifest at 2d946ee117b25a8fb3e7da5c900dd5f98e13cbea.
 - v0.4.5 and v0.4.6 are preserved; the user reproduced Unable to resolve module expo-file-system.js on iPhone in both.
 - v0.4.7 removes the application's FileSystem import and package dependency, stores JPEG Base64 locally with AsyncStorage, and keeps screenshot save/restore/replace/clear behavior.
-- Automated mobile tests/export and Snack publication: pending.
+- Automated mobile validation: PASS — 29 tests, 0 failures; iOS export 606 modules.
+- Expo Snack: https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ (dependency validation/publication passed).
 - Physical iPhone runtime and persistence: pending.
 - main remains unchanged; user approval is required for promotion.
 - Screenshot recognition, both engine integrations, combined decisions, and BUY / SELL / WAIT outputs are not implemented.

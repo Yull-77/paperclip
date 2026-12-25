@@ -19,10 +19,10 @@ The user opened v0.4.6 on a physical iPhone and again received Unable to resolve
 
 ### Required CI and physical-device verification
 
-- [ ] Full mobile unit suite passes.
-- [ ] Expo iOS JavaScript export passes.
-- [ ] Snack state confirms ImagePicker external bundle and AsyncStorage SDK58 runtime module.
-- [ ] Snack source saves successfully.
+- [x] Full mobile unit suite passes — 29 passed, 0 failed; workflow 51849035308.
+- [x] Expo iOS JavaScript export passes — 606 modules; workflow 51849035308.
+- [x] Snack state confirms ImagePicker external bundle and AsyncStorage SDK58 runtime module; FileSystem absent.
+- [x] Snack source saves successfully — workflow 51849035333; https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ.
 - [ ] Physical iPhone opens v0.4.7 without FileSystem module-resolution error.
 - [ ] Photos picker returns Base64 data and preview appears.
 - [ ] Save → full close → reopen → restore passes.

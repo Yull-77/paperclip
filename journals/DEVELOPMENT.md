@@ -25,7 +25,9 @@ v0.4.7 implementation:
 
 Verification at commit creation:
 - Local isolated Base64 storage-core test: 9/9 PASS.
-- GitHub mobile workflow, Snack state validation/publication and physical iPhone checks: pending.
+- Mobile validation workflow 51849035308: PASS; 29 tests passed, 0 failed; Expo iOS export passed (606 modules).
+- Snack workflow 51849035333: PASS; ImagePicker 58.0.10 external bundle resolved; AsyncStorage 2.2.0 SDK58 runtime module confirmed; FileSystem absent; Snack published at https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ.
+- Physical iPhone/Expo Go runtime and persistence: pending.
 - No promotion to main.
 
 ## 2026-12-26 — v0.4.6 Snack dependency manifest correction

@@ -24,9 +24,26 @@ The user opened the v0.4.6 Snack on a physical iPhone and again received Unable 
 ## Automated checks
 
 - Local isolated storage-core tests: PASS — 9/9.
-- Full mobile unit suite: PENDING.
-- Expo iOS JavaScript export: PENDING.
-- Snack dependency-state validation and source publication: PENDING.
+- Full mobile unit suite: PASS — 29 passed, 0 failed; [workflow 51849035308](https://github.com/Yull-77/Binary-Intelligence/actions/runs/51849035308).
+- Expo iOS JavaScript export: PASS — 606 modules; [workflow 51849035308](https://github.com/Yull-77/Binary-Intelligence/actions/runs/51849035308).
+- Snack dependency-state validation: PASS — ImagePicker 58.0.10 external bundle handle present; AsyncStorage 2.2.0 present as SDK 58 runtime module; no FileSystem dependency or import detected.
+- Snack source publication: PASS — [workflow 51849035333](https://github.com/Yull-77/Binary-Intelligence/actions/runs/51849035333); [published Snack](https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ).
+
+## Automated workflow evidence
+
+**Mobile validation:** [PASS — workflow 51849035308](https://github.com/Yull-77/Binary-Intelligence/actions/runs/51849035308)
+- Dependency installation: PASS.
+- Unit tests: 29 passed, 0 failed.
+- Expo iOS JavaScript export: PASS — 606 modules.
+- Workflow conclusion: success.
+
+**Snack dependency validation and publication:** [PASS — workflow 51849035333](https://github.com/Yull-77/Binary-Intelligence/actions/runs/51849035333)
+- App/package version 0.4.7; iOS build 13: PASS.
+- FileSystem package/import absent from app manifest and storage adapter: PASS.
+- ImagePicker 58.0.10 external handle: PASS.
+- AsyncStorage 2.2.0 SDK58 runtime module: PASS.
+- Snack saveAsync: PASS.
+- Published Snack: https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ
 
 ## Physical iPhone / Expo Go
 
