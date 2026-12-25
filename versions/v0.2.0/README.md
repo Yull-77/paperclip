@@ -22,7 +22,9 @@ Platforms: iOS and Android
 
 ## Checks
 
-Run the pure metadata helper tests with:
+The candidate branch also has a GitHub Actions workflow that installs dependencies, runs the tests, and bundles the iOS JavaScript on a cloud runner after each candidate-branch push.
+
+Run the pure metadata helper tests locally with:
 
 ```sh
 npm test
