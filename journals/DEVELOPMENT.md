@@ -1,3 +1,33 @@
+## 2026-12-26 — v0.4.6 Snack dependency manifest correction
+
+**Branch:** `candidate/v0.4.6-snack-preloaded-dependency-manifest`  
+**Baseline:** `candidate/v0.4.5-snack-preloaded-expo-modules` at `c05199c1984eacba237079b455a5dfbd898c68c8`.  
+**User evidence:** physical iPhone screenshots from v0.4.5 showing `Unable to resolve module 'expo-file-system.js'` at `src/storage/screenshotStorage.js`.
+
+Root-cause investigation:
+- Re-read Binary Intelligence `agents.md` and Stage 2 of journal 5100 before editing.
+- Inspected the official Snack SDK source: SDK 58's preloaded-module registry, dependency resolver, state, and `saveAsync` payload.
+- SDK 58 marks FileSystem and AsyncStorage as bundled/preloaded. It skips external Snackager resolution for these entries.
+- The saved Snack manifest is generated from the Snack SDK's `state.dependencies`.
+- v0.4.5 omitted FileSystem and AsyncStorage from the dependency object entirely. The manifest therefore did not declare imports required by the app.
+- Corrective rule: include exact-version dependency entries in Snack SDK state; SDK 58 skips external bundling while the saved manifest retains them.
+
+v0.4.6 implementation:
+- Bump package/app version to 0.4.6 and iOS build number to 12.
+- Update the displayed version only; preserve app screen behavior.
+- Pass ImagePicker, FileSystem and AsyncStorage dependency entries into Snack SDK.
+- Assert all entries remain in SDK state with exact versions and no errors.
+- Assert ImagePicker has an external bundle handle; assert SDK 58 preloaded modules do not.
+- Publish the exact validated dependency state rather than rebuilding a reduced object.
+- Preserve screenshot storage logic and storage tests unchanged.
+- Add immutable snapshot under `versions/v0.4.6/`.
+
+Verification at commit creation:
+- Mobile tests and Expo iOS export: pending.
+- Snack dependency-state validation/publication: pending.
+- Physical iPhone/Expo Go startup and persistence: pending.
+- No promotion to main.
+
 ## 2026-12-26 — v0.4.5 corrected Snack SDK58 preloaded modules
 
 **Branch:** `candidate/v0.4.5-snack-preloaded-expo-modules`  

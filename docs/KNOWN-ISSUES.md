@@ -39,6 +39,8 @@ Last reviewed: 2026-12-26
 
 **2026-12-26 v0.4.5 root-cause correction:** The user supplied physical iPhone screenshots of the `Unable to fetch module expo-file-system@~58.0.18 for ios` error. Investigation confirmed that SDK58 Snack runtime preloads FileSystem and AsyncStorage; the package version 58.0.18 itself is valid. v0.4.5 no longer requests these modules as external Snackager packages and resolves only `expo-image-picker@58.0.10` externally. Mobile CI and Snack preflight/publication passed (20/20 tests, 625-module iOS export, published Snack https://snack.expo.dev/hJzLRU_BEkrYYoBnASatx). This is an implementation correction, but the issue remains OPEN until the user confirms the red error is gone on the physical iPhone and completes the image save/restart/restore/replace/clear tests.
 
+**2026-12-26 v0.4.5 physical-device failure:** The user opened the v0.4.5 Snack on iPhone and received `Unable to resolve module 'expo-file-system.js'`. This confirms the v0.4.5 correction did not fix runtime resolution. The v0.4.6 candidate registers FileSystem and AsyncStorage in the saved Snack dependency manifest at exact versions while relying on SDK 58 to skip external bundles. CI and iPhone verification are pending. Keep KI-0001 open until the app starts on iPhone and the screenshot flow passes.
+
 ## KI-0002 — v0.3.0 persistence not yet verified on physical iPhone
 
 **Status:** Open  

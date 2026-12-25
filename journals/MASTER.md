@@ -3,19 +3,18 @@
 Last updated: 2026-12-26  
 Repository: `Yull-77/Binary-Intelligence` (private)
 
-## Current candidate — v0.4.5 Snack SDK 58 preloaded modules
+## Current candidate — v0.4.6 SDK 58 dependency manifest correction
 
-- Candidate branch: `candidate/v0.4.5-snack-preloaded-expo-modules`
-- Base: `candidate/v0.4.4-snackager-prebundle-verification`
-- App/package version: 0.4.5; iOS build number 11; bundle ID `com.yull77.binaryintelligence`
+- Candidate branch: `candidate/v0.4.6-snack-preloaded-dependency-manifest`
+- Base branch: `candidate/v0.4.5-snack-preloaded-expo-modules`
+- Base commit: `c05199c1984eacba237079b455a5dfbd898c68c8`
+- App/package version: 0.4.6; iOS build number 12; bundle ID `com.yull77.binaryintelligence`
 - Plan: journal 5100, Stage 2 — app foundation and local screenshot persistence.
-- Local screenshot save, restore, replacement and clear remain wired to app-private Documents storage and AsyncStorage.
-- SDK 58 Snack runtime's preloaded FileSystem and AsyncStorage modules are used; these are not requested as external Snackager bundles.
-- Snackager externally resolved `expo-image-picker@58.0.10` and returned a valid bundle handle before publication.
-- Mobile validation: PASS — 20 tests, 0 failures, iOS JS export passed (625 modules).
-- Snack dependency preflight and source publication: PASS — https://snack.expo.dev/hJzLRU_BEkrYYoBnASatx.
-- Physical iPhone / Expo Go verification: NOT YET RUN. KI-0001, KI-0002 and KI-0007 remain open until the user confirms runtime and persistence on the device.
-- Screenshot recognition and both analytical engines remain unimplemented. BUY / SELL / WAIT remain disabled.
+- User physically tested v0.4.5 and reported `Unable to resolve module 'expo-file-system.js'`; app UI did not start.
+- Root cause: v0.4.5 omitted FileSystem and AsyncStorage entries from the saved Snack dependency state. SDK 58 skips external bundling for these preloaded entries but does not auto-insert omitted entries into the saved manifest.
+- v0.4.6 registers exact-version entries, verifies them in Snack SDK state and publishes the same validated dependency state.
+- Screenshot persistence code remains unchanged. No recognition, engine integration or signal output added.
+- Automated checks/publication and physical iPhone verification: pending.
 - `main`: unchanged; candidate is not promoted.
 
 ## Preserved prior candidates
@@ -30,16 +29,16 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 - v0.4.2: explicit external dependency manifest candidate; user reproduced FileSystem fetch failure, preserved.
 - v0.4.3: dependency-resolution diagnostic; workflow/control-script issues, preserved.
 - v0.4.4: preflight incorrectly required an external handle for SDK58-preloaded FileSystem; preserved.
-- v0.4.5: uses SDK58-preloaded FileSystem/AsyncStorage, external ImagePicker preflight passes; physical iPhone check pending.
+- v0.4.5: preserved; user reproduced a FileSystem resolution error on physical iPhone because the preloaded dependency entries were omitted from its saved Snack manifest.
 
 ## Journal 5100 progress
 
 - Main plan: [journals/5100.md](5100.md)
 - Stage 1 source map: [5100-stage-1-source-map.md](5100-stage-1-source-map.md), branch `research/5100-stage-1-source-map`.
 - Stage 1 static source mapping: recorded.
-- Stage 2 app foundation: persistence implementation, automated tests and SDK58 Snack dependency correction passed.
+- Stage 2 app foundation: persistence implementation and automated storage tests exist. Snack runtime remains blocked: v0.4.5 failed on physical iPhone; v0.4.6 addresses the missing dependency-manifest entries.
 - Stage 2 physical iPhone/Expo Go verification remains pending.
-- Next: open the v0.4.5 Snack on the iPhone; confirm the red FileSystem fetch error is gone, then test Photos permission, save, force-close/reopen/restore, replace and clear. Record iOS and Expo Go versions plus results.
+- Next: await v0.4.6 automated dependency-state validation and Snack publication, then open its exact Snack URL on the iPhone and test Photos permission, save, force-close/reopen/restore, replace and clear. Record iOS and Expo Go versions plus results.
 
 ## Main project constraints
 

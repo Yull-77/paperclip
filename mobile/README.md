@@ -1,6 +1,6 @@
 # Binary Intelligence — mobile app
 
-Candidate version: **v0.4.0**  
+Candidate version: **v0.4.6**  
 Framework: **Expo SDK 58 / React Native 0.88**  
 Target: **iPhone / iOS**  
 Bundle identifier: `com.yull77.binaryintelligence`
@@ -23,22 +23,20 @@ Screenshot bytes and metadata stay on the device in app-private storage. There i
 
 An analysis-history storage scaffold is included for later stages. It does not yet receive analysis records because there is no screenshot recognition or analytical output.
 
-## Expo Go preview
+## Expo Snack dependency manifest
 
-Snack candidate: https://snack.expo.dev/hJzLRU_BEkrYYoBnASatx
+The v0.4.6 Snack workflow registers all required dependencies in the saved Snack manifest:
+- `expo-image-picker@58.0.10` — externally bundled.
+- `expo-file-system@58.0.18` — SDK 58 bundled module, explicitly registered in the manifest.
+- `@react-native-async-storage/async-storage@2.2.0` — SDK 58 bundled module, explicitly registered in the manifest.
 
-The Snack workflow explicitly lists Expo SDK 58 dependencies:
-- expo-image-picker ~58.0.10
-- expo-file-system ~58.0.18
-- @react-native-async-storage/async-storage 2.2.0
-
-Snack source publication and iOS JavaScript export passed. Physical iPhone runtime, Photos permissions, persistent save/restart/restore, replacement and clear still require testing.
+The workflow verifies exact dependency entries in Snack SDK state before publication. A successful Snack save does not prove physical iPhone runtime or persistence.
 
 ## Checks
 
-Run the unit suite with `npm test`. Current automated result: 20 tests passed, 0 failed. The test suite uses in-memory adapters for storage-core logic; it does not verify physical iOS filesystem persistence.
+Run the unit suite with `npm test`. Tests use in-memory adapters for storage-core logic; they do not verify physical iOS filesystem persistence.
 
-## Not implemented in v0.4.0
+## Not implemented in v0.4.6
 
 - OCR/computer vision or candle/level recognition.
 - Binary Indicator Lab integration.
@@ -48,4 +46,4 @@ Run the unit suite with `npm test`. Current automated result: 20 tests passed, 0
 
 ## Version rule
 
-Do not overwrite files under `../versions/`. Every code iteration gets a new version snapshot and a matching root `CHANGELOG.md` entry. Candidate work stays off `main` until the user explicitly approves promotion.
+Do not overwrite files under `../versions/`. Every code iteration gets a new version and matching root `CHANGELOG.md` entry. Candidate work stays off `main` until the user explicitly approves promotion.

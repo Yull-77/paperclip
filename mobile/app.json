@@ -2,7 +2,7 @@
   "expo": {
     "name": "Binary Intelligence",
     "slug": "binary-intelligence",
-    "version": "0.4.5",
+    "version": "0.4.6",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "scheme": "binaryintelligence",
@@ -12,7 +12,7 @@
     ],
     "ios": {
       "bundleIdentifier": "com.yull77.binaryintelligence",
-      "buildNumber": "11",
+      "buildNumber": "12",
       "supportsTablet": false
     },
     "plugins": [

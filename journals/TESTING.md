@@ -1,3 +1,31 @@
+## TEST-0015 — v0.4.6 registered SDK 58 dependency manifest (pending)
+
+**Date:** 2026-12-26  
+**Branch:** `candidate/v0.4.6-snack-preloaded-dependency-manifest`  
+**Base commit:** `c05199c1984eacba237079b455a5dfbd898c68c8`
+
+### User-reported v0.4.5 result
+
+The user opened the v0.4.5 Snack on a physical iPhone. Expo Go reported `Unable to resolve module 'expo-file-system.js'` during evaluation of `src/storage/screenshotStorage.js`. The app did not reach its UI.
+
+### Root cause
+
+Snack SDK source inspection showed that SDK 58 marks FileSystem and AsyncStorage as preloaded/bundled and skips external resolution for them. Its save payload still serializes dependencies from Snack SDK state. v0.4.5 omitted these entries, leaving app imports undeclared in the saved Snack manifest.
+
+### v0.4.6 verification
+
+- [ ] Exact entries exist in Snack SDK state: ImagePicker 58.0.10, FileSystem 58.0.18, AsyncStorage 2.2.0.
+- [ ] ImagePicker external bundle handle is present.
+- [ ] FileSystem and AsyncStorage are manifest entries with no external bundle handles.
+- [ ] No missing peer dependencies or dependency errors.
+- [ ] Mobile unit tests pass.
+- [ ] Expo iOS JavaScript export passes.
+- [ ] Snack source save succeeds.
+- [ ] Physical iPhone opens v0.4.6 without module-resolution errors.
+- [ ] Photos picker, screenshot save/preview, full restart restore, replacement and clear pass.
+
+A passing CI export or Snack save is not physical-device verification. Append evidence after actual workflow/device results are available.
+
 ## TEST-0014 — v0.4.5 SDK58 Snack preloaded module correction
 
 **Date:** 2026-12-26  
