@@ -18,7 +18,8 @@ Not included:
 
 Verification:
 - Source review completed.
-- Automated tests and physical iPhone launch have not yet been run in this environment.
+- Four metadata-helper test cases passed in an isolated Node test run.
+- The committed `npm test` command has not yet been run inside the mobile project; Expo launch and physical iPhone verification remain pending.
 
 ## v0.1.0 — 2026-12-25 — Initial mobile foundation
 
