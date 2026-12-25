@@ -2,6 +2,13 @@
 
 Append-only chronological record. New entries go at the top. If a past entry needs correction, add a dated correction; do not silently erase history.
 
+## 2026-12-25 — Snack resolver timeout safeguard
+
+**Branch:** `candidate/diagnostic-snack-sdk58-filesystem`  
+**Commit:** `c43300b1a5e410a7ac452871bf3c864ed846165f`
+
+The first diagnostic Actions attempts passed checkout, Node setup and Snack SDK installation, then remained in the resolver/publish step. Added a five-minute step timeout and explicit before/after logs around dependency resolution and publication. This is an observability improvement only. No mobile app source, dependency manifest, storage implementation, or engine logic changed. The resulting run has not yet been observed to completion; KI-0001 remains open.
+
 ## 2026-12-25 — KI-0001 SDK/API compatibility check and isolated test preparation
 
 **Investigation branch:** `candidate/diagnostic-snack-sdk58-filesystem`  
