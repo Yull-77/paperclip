@@ -1,0 +1,165 @@
+name: Isolated Snack SDK 58 FileSystem diagnostic
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .github/workflows/snack-filesystem-smoke.yml
+      - diagnostics/snack-filesystem-smoke/README.md
+  push:
+    branches:
+      - candidate/diagnostic-snack-sdk58-pr
+    paths:
+      - .github/workflows/snack-filesystem-smoke.yml
+      - diagnostics/snack-filesystem-smoke/README.md
+
+permissions:
+  contents: read
+
+jobs:
+  publish-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out diagnostic branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Snack SDK
+        run: npm install --no-save snack-sdk@latest
+
+      - name: Resolve FileSystem dependency and publish minimal Snack
+        env:
+          GITHUB_STEP_SUMMARY: ${{ github.step_summary }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          import { Snack, isModulePreloaded, getSupportedSDKVersions } from 'snack-sdk';
+
+          const sdkVersion = '58.0.0';
+          const packageVersion = '58.0.18';
+          const preloaded = isModulePreloaded('expo-file-system', sdkVersion);
+
+          const appCode = String.raw`
+          import React from 'react';
+          import { View, Text, StyleSheet } from 'react-native';
+          import { File, Directory, Paths } from 'expo-file-system';
+
+          export default function App() {
+            const exportsAvailable =
+              typeof File === 'function' &&
+              typeof Directory === 'function' &&
+              typeof Paths === 'object';
+
+            return (
+              <View style={styles.screen}>
+                <Text style={styles.title}>Binary Intelligence — diagnostic</Text>
+                <Text style={styles.status}>
+                  {exportsAvailable ? 'FileSystem module loaded successfully' : 'FileSystem exports are unavailable'}
+                </Text>
+                <Text style={styles.detail}>SDK: 58.0.0</Text>
+                <Text style={styles.detail}>File: {typeof File}</Text>
+                <Text style={styles.detail}>Directory: {typeof Directory}</Text>
+                <Text style={styles.detail}>Paths: {typeof Paths}</Text>
+                <Text style={styles.note}>
+                  This test does not access, modify, or upload personal files.
+                </Text>
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            screen: {
+              flex: 1,
+              backgroundColor: '#08111F',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: 28,
+            },
+            title: {
+              color: '#F4F7FB',
+              fontSize: 21,
+              fontWeight: '800',
+              textAlign: 'center',
+              marginBottom: 22,
+            },
+            status: {
+              color: '#82E2C1',
+              fontSize: 17,
+              fontWeight: '700',
+              textAlign: 'center',
+              marginBottom: 18,
+            },
+            detail: {
+              color: '#DCE5EF',
+              fontSize: 14,
+              marginTop: 5,
+            },
+            note: {
+              color: '#91A0B4',
+              fontSize: 12,
+              textAlign: 'center',
+              marginTop: 24,
+            },
+          });
+          `;
+
+          const snack = new Snack({
+            name: 'Binary Intelligence — FileSystem SDK 58 diagnostic',
+            description: 'Minimal module-resolution smoke test. No personal files are accessed.',
+            sdkVersion,
+            online: true,
+            files: {
+              'App.js': { type: 'CODE', contents: appCode },
+            },
+            dependencies: {
+              'expo-file-system': { version: packageVersion },
+            },
+          });
+
+          const state = await snack.getStateAsync();
+          const dependency = state.dependencies?.['expo-file-system'];
+          const missing = state.missingDependencies ?? {};
+
+          console.log('SNACK_SUPPORTED_SDKS=' + JSON.stringify(getSupportedSDKVersions()));
+          console.log('SNACK_SDK_VERSION=' + state.sdkVersion);
+          console.log('FILESYSTEM_PRELOADED=' + preloaded);
+          console.log('FILESYSTEM_DEPENDENCY=' + JSON.stringify(dependency ?? null));
+          console.log('SNACK_MISSING_DEPENDENCIES=' + JSON.stringify(missing));
+
+          if (dependency?.error) {
+            throw new Error('expo-file-system dependency resolver failed: ' + dependency.error.message);
+          }
+          if (!preloaded && !dependency?.handle) {
+            throw new Error('expo-file-system is not preloaded and no resolved dependency handle was produced.');
+          }
+          if (Object.keys(missing).length > 0) {
+            throw new Error('Snack reports unresolved peer dependencies: ' + JSON.stringify(missing));
+          }
+
+          const saved = await snack.saveAsync({ ignoreUser: true });
+          if (!saved?.id) {
+            throw new Error('Expo Snack did not return a saved Snack ID.');
+          }
+
+          const url = 'https://snack.expo.dev/' + saved.id;
+          const lines = [
+            '# FileSystem SDK 58 smoke test',
+            '',
+            '**Snack:** ' + url,
+            '**SDK:** ' + state.sdkVersion,
+            '**expo-file-system version requested:** ' + packageVersion,
+            '**Preloaded by Snack SDK:** ' + preloaded,
+            '**Resolved dependency handle present:** ' + Boolean(dependency?.handle),
+            '**Missing dependencies:** ' + Object.keys(missing).length,
+            '',
+            'This confirms dependency preparation/publication only. Physical iPhone runtime verification is still required.',
+          ];
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\\n') + '\\n');
+          console.log('SNACK_URL=' + url);
+          console.log('SNACK_ID=' + saved.id);
+          NODE
