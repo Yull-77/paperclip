@@ -1,3 +1,24 @@
+## 2026-12-26 — v0.4.7 replacement and restore after full Expo Go restart
+
+**Branch:** candidate/v0.4.7-asyncstorage-base64-screenshot  
+**Candidate commit before evidence update:** 493272c1ce3821140eda0643143017d540e6505c  
+**Evidence:** user-provided iPhone screenshots showing a new motorcycle-wheel image saved and then restored after a complete Expo Go close/reopen.
+
+Confirmed:
+- The user selected a different image from the previous 1170 × 2532 chart/video screenshot.
+- The app displayed the new image and local-save confirmation.
+- New record shown: `chart-1798233846483.jpg`, JPEG, 2268 × 4032 px, 4.86 MB.
+- The user fully closed Expo Go and reopened the same v0.4.7 Snack.
+- The same new motorcycle-wheel image reappeared automatically; filename and dimensions match the new selection, and the app showed its restore status.
+- The previous screenshot was no longer active. This confirms the replacement flow and persistence of the replacement across a full process restart.
+- The 4.86 MB image also passed a basic larger-image save/restore smoke test.
+
+Still unverified:
+- Press «Убрать скриншот», fully close/reopen Expo Go and confirm the image does not return.
+- Maximum image-size, low-storage and memory-pressure limits are not established.
+
+No application code changed. Screenshot bytes were not committed to GitHub; only filenames, dimensions, size and test outcome are recorded. Candidate remains unpromoted.
+
 ## 2026-12-26 — v0.4.7 restore after full Expo Go restart
 
 **Branch:** candidate/v0.4.7-asyncstorage-base64-screenshot  

@@ -28,7 +28,7 @@ Verification:
 - Local isolated Base64 core tests: PASS — 9/9.
 - Mobile validation: PASS — workflow 51849035308; 29 tests passed, 0 failed; iOS export passed with 606 modules.
 - Snack dependency validation/publication: PASS — workflow 51849035333; https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ.
-- Physical iPhone: PASS — no FileSystem error; image selection, preview and current-session AsyncStorage save/read-back succeeded. Full Expo Go close/reopen: PASS — saved screenshot automatically restored without reselection; same 1170 × 2532 JPEG, 1.42 MB. Replacement and clear across restarts remain pending.
+- Physical iPhone: PASS — no FileSystem error; image selection, preview and save/read-back succeeded. Full Expo Go close/reopen restore: PASS. Replacement: PASS — new `chart-1798233846483.jpg`, JPEG 2268 × 4032, 4.86 MB, replaced the prior image and automatically restored after a full restart. A 4.86 MB larger-image smoke test passed. Clear after restart remains pending.
 
 No screenshot recognition, engine integration or trading signal logic added. v0.4.5 and v0.4.6 remain preserved with physical-device errors documented. No promotion to main.
 

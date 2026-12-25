@@ -60,12 +60,21 @@ The user opened the v0.4.6 Snack on a physical iPhone and again received Unable 
 - The app showed the status text: "Сохранённый скриншот восстановлен из памяти приложения."
 - The restored image retained the same filename and metadata: 1170 × 2532 px, 1.42 MB JPEG.
 
-**Still pending:**
-1. Replace the screenshot, fully close/reopen Expo Go, and confirm only the new screenshot is restored.
-2. Clear the screenshot, fully close/reopen Expo Go, and confirm the screenshot stays absent.
-3. Test a larger screenshot and record storage/memory behavior.
+**Replacement and restore of the replacement: PASS (user-provided iPhone screenshots, 2026-12-26).**
+- The user selected a different image (a motorcycle wheel) and the app displayed the local-save success message.
+- New record shown by the app: `chart-1798233846483.jpg`, JPEG, 2268 × 4032 px, 4.86 MB.
+- After a full Expo Go close/reopen, the motorcycle-wheel image reappeared automatically with the same filename and dimensions and the restore status message.
+- The previous 1170 × 2532 image was no longer the active image.
+- This confirms replacement and persistence of the replacement on this physical iPhone.
 
-Current physical-device status: startup, picker, preview, current-session save/read-back and restore after full app closure are confirmed. Replacement and deletion across restarts remain unverified. The entire Stage 2 device acceptance is therefore still open.
+**Larger-image smoke test: PASS for the tested sample.**
+- A 4.86 MB JPEG at 2268 × 4032 px was saved and restored after restart.
+- This does not establish an upper file-size limit or behavior under low-storage/memory pressure.
+
+**Still pending:**
+1. Clear the screenshot, fully close/reopen Expo Go, and confirm the screenshot stays absent.
+
+Current physical-device status: startup, picker, preview, save/read-back, full restart restore, replacement and restore of the replacement are confirmed. Clear across a full restart remains unverified. The entire Stage 2 device acceptance is therefore still open.
 
 Passing automated tests, JavaScript export or Snack save does not substitute for these physical-device checks.
 

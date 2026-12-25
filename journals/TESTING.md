@@ -30,11 +30,11 @@ The user opened v0.4.6 on a physical iPhone and again received Unable to resolve
 - [x] The selected image is reported as JPEG, 1170 × 2532 px, 1.42 MB.
 - [x] The app displayed its successful local-save confirmation. In v0.4.7 this confirmation is only set after the storage core writes the Base64 record, reads it back, verifies it and confirms the active-slot pointer within the current session.
 - [x] Force-close Expo Go completely and reopen v0.4.7; the previous screenshot reappeared automatically without selecting it again. User-provided iPhone evidence, 2026-12-26.
-- [ ] Replace the screenshot, force-close/reopen, and confirm the new screenshot restores.
+- [x] Replace the screenshot with a different image, fully close/reopen Expo Go, and confirm the new screenshot restores. User-provided iPhone evidence, 2026-12-26: new record `chart-1798233846483.jpg`, JPEG, 2268 × 4032 px, 4.86 MB; after restart the same image, filename and dimensions returned with the "Сохранённый скриншот восстановлен из памяти приложения." status.
 - [ ] Clear the screenshot, force-close/reopen, and confirm it stays absent.
-- [ ] Test a larger screenshot and record storage/memory behavior.
+- [x] Larger-image smoke test: the 4.86 MB / 2268 × 4032 JPEG was saved and restored after a full restart. This confirms this sample size only; maximum size, low-storage and memory limits are not established.
 
-Current result: startup, picker, preview, current-session save/read-back, and persistence across a full Expo Go close/reopen are confirmed on the iPhone. Replacement and clear across full restarts remain pending. The displayed content was used to test intake/storage only; chart recognition is not implemented.
+Current result: startup, picker, preview, current-session save/read-back, restore after a full Expo Go close/reopen, replacement with a different image followed by full-restart restore, and a 4.86 MB large-image smoke test are confirmed on the iPhone. Clear across a full restart remains pending. The displayed content was used to test intake/storage only; chart recognition is not implemented.
 
 The isolated in-memory core tests do not prove AsyncStorage persistence or Expo Go runtime. Do not close KI-0001/KI-0002 until physical-device evidence is recorded.
 

@@ -17,7 +17,7 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 - Image recognition and both analytical engines remain unimplemented. BUY / SELL / WAIT remain disabled.
 - Mobile validation: PASS — workflow 51849035308; 29 tests passed, 0 failed; iOS export passed (606 modules).
 - Snack dependency-state validation/publication: PASS — workflow 51849035333; https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ.
-- Physical iPhone: PASS for launch, image selection, preview, current-session save/read-back and persistence across a full Expo Go close/reopen. The screenshot automatically reappeared without reselection (1170 × 2532 JPEG, 1.42 MB). Replacement and deletion across restarts remain pending.
+- Physical iPhone: PASS for launch, image selection, preview, current-session save/read-back, full restart restore, replacement with a different image followed by full restart restore, and a 4.86 MB large-image smoke test. New image `chart-1798233846483.jpg`, 2268 × 4032 JPEG, 4.86 MB, reappeared after restart without reselection. Clear across a full restart remains pending.
 - main: unchanged; candidate is not promoted.
 
 ## Preserved v0.4.6 candidate
@@ -47,8 +47,8 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 - Stage 1 source map: [5100-stage-1-source-map.md](5100-stage-1-source-map.md), branch `research/5100-stage-1-source-map`.
 - Stage 1 static source mapping: recorded.
 - Stage 2 app foundation: v0.4.0–v0.4.6 local persistence candidates are preserved. v0.4.5 and v0.4.6 failed to start on the physical iPhone because FileSystem could not be resolved. v0.4.7 removes that runtime dependency; mobile CI and Snack publication passed; physical iPhone verification pending.
-- Stage 2 physical iPhone/Expo Go: launch, image selection, preview, current-session save/read-back and full-close/reopen restoration confirmed. Replacement and deletion across restarts still pending.
-- Next: test replacement: select a different screenshot, save it, fully close/reopen Expo Go, and confirm the new image appears without reselection. After that test clear across a full restart.
+- Stage 2 physical iPhone/Expo Go: launch, selection, preview, save/read-back, restore, replacement, and restore of the replacement after full close/reopen confirmed. A 4.86 MB image also restored. Only clear-after-restart remains pending.
+- Next: press «Убрать скриншот», confirm the app reports removal, fully close/reopen Expo Go and verify that no image returns. This is the final outstanding Stage 2 persistence test.
 
 ## Main project constraints
 
