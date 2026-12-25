@@ -63,7 +63,10 @@ jobs:
             },
           });
 
-          await snack.getStateAsync();
+          const state = await snack.getStateAsync();
+          console.log('SNACK_SDK_VERSION=' + state.sdkVersion);
+          console.log('SNACK_DEPENDENCIES=' + JSON.stringify(state.dependencies, null, 2));
+          console.log('SNACK_MISSING_DEPENDENCIES=' + JSON.stringify(state.missingDependencies, null, 2));
           const saved = await snack.saveAsync({ ignoreUser: true });
 
           if (!saved?.id) {
