@@ -12,8 +12,11 @@ import {
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 
+const { buildScreenshotObservation, formatFileSize } = require("./src/analysis/screenshotObservation");
+
 export default function App() {
   const [chartImage, setChartImage] = useState(null);
+  const [screenshotObservation, setScreenshotObservation] = useState(null);
 
   const chooseScreenshot = async () => {
     try {
@@ -24,7 +27,9 @@ export default function App() {
       });
 
       if (!result.canceled && result.assets && result.assets.length > 0) {
-        setChartImage(result.assets[0]);
+        const selectedAsset = result.assets[0];
+        setChartImage(selectedAsset);
+        setScreenshotObservation(buildScreenshotObservation(selectedAsset));
       }
     } catch (error) {
       Alert.alert(
@@ -34,7 +39,10 @@ export default function App() {
     }
   };
 
-  const clearScreenshot = () => setChartImage(null);
+  const clearScreenshot = () => {
+    setChartImage(null);
+    setScreenshotObservation(null);
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -52,7 +60,7 @@ export default function App() {
             </Text>
           </View>
           <View style={styles.versionBadge}>
-            <Text style={styles.versionText}>v0.1.0</Text>
+            <Text style={styles.versionText}>v0.2.0</Text>
           </View>
         </View>
 
@@ -112,8 +120,41 @@ export default function App() {
           )}
         </View>
 
+        {screenshotObservation ? (
+          <View style={styles.observationCard}>
+            <Text style={styles.observationTitle}>2. Карточка входных данных</Text>
+            <View style={styles.observationRow}>
+              <Text style={styles.observationLabel}>Размер изображения</Text>
+              <Text style={styles.observationValue}>
+                {screenshotObservation.source.width && screenshotObservation.source.height
+                  ? `${screenshotObservation.source.width} × ${screenshotObservation.source.height} px`
+                  : "не определён"}
+              </Text>
+            </View>
+            <View style={styles.observationRow}>
+              <Text style={styles.observationLabel}>Размер файла</Text>
+              <Text style={styles.observationValue}>
+                {formatFileSize(screenshotObservation.source.fileSizeBytes)}
+              </Text>
+            </View>
+            <View style={styles.observationRow}>
+              <Text style={styles.observationLabel}>Формат</Text>
+              <Text style={styles.observationValue}>
+                {screenshotObservation.source.mimeType || "не указан"}
+              </Text>
+            </View>
+            <Text style={styles.observationNote}>{screenshotObservation.checks.resolutionNote}</Text>
+            <Text style={styles.observationDisclaimer}>
+              Это проверка метаданных файла, а не оценка содержимого графика. Свечи, уровни и индикаторы пока не распознаются.
+            </Text>
+            <Text style={styles.observationDisclaimer}>
+              Точные OHLC, история тиков и скрытые значения индикаторов не содержатся в обычных метаданных скриншота.
+            </Text>
+          </View>
+        ) : null}
+
         <View style={styles.sectionHeading}>
-          <Text style={styles.sectionTitle}>2. Аналитические ядра</Text>
+          <Text style={styles.sectionTitle}>3. Аналитические ядра</Text>
           <Text style={styles.sectionHint}>РАЗДЕЛЬНАЯ РАБОТА</Text>
         </View>
 
@@ -144,7 +185,7 @@ export default function App() {
         </View>
 
         <View style={styles.sectionHeading}>
-          <Text style={styles.sectionTitle}>3. Итоговое решение</Text>
+          <Text style={styles.sectionTitle}>4. Итоговое решение</Text>
           <Text style={styles.sectionHint}>ОБЩЕЕ ЯДРО</Text>
         </View>
 
@@ -159,7 +200,7 @@ export default function App() {
         </View>
 
         <Text style={styles.footer}>
-          Binary Intelligence · Начальный прототип · 25.12.2026
+          Binary Intelligence · v0.2.0 · 25.12.2026
         </Text>
       </ScrollView>
     </SafeAreaView>
@@ -322,6 +363,53 @@ const styles = StyleSheet.create({
     color: "#B8C4D3",
     fontSize: 12,
     fontWeight: "700",
+  },
+  observationCard: {
+    backgroundColor: "#101D2D",
+    borderColor: "#345044",
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 22,
+  },
+  observationTitle: {
+    color: "#E8EEF6",
+    fontSize: 15,
+    fontWeight: "800",
+    marginBottom: 14,
+  },
+  observationRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    paddingVertical: 7,
+    borderBottomColor: "#26364A",
+    borderBottomWidth: 1,
+  },
+  observationLabel: {
+    color: "#91A0B4",
+    fontSize: 12,
+    flex: 1,
+    marginRight: 12,
+  },
+  observationValue: {
+    color: "#EAF2F7",
+    fontSize: 12,
+    fontWeight: "700",
+    flexShrink: 1,
+    textAlign: "right",
+  },
+  observationNote: {
+    color: "#E9BE72",
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 13,
+  },
+  observationDisclaimer: {
+    color: "#91A0B4",
+    fontSize: 11,
+    lineHeight: 17,
+    marginTop: 9,
   },
   engineCard: {
     backgroundColor: "#101D2D",
