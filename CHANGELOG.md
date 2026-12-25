@@ -1,3 +1,46 @@
+## v0.4.5 — 2026-12-26 — Snack SDK 58 preloaded module correction
+
+Status: separate candidate; not promoted to `main`.
+
+Baseline:
+- Branch: `candidate/v0.4.4-snackager-prebundle-verification`.
+- Package/app version: 0.4.5; iOS build number 11; bundle ID `com.yull77.binaryintelligence`.
+
+Purpose:
+- Correct the user-reported Snack runtime error `Unable to fetch module expo-file-system@~58.0.18 for ios`.
+
+Root cause:
+- The package version 58.0.18 is valid for Expo SDK 58.
+- SDK 58 Snack runtime preloads `expo-file-system` and AsyncStorage.
+- v0.4.2 listed these preloaded modules as external Snackager dependencies, triggering unnecessary package fetching.
+- v0.4.5 omits the two preloaded packages from the external dependency list and resolves only `expo-image-picker@58.0.10` through Snackager.
+
+Verification:
+- Mobile validation workflow 51845711955: PASS; 20 tests passed, 0 failed; iOS bundle exported (625 modules).
+- Snack dependency preflight and publication workflow 51845521777: PASS; ImagePicker handle verified; SDK 58 preloaded modules reused.
+- Snack: https://snack.expo.dev/hJzLRU_BEkrYYoBnASatx.
+- Physical iPhone / Expo Go runtime: NOT YET TESTED.
+
+Snapshot: `versions/v0.4.5/`.
+
+## v0.4.4 — 2026-12-26 — Snackager pre-bundle verification candidate
+
+Status: preserved diagnostic candidate; not promoted.
+
+- Added a preflight that waited for Snack dependency resolution and required a bundle handle for FileSystem.
+- Run 51845092851 failed because SDK 58 correctly exposes FileSystem as a preloaded module without a separate Snackager bundle handle.
+- The failure was a false assumption in the preflight, not evidence that expo-file-system@58.0.18 was invalid.
+- This candidate is preserved; the corrected model is v0.4.5.
+
+## v0.4.3 — 2026-12-26 — Snack dependency-resolution diagnostic candidate
+
+Status: preserved diagnostic candidate; not promoted.
+
+- Added a dependency-resolution preflight and explicit version assertions.
+- The workflow did not produce a usable published Snack; workflow/control-script issues were superseded by v0.4.4 and v0.4.5.
+- No previous candidate was overwritten.
+
+---
 ## v0.4.2 — 2026-12-26 — Snack version-guard correction
 
 Status: separate candidate; not promoted to `main`.
