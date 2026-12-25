@@ -4,9 +4,19 @@ on:
   push:
     branches:
       - "candidate/**"
+    paths:
+      - "mobile/**"
+      - ".github/workflows/mobile-candidate-validation.yml"
   pull_request:
     branches:
       - main
+    paths:
+      - "mobile/**"
+      - ".github/workflows/mobile-candidate-validation.yml"
+
+concurrency:
+  group: mobile-candidate-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -33,7 +43,7 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Run metadata unit tests
+      - name: Run metadata and storage unit tests
         run: npm test
 
       - name: Bundle iOS JavaScript
