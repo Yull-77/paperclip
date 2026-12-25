@@ -18,6 +18,17 @@ A future shared decision layer may combine the verified outputs. It must not sil
 - Any future recognition confidence and data-quality warnings must be visible to the user.
 - No working version is promoted without explicit user approval.
 
+## v0.3.0 — persistent screenshot storage
+
+Implemented on the candidate branch:
+- The selected image is copied from the image-picker URI into the app's private Documents directory.
+- The persistent file URI and descriptive metadata are stored in AsyncStorage.
+- The app restores the latest saved screenshot when it opens.
+- Clearing the selected screenshot removes the saved metadata and only deletes files inside the app-managed screenshot directory.
+- Save/restore failures are surfaced in the UI; a failed save is not represented as a persistent success.
+
+This is local device storage only. It does not upload screenshots to a server, provide cross-device sync, or implement visual recognition.
+
 ## v0.2.0 — structured screenshot intake
 
 Implemented on the candidate branch:
