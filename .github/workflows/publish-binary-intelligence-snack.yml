@@ -3,7 +3,7 @@ name: Publish Binary Intelligence v0.3.0 to Expo Snack
 on:
   push:
     branches:
-      - candidate/v0.3.0-snack-exact-deps
+      - candidate/v0.3.0-snack-preloaded-modules
     paths:
       - .github/workflows/publish-binary-intelligence-snack.yml
 
