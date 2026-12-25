@@ -26,7 +26,7 @@ Verification update:
 - Snack dependency-state validation and publication workflow 51847684556: PASS.
 - Published Snack: https://snack.expo.dev/AL8-CFcItJXsJPF6ttdCj.
 - FileSystem 58.0.18 and AsyncStorage 2.2.0 are present in validated Snack SDK state with no external bundle handles; ImagePicker 58.0.10 external bundle handle present.
-- Mobile test/iOS export workflow 51847684339: still in progress at dependency installation when recorded; not counted as pass.
+- Mobile validation workflow 51847684339: PASS; 20 tests passed, 0 failed; Expo iOS export passed (625 modules).
 - Physical iPhone/Expo Go startup and persistence: pending.
 - No promotion to main.
 

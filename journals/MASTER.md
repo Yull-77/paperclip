@@ -15,7 +15,7 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 - v0.4.6 registers exact-version entries, verifies them in Snack SDK state and publishes the same validated dependency state.
 - Screenshot persistence code remains unchanged. No recognition, engine integration or signal output added.
 - Snack dependency-state validation and publication: PASS — https://snack.expo.dev/AL8-CFcItJXsJPF6ttdCj.
-- Mobile test/iOS export workflow 51847684339: still in progress at dependency installation; results not yet available.
+- Mobile validation: PASS — workflow 51847684339; 20 tests passed, 0 failed; Expo iOS export passed (625 modules).
 - Physical iPhone / Expo Go runtime and persistence: pending.
 - `main`: unchanged; candidate is not promoted.
 

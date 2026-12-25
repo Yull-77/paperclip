@@ -19,8 +19,8 @@ Snack SDK source inspection showed that SDK 58 marks FileSystem and AsyncStorage
 - [x] FileSystem and AsyncStorage are manifest entries with no external bundle handles.
 - [x] No missing peer dependencies or dependency errors were reported.
 - [x] Snack source save succeeded: https://snack.expo.dev/AL8-CFcItJXsJPF6ttdCj (workflow 51847684556).
-- [ ] Mobile unit tests pass — workflow 51847684339 is still in progress at dependency installation.
-- [ ] Expo iOS JavaScript export passes — workflow 51847684339 has not reached the export step.
+- [x] Mobile unit tests pass — 20 passed, 0 failed; workflow 51847684339.
+- [x] Expo iOS JavaScript export passes — 625 modules; workflow 51847684339.
 - [ ] Physical iPhone opens v0.4.6 without module-resolution errors.
 - [ ] Photos picker, screenshot save/preview, full restart restore, replacement and clear pass.
 

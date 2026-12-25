@@ -27,7 +27,7 @@ v0.4.6 correction:
 
 Verification:
 - Snack dependency-state validation and source publication: PASS; workflow 51847684556; https://snack.expo.dev/AL8-CFcItJXsJPF6ttdCj.
-- Mobile unit tests and Expo iOS export: pending; workflow 51847684339 remained in progress at dependency installation when recorded.
+- Mobile validation: PASS; workflow 51847684339; 20 unit tests passed, 0 failed; Expo iOS export passed with 625 modules.
 - Physical iPhone / Expo Go: pending; the published v0.4.6 link has not yet been retested on-device.
 
 Snapshot: `versions/v0.4.6/`.

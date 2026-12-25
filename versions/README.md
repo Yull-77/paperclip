@@ -20,7 +20,7 @@ Version snapshots:
 - `versions/v0.4.3/` — Snack dependency-resolution diagnostic candidate; preserved.
 - `versions/v0.4.4/` — Snackager pre-bundle check; preserved false requirement for external SDK58-preloaded FileSystem handle.
 - `versions/v0.4.5/` — attempted SDK58 preloaded-module correction; user reproduced a FileSystem runtime-resolution failure on iPhone; preserved.
-- `versions/v0.4.6/` — registers SDK58-preloaded FileSystem and AsyncStorage entries in the saved Snack dependency manifest; Snack state validation/publication passed, mobile test/export and physical iPhone checks pending.
+- `versions/v0.4.6/` — registers SDK58-preloaded FileSystem and AsyncStorage in the saved Snack manifest; Snack validation/publication and mobile CI (20 tests, 625-module iOS export) passed; physical iPhone verification pending.
 - `versions/project-foundation-v1.0.0/` — project governance/documentation baseline.
 
 Never edit a historical snapshot in place and never delete one. A correction or improvement receives a new version directory. Each snapshot should include a README and a verification record. The current candidate and approval state are tracked in `journals/MASTER.md`.
