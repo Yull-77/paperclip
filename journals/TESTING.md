@@ -1,3 +1,25 @@
+## TEST-0012 — v0.4.2 corrected Snack publication and mobile verification
+
+**Date:** 2026-12-26  
+**Branch:** `candidate/v0.4.2-persistent-screenshot`  
+**Base:** candidate/v0.4.1-persistent-screenshot.
+
+Snack publication:
+- Workflow: https://github.com/Yull-77/Binary-Intelligence/actions/runs/51843418221
+- Result: PASS.
+- Correct package-version assertion (0.4.2): PASS.
+- Snack saveAsync: PASS.
+- Explicit SDK 58 dependencies: expo-image-picker ~58.0.10, expo-file-system ~58.0.18, AsyncStorage 2.2.0.
+- Snack: https://snack.expo.dev/PvYwyVhk4HRybJMvPnLlH.
+
+Mobile validation:
+- Workflow run: 51843639960.
+- Status: pending final completion at time of entry.
+- If successful, append the final conclusion and exact test count; do not infer it from the v0.4.0/v0.4.1 runs.
+
+Physical-device checks:
+- Expo Go runtime, photo picker, local save, full restart restore, replacement and clear: NOT RUN.
+
 ## TEST-0010 — v0.4.0 local screenshot persistence foundation
 
 **Date:** 2026-12-26  
