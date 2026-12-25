@@ -1,3 +1,24 @@
+## 2026-12-26 — v0.4.2 corrected Snack version guard
+
+**Branch:** `candidate/v0.4.2-persistent-screenshot`  
+**Base:** `candidate/v0.4.1-persistent-screenshot`.  
+**Reason:** v0.4.1 mobile validation passed, but its Snack workflow failed before publication because the workflow asserted package version 0.4.0.
+
+Changes:
+- Created a new candidate version rather than overwriting the v0.4.1 snapshot.
+- Updated app/package version to 0.4.2 and iOS build number to 8.
+- Corrected the Snack workflow version assertion and branch filter.
+- Updated displayed version/footer and published the v0.4.2 Snack.
+- Added a full immutable source snapshot under `versions/v0.4.2/`.
+
+Verification:
+- Snack publication workflow 51843418221: PASS.
+- Snack: https://snack.expo.dev/PvYwyVhk4HRybJMvPnLlH.
+- Mobile validation workflow 51843639960: pending final result at time of this entry.
+- Physical iPhone runtime: not tested.
+
+v0.4.1 remains preserved with its failed Snack workflow evidence. No promotion to main.
+
 ## 2026-12-26 — v0.4.0 persistent screenshot foundation
 
 **Branch:** `candidate/v0.4.0-persistent-screenshot`  
