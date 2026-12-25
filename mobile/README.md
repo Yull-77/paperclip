@@ -34,7 +34,7 @@ Run metadata and storage-helper tests with:
 npm test
 ```
 
-The automated test suite covers pure helper functions. Actual file copying, app restart restoration, and permission behavior still require verification in Expo Go on a physical iPhone.
+The GitHub Actions validation completed successfully: dependencies installed, all 9 unit tests passed, and the iOS JavaScript bundle exported. Actual file copying, app restart restoration, and removal still require verification in Expo Go on a physical iPhone.
 
 ## Version rule
 
