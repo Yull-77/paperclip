@@ -18,6 +18,23 @@ A future shared decision layer may combine the verified outputs. It must not sil
 - Any future recognition confidence and data-quality warnings must be visible to the user.
 - No working version is promoted without explicit user approval.
 
+## v0.4.5 — Snack SDK58 preloaded modules
+
+The user reproduced a red Expo Snack runtime error fetching `expo-file-system@~58.0.18` for iOS before the app UI rendered.
+
+Source-level investigation confirmed:
+- Expo SDK58 Snack runtime preloads `expo-file-system` and `@react-native-async-storage/async-storage`.
+- These modules should be consumed from the SDK58 runtime rather than explicitly requested from Snackager as separate external dependencies.
+- v0.4.5's Snack workflow resolves only `expo-image-picker@58.0.10` externally and confirms its bundle handle before publishing.
+
+Verification:
+- Mobile CI passed: 20 tests, 0 failures; iOS JS export (625 modules).
+- Snackager ImagePicker preflight and source publication passed.
+- New Snack: https://snack.expo.dev/hJzLRU_BEkrYYoBnASatx.
+- Physical iPhone runtime and persistence flow are not yet device-verified.
+
+This change only corrects the Expo Snack dependency configuration. It does not add screenshot recognition, trading engines or signals.
+
 ## v0.4.0 — restored local persistence foundation
 
 Implemented on the separate candidate branch:
