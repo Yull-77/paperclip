@@ -47,14 +47,19 @@ The user opened the v0.4.6 Snack on a physical iPhone and again received Unable 
 
 ## Physical iPhone / Expo Go
 
-NOT YET VERIFIED:
-1. Open the v0.4.7 Snack; confirm the app UI appears without a FileSystem module error.
-2. Grant Photos access and select a screenshot.
-3. Confirm preview appears and local save succeeds.
-4. Force-close Expo Go completely and reopen; confirm restoration.
-5. Replace the screenshot, restart and confirm only the new screenshot is restored.
-6. Clear the screenshot, restart and confirm it does not return.
-7. Test one large screenshot and record storage/memory behavior.
+**First-session result: PASS (user-provided iPhone screenshots, 2026-12-26).**
+- The v0.4.7 app interface opened; the previous red `expo-file-system.js` module-resolution error was absent.
+- ImagePicker selection and in-app image preview were visible.
+- Selected image metadata shown by the app: JPEG, 1170 × 2532 px, 1.42 MB.
+- The UI displayed the successful local-save confirmation. The v0.4.7 storage core sets this status only after writing the staged Base64 record, reading it back, verifying its data, switching the active-slot pointer and confirming that pointer in the current session.
+
+**Still pending:**
+1. Force-close Expo Go completely and reopen v0.4.7; confirm the saved image restores without selecting it again.
+2. Replace the screenshot, restart and confirm only the new screenshot is restored.
+3. Clear the screenshot, restart and confirm it does not return.
+4. Test a larger screenshot and record storage/memory behavior.
+
+The screenshots confirm the current-session intake and save path, not persistence across process termination. The version is therefore not yet fully device-verified for the complete Stage 2 acceptance criteria.
 
 Passing automated tests, JavaScript export or Snack save does not substitute for these physical-device checks.
 

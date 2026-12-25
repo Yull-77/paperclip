@@ -1,3 +1,24 @@
+## 2026-12-26 — v0.4.7 first physical iPhone session
+
+**Branch:** candidate/v0.4.7-asyncstorage-base64-screenshot  
+**Candidate commit before evidence update:** 0aacc3ba6259f04c3970e0545292453bbcf2454d  
+**Evidence:** three user-provided iPhone screenshots showing the v0.4.7 app interface.
+
+Confirmed:
+- v0.4.7 opens on the iPhone without the previous red `expo-file-system.js` module-resolution error.
+- ImagePicker has selected an image and the app displays its preview.
+- The image metadata shown is JPEG, 1170 × 2532 px, 1.42 MB.
+- The app displays the successful local-save confirmation. In v0.4.7, that UI state is reached after the AsyncStorage Base64 record has been staged, read back and validated, and after the active-slot pointer is written and confirmed.
+- Therefore the FileSystem startup blocker is resolved for v0.4.7, and the image intake/current-session save path has passed on the device.
+
+Still unverified:
+- Force-close Expo Go and restore the image on relaunch.
+- Replace the image and confirm the new one after relaunch.
+- Clear the image and confirm it stays absent after relaunch.
+- Large-image/storage-memory behavior.
+
+No app code was changed in this evidence update. The screenshot content is not uploaded to the repository; only the test result is recorded. The candidate remains unpromoted.
+
 ## 2026-12-26 — v0.4.7 remove FileSystem runtime dependency
 
 **Branch:** candidate/v0.4.7-asyncstorage-base64-screenshot  

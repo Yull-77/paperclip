@@ -4,7 +4,7 @@ Last reviewed: 2026-12-26
 
 ## KI-0001 — Expo Snack runtime cannot resolve expo-file-system
 
-**Status:** Open / not fixed  
+**Status:** Resolved for v0.4.7 by removing the FileSystem dependency; legacy snapshots remain affected  
 **First reported:** 2026-12-25  
 **Affected candidate:** v0.3.0 screenshot persistence  
 **Observed symptom:** The user opened the published Snack on iPhone and shared a red runtime error stating it could not resolve `expo-file-system`.

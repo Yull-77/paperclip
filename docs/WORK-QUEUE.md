@@ -5,8 +5,8 @@ Prioritization: blockers first, then prerequisites, then dependent capabilities.
 
 | ID | Priority | Work item | Status | Depends on |
 |---|---|---|---|---|
-| W-001 | P0 | Resolve Snack/runtime module-resolution blocker without removing persistence | v0.4.7 removes FileSystem import; mobile CI PASS (29 tests, 606-module iOS export) and Snack publication PASS; physical iPhone runtime/persistence pending | v0.4.6 |
-| W-002 | P0 | Verify screenshot save, full restart restore, replace, and delete on physical iPhone | Implemented in v0.4.7 candidate; physical-device test pending | W-001 |
+| W-001 | P0 | Resolve Snack/runtime module-resolution blocker without removing persistence | FileSystem startup blocker resolved for v0.4.7: user confirmed app launch, picker, preview and current-session save/read-back. Restart/replace/clear persistence tests remain under W-002 | v0.4.6 |
+| W-002 | P0 | Verify screenshot save, full restart restore, replace, and delete on physical iPhone | Initial iPhone session confirmed: picker, preview and local save/read-back PASS; force-close/reopen restore, replace and clear still pending | W-001 |
 | W-003 | P1 | Inspect source and define the next app-code version scope | Completed for v0.4.0 scope | W-002 |
 | W-004 | P1 | Research screenshot recognition feasibility and define observation schema | Not started | W-002 |
 | W-005 | P1 | Catalogue required data inputs for each existing analytical engine | Not started | Source project access |

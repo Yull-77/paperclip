@@ -17,7 +17,7 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 - Image recognition and both analytical engines remain unimplemented. BUY / SELL / WAIT remain disabled.
 - Mobile validation: PASS — workflow 51849035308; 29 tests passed, 0 failed; iOS export passed (606 modules).
 - Snack dependency-state validation/publication: PASS — workflow 51849035333; https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ.
-- Physical iPhone / Expo Go startup and persistence: pending. Do not treat automated checks as device verification.
+- Physical iPhone first session: PASS — app UI starts without the FileSystem error; ImagePicker selection, preview and successful local-save/read-back confirmation are visible (1170 × 2532 JPEG, 1.42 MB). Force-close/reopen, replacement and deletion tests remain pending.
 - main: unchanged; candidate is not promoted.
 
 ## Preserved v0.4.6 candidate
@@ -47,8 +47,8 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 - Stage 1 source map: [5100-stage-1-source-map.md](5100-stage-1-source-map.md), branch `research/5100-stage-1-source-map`.
 - Stage 1 static source mapping: recorded.
 - Stage 2 app foundation: v0.4.0–v0.4.6 local persistence candidates are preserved. v0.4.5 and v0.4.6 failed to start on the physical iPhone because FileSystem could not be resolved. v0.4.7 removes that runtime dependency; mobile CI and Snack publication passed; physical iPhone verification pending.
-- Stage 2 physical iPhone/Expo Go verification remains pending.
-- Next: validate and publish v0.4.7, then open its exact Snack on iPhone and test launch, Photos permission, save, force-close/reopen/restore, replace and clear. Record iOS and Expo Go versions plus results.
+- Stage 2 physical iPhone/Expo Go: initial launch, image selection, preview and current-session save/read-back confirmed. Full app force-close/reopen restore, replacement and deletion still pending.
+- Next: force-close Expo Go completely, reopen the same v0.4.7 Snack and confirm the saved image appears without choosing it again. Then test replace and clear across full restarts.
 
 ## Main project constraints
 

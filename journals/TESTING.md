@@ -23,12 +23,18 @@ The user opened v0.4.6 on a physical iPhone and again received Unable to resolve
 - [x] Expo iOS JavaScript export passes — 606 modules; workflow 51849035308.
 - [x] Snack state confirms ImagePicker external bundle and AsyncStorage SDK58 runtime module; FileSystem absent.
 - [x] Snack source saves successfully — workflow 51849035333; https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ.
-- [ ] Physical iPhone opens v0.4.7 without FileSystem module-resolution error.
-- [ ] Photos picker returns Base64 data and preview appears.
-- [ ] Save → full close → reopen → restore passes.
-- [ ] Replace → full close → reopen → new screenshot restored passes.
-- [ ] Clear → full close → reopen → screenshot stays absent passes.
-- [ ] One large screenshot tested; record memory/storage behavior.
+### Physical iPhone / Expo Go — first-session evidence (user screenshots, 2026-12-26)
+
+- [x] v0.4.7 UI opened on the iPhone; the previous red FileSystem module-resolution error is absent.
+- [x] ImagePicker selection and in-app preview are displayed.
+- [x] The selected image is reported as JPEG, 1170 × 2532 px, 1.42 MB.
+- [x] The app displayed its successful local-save confirmation. In v0.4.7 this confirmation is only set after the storage core writes the Base64 record, reads it back, verifies it and confirms the active-slot pointer within the current session.
+- [ ] Force-close Expo Go and reopen v0.4.7; confirm the saved image restores without selecting it again.
+- [ ] Replace the screenshot, force-close/reopen, and confirm the new screenshot restores.
+- [ ] Clear the screenshot, force-close/reopen, and confirm it stays absent.
+- [ ] Test a larger screenshot and record storage/memory behavior.
+
+Current result: startup, picker, preview and current-session save/read-back are confirmed. Full persistence lifecycle is still pending. The displayed content was used to test intake/storage only; chart recognition is not implemented.
 
 The isolated in-memory core tests do not prove AsyncStorage persistence or Expo Go runtime. Do not close KI-0001/KI-0002 until physical-device evidence is recorded.
 
