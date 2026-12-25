@@ -1,3 +1,19 @@
+## TEST-0013 — v0.4.2 final mobile validation result
+
+**Date:** 2026-12-26  
+**Branch:** `candidate/v0.4.2-persistent-screenshot`  
+**Workflow:** https://github.com/Yull-77/Binary-Intelligence/actions/runs/51843639960  
+**Result:** PASS.
+
+- Dependency installation: PASS.
+- Unit tests: 20 passed, 0 failed.
+- Expo iOS JavaScript bundle/export: PASS.
+- Metro bundle size report: 625 modules.
+
+The Snack publication run for the same candidate also passed: https://github.com/Yull-77/Binary-Intelligence/actions/runs/51843418221. Published Snack: https://snack.expo.dev/PvYwyVhk4HRybJMvPnLlH.
+
+Physical iPhone / Expo Go runtime, Photos permission, local file persistence after full restart, replacement and clear remain NOT RUN. Automated checks do not establish device persistence.
+
 ## TEST-0012 — v0.4.2 corrected Snack publication and mobile verification
 
 **Date:** 2026-12-26  
