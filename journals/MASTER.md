@@ -9,6 +9,7 @@ The persistent screenshot-storage candidate remains **v0.3.0**. The current UI p
 
 - Persistent-storage candidate: `candidate/v0.3.0-persistent-screenshot`
 - Preview candidate: `candidate/v0.3.2-expo-go-preview-fix`
+- Expo Snack preview: https://snack.expo.dev/VvDUWsq01ncuyfDKAMaxH
 - Historical preview v0.3.1: preserved separately.
 - Preview limitation: selected screenshot is held in app memory only; it is not restored after the app closes.
 - Documentation/governance baseline: `project/foundation-v1.0.0`
@@ -36,8 +37,10 @@ The separate preview candidate contains:
 - Both engines shown separately as disconnected.
 - No analysis or trading signal output.
 - Session-only screenshot state; no permanent copy or automatic restore.
+- Snack saved successfully; automated iOS bundle export and unit-test workflow passed.
+- Physical iPhone runtime check remains pending.
 
-Do not treat the preview as a replacement for v0.3.0. Do not interpret implementation as physical-device verified. See `journals/TESTING.md` and `docs/KNOWN-ISSUES.md`.
+Do not treat the preview as a replacement for v0.3.0. Do not interpret implementation or automated CI as physical-device verification. See `journals/TESTING.md` and `docs/KNOWN-ISSUES.md`.
 
 ## Main project constraints
 
@@ -71,7 +74,7 @@ Do not treat the preview as a replacement for v0.3.0. Do not interpret implement
 - v0.2.0 — structured screenshot metadata.
 - v0.3.0 — persistent screenshot storage candidate; physical verification pending.
 - v0.3.1 — separate session-only UI preview; preserved historical candidate.
-- v0.3.2 — session-only Expo Go UI preview with live status text correction.
+- v0.3.2 — session-only Expo Go preview with live status text correction; Snack saved and CI passed, physical verification pending.
 - project documentation foundation v1.0.0 — governance and documentation baseline.
 
 ## Immediate next actions
