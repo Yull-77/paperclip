@@ -82,3 +82,15 @@ Do not treat the preview as a replacement for v0.3.0. Do not interpret implement
 1. Verify the v0.3.2 preview opens on the user's physical iPhone in Expo Go and that image picking/preview/removal works.
 2. Continue investigating KI-0001 and restore the persistent v0.3.0 storage flow.
 3. Keep both engines, visual recognition, and signal output disabled until their source adapters and tests are independently implemented and verified.
+
+
+## Журнал 5100 — исследование исходной логики, этап 1
+
+- Статус: статическая карта исходной логики подготовлена.
+- Документ: [5100-stage-1-source-map.md](5100-stage-1-source-map.md).
+- Источник: Binary Indicator Lab v3.0.228.9.8, blob SHA 4e4707fe944daa22151b8790dad89827e5609ed8.
+- Результат: описаны механизмы исходника, независимые семейства REACTION / CONTINUATION / MEMORY-DRIVEN, жизненные циклы зон и сценариев, Market Space, Decision Core и ограничения переноса по скриншотам.
+- Важное ограничение: один скриншот не содержит исходный realtime feed, внутрисвечные наблюдения и точную цену в будущий момент экспирации. Неизвестные данные должны оставаться неизвестными.
+- Код приложения и Pine Script не менялись; рабочая версия не переключалась.
+- Следующий этап по журналу 5100: этап 2 — подготовка и проверка основы приложения.
+- Исследовательская ветка: `research/5100-stage-1-source-map`.
