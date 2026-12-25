@@ -3,40 +3,43 @@
 Last updated: 2026-12-26  
 Repository: `Yull-77/Binary-Intelligence` (private)
 
-## Current candidate — v0.4.2 persistent screenshot foundation
+## Current candidate — v0.4.5 Snack SDK 58 preloaded modules
 
-- Candidate branch: `candidate/v0.4.2-persistent-screenshot`
-- Base: `candidate/v0.4.1-persistent-screenshot`
-- App/package version: 0.4.2; iOS build number 8; bundle ID `com.yull77.binaryintelligence`
+- Candidate branch: `candidate/v0.4.5-snack-preloaded-expo-modules`
+- Base: `candidate/v0.4.4-snackager-prebundle-verification`
+- App/package version: 0.4.5; iOS build number 11; bundle ID `com.yull77.binaryintelligence`
 - Plan: journal 5100, Stage 2 — app foundation and local screenshot persistence.
-- Local screenshot save, restore, replacement and clear are wired to app-private Documents storage and AsyncStorage.
-- Safe replacement preserves the previous saved screenshot if the new copy or metadata commit fails.
-- Analysis-history storage scaffold exists; no analysis records are generated until later analysis stages.
+- Local screenshot save, restore, replacement and clear remain wired to app-private Documents storage and AsyncStorage.
+- SDK 58 Snack runtime's preloaded FileSystem and AsyncStorage modules are used; these are not requested as external Snackager bundles.
+- Snackager externally resolved `expo-image-picker@58.0.10` and returned a valid bundle handle before publication.
 - Mobile validation: PASS — 20 tests, 0 failures, iOS JS export passed (625 modules).
-- Snack publication: PASS — https://snack.expo.dev/PvYwyVhk4HRybJMvPnLlH.
-- Physical iPhone / Expo Go verification: NOT RUN; KI-0001, KI-0002 and KI-0007 remain open.
+- Snack dependency preflight and source publication: PASS — https://snack.expo.dev/hJzLRU_BEkrYYoBnASatx.
+- Physical iPhone / Expo Go verification: NOT YET RUN. KI-0001, KI-0002 and KI-0007 remain open until the user confirms runtime and persistence on the device.
 - Screenshot recognition and both analytical engines remain unimplemented. BUY / SELL / WAIT remain disabled.
 - `main`: unchanged; candidate is not promoted.
 
 ## Preserved prior candidates
 
-- v0.3.0: original persistent screenshot implementation, retained as historical snapshot.
+- v0.3.0: original persistent screenshot implementation, retained.
 - v0.3.1 and v0.3.2: session-only Expo Go previews, preserved.
-- v0.3.3: initial standalone IPA workflow; failed Xcode compile preserved.
-- v0.3.4: Swift module scan workaround; wrong nested workspace selected; preserved.
-- v0.3.5: top-level CocoaPods workspace detection correction; preserved.
-- v0.4.0: persistent screenshot implementation; automated checks and Snack source publication passed; preserved.
-- v0.4.1: version synchronization; mobile CI passed, Snack workflow failed on stale 0.4.0 version assertion; preserved.
-- v0.4.2: corrected Snack workflow version guard; mobile CI and Snack publication passed.
+- v0.3.3: initial standalone IPA workflow; failed Xcode compile, preserved.
+- v0.3.4: Swift module scan workaround; wrong workspace selection, preserved.
+- v0.3.5: top-level CocoaPods workspace detection correction, preserved.
+- v0.4.0: persistent screenshot foundation, preserved.
+- v0.4.1: version synchronization candidate; stale Snack version guard failure, preserved.
+- v0.4.2: explicit external dependency manifest candidate; user reproduced FileSystem fetch failure, preserved.
+- v0.4.3: dependency-resolution diagnostic; workflow/control-script issues, preserved.
+- v0.4.4: preflight incorrectly required an external handle for SDK58-preloaded FileSystem; preserved.
+- v0.4.5: uses SDK58-preloaded FileSystem/AsyncStorage, external ImagePicker preflight passes; physical iPhone check pending.
 
 ## Journal 5100 progress
 
 - Main plan: [journals/5100.md](5100.md)
 - Stage 1 source map: [5100-stage-1-source-map.md](5100-stage-1-source-map.md), branch `research/5100-stage-1-source-map`.
 - Stage 1 static source mapping: recorded.
-- Stage 2 app foundation: implementation and automated verification passed in v0.4.2.
+- Stage 2 app foundation: persistence implementation, automated tests and SDK58 Snack dependency correction passed.
 - Stage 2 physical iPhone/Expo Go verification remains pending.
-- Next: open the v0.4.2 Snack on the iPhone; test Photos permission, save, force-close/reopen/restore, replace and clear. Record iOS and Expo Go versions plus results.
+- Next: open the v0.4.5 Snack on the iPhone; confirm the red FileSystem fetch error is gone, then test Photos permission, save, force-close/reopen/restore, replace and clear. Record iOS and Expo Go versions plus results.
 
 ## Main project constraints
 
@@ -75,6 +78,8 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 - v0.3.4 — Swift module scan workaround; wrong workspace selection.
 - v0.3.5 — top-level CocoaPods workspace detection correction.
 - v0.4.0 — persistent screenshot foundation.
-- v0.4.1 — version synchronization; Snack workflow guard failure preserved.
-- v0.4.2 — corrected Snack version guard; automated checks passed, device verification pending.
-- project documentation foundation v1.0.0 — governance baseline.
+- v0.4.1 — version synchronization; Snack version guard failure.
+- v0.4.2 — Snack version-guard correction; runtime FileSystem fetch error reproduced by user.
+- v0.4.3 — dependency-resolution diagnostic; preserved.
+- v0.4.4 — false assumption about preloaded module bundle handles; preserved.
+- v0.4.5 — SDK58 preloaded FileSystem/AsyncStorage correction; automated checks and Snack publication passed; physical device pending.
