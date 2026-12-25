@@ -50,3 +50,10 @@ The reported Snack runtime resolution error for `expo-file-system` and the unver
 **Status:** Accepted security rule
 
 Snack projects can be opened by people who obtain the link. Do not publish credentials, private screenshots, or confidential data in a Snack project.
+
+## DEC-0008 — Unsigned iOS package plus local free-account signing for the installer candidate
+
+**Date:** 2026-12-25  
+**Status:** Adopted for v0.3.3 candidate only
+
+The repository may produce an unsigned iOS IPA on a GitHub-hosted macOS/Xcode runner. The user signs and installs that IPA locally through Sideloadly with their own Apple ID. No Apple password, certificate, or provisioning profile is collected or stored in the repository. This does not remove Apple's free Personal Team limits (including seven-day profile validity and a three-app limit). The IPA must not be described as directly installable by tapping it on the iPhone.

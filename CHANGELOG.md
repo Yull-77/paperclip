@@ -1,3 +1,29 @@
+## v0.3.3 — 2026-12-25 — Standalone iPhone IPA candidate
+
+Status: separate candidate; not promoted to `main`.
+
+Purpose:
+- Package the existing session-only v0.3.2 interface as a standalone iOS app for installation through Sideloadly on Windows.
+
+Included:
+- App/package version 0.3.3 and stable bundle identifier `com.yull77.binaryintelligence`.
+- Visible app version label updated to v0.3.3.
+- GitHub Actions workflow uses an Xcode 27 macOS runner to generate the native project, compile an unsigned Release app, and package an IPA.
+- Workflow artifact includes the unsigned IPA, SHA-256 checksum, and Windows installation guide.
+- No Apple account credentials or signing certificates are stored in GitHub.
+
+Unchanged behavior:
+- Screenshot remains session-only and is not restored after app closure.
+- Binary Indicator Lab and Интеллект700 remain disconnected.
+- Screenshot recognition and BUY / SELL / WAIT outputs remain disabled.
+
+Limitations:
+- The unsigned IPA must be signed and installed through Sideloadly; tapping it on iPhone will not install it.
+- Free Apple signing expires after 7 days; auto-refresh requires the computer to be available and the iPhone reachable.
+- Physical iPhone installation and flow verification remain pending until tested.
+
+Snapshot: `versions/v0.3.3/`.
+
 ## v0.3.2 — 2026-12-25 — Expo Go preview status fix
 
 Status: separate candidate preview; not promoted to `main` and not a replacement for v0.3.0.

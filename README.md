@@ -9,13 +9,14 @@ The app is being developed incrementally. The two engines must remain independen
 
 ## Current status
 
-- Latest application candidate: **v0.3.0**.
-- Application source baseline: `candidate/v0.3.0-persistent-screenshot`.
-- Current documentation foundation: `project/foundation-v1.0.0` (candidate).
+- Latest application candidate: **v0.3.3** — standalone iPhone IPA build candidate.
+- Candidate branch: `candidate/v0.3.3-iphone-installer`.
+- Baseline: `candidate/v0.3.2-expo-go-preview-fix`.
 - Approved release line: `main`; do not promote candidates without the user's explicit approval.
-- Screenshot selection and metadata intake exist in v0.3.0.
-- Persistent screenshot storage is implemented in source but is not yet verified on a physical iPhone.
-- A Snack runtime error resolving `expo-file-system` is open; see `docs/KNOWN-ISSUES.md`.
+- v0.3.3 adds the native iOS build configuration and unsigned IPA workflow; see [versions/v0.3.3/README.md](versions/v0.3.3/README.md).
+- The IPA is signed and installed on Windows through Sideloadly using the user's own Apple ID. The IPA itself is unsigned in CI.
+- Physical iPhone installation, first launch, Photos permission, screenshot selection, preview, and removal must still be tested.
+- Persistent screenshot storage remains preserved separately in v0.3.0; it is not part of the v0.3.3 UI candidate.
 - Screenshot recognition, market-data augmentation, both engine integrations, combined decisions, and BUY / SELL / WAIT outputs are not implemented.
 
 ## Start here
@@ -31,7 +32,7 @@ The app is being developed incrementally. The two engines must remain independen
 | File | Purpose |
 |---|---|
 | `agents.md` | Mandatory project and agent rules |
-| `journals/MASTER.md` | Current state and navigation |
+| `journals/MASTER.md` | Current status and navigation |
 | `journals/DEVELOPMENT.md` | Chronological development history |
 | `journals/DECISIONS.md` | Durable project decisions |
 | `journals/RESEARCH.md` | Research questions and findings |
@@ -40,7 +41,7 @@ The app is being developed incrementally. The two engines must remain independen
 | `docs/INTERFACE-CONTRACTS.md` | Provisional independent engine contracts |
 | `docs/DEVELOPMENT-ROADMAP.md` | Staged implementation plan |
 | `docs/WORK-QUEUE.md` | Prioritized next work |
-| `docs/KNOWN-ISSUES.md` | Open blockers and acceptance criteria |
+| `docs/KNOWN-ISSUES.md` | Open issues and acceptance criteria |
 | `docs/TEST-STRATEGY.md` | Verification approach |
 | `docs/PRIVACY-AND-DATA.md` | Data handling and security |
 | `docs/RELEASE-AND-VERSIONING.md` | Version snapshots, branches, approvals |
@@ -48,11 +49,11 @@ The app is being developed incrementally. The two engines must remain independen
 
 ## Mobile app
 
-The Expo / React Native app is under `mobile/`. See [mobile/README.md](mobile/README.md) for setup and current mobile scope. Dependency versions are declared in `mobile/package.json`.
+The Expo / React Native app is under `mobile/`. See [mobile/README.md](mobile/README.md) for setup, scope, and the iPhone installation route.
 
 ## Version and release policy
 
-Every application code change receives a new version and a separate immutable snapshot under `versions/`. Old snapshots are never overwritten or deleted. Candidate branches remain separate from `main`; promotion requires explicit user approval. See [docs/RELEASE-AND-VERSIONING.md](docs/RELEASE-AND-VERSIONING.md).
+Every application code change receives a new version and a separate immutable snapshot under `versions/`. Old snapshots are never overwritten or deleted. Candidate branches remain separate from `main`; promotion requires explicit user approval.
 
 ## Important limitations
 

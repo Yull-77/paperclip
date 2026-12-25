@@ -3,44 +3,28 @@
 Last updated: 2026-12-25  
 Repository: `Yull-77/Binary-Intelligence` (private)
 
-## Current status
+## Current candidate — v0.3.3 iPhone installer
 
-The persistent screenshot-storage candidate remains **v0.3.0**. The current UI preview candidate is **v0.3.2**, a session-only Expo Go build created to inspect the iPhone interface and screenshot-picker flow while the FileSystem runtime issue in v0.3.0 remains unresolved.
+- Candidate branch: `candidate/v0.3.3-iphone-installer`
+- Baseline: `candidate/v0.3.2-expo-go-preview-fix` at `b3dde8ca6a251a1c535537fccbeb8a642745c972`
+- Purpose: package the current session-only v0.3.2 UI into a standalone iOS app candidate.
+- Build path: Xcode 27 macOS runner in GitHub Actions; Expo Prebuild creates the native iOS project; Xcode compiles an unsigned IPA.
+- Installation path: download the IPA and install/sign it through Sideloadly on Windows using the user's own Apple ID.
+- App version: 0.3.3; bundle ID: `com.yull77.binaryintelligence`.
+- Automated build: pending at initial candidate commit; see `journals/TESTING.md`.
+- iPhone install and physical runtime verification: pending.
+- No Apple credentials or signing certificates are stored in the repository.
+- `main`: unchanged; v0.3.3 is not promoted and requires user approval.
 
-- Persistent-storage candidate: `candidate/v0.3.0-persistent-screenshot`
-- Preview candidate: `candidate/v0.3.2-expo-go-preview-fix`
-- Expo Snack preview: https://snack.expo.dev/VvDUWsq01ncuyfDKAMaxH
-- Historical preview v0.3.1: preserved separately.
-- Preview limitation: selected screenshot is held in app memory only; it is not restored after the app closes.
-- Documentation/governance baseline: `project/foundation-v1.0.0`
-- Approved release status: not promoted; `main` remains unchanged.
-- Binary Indicator Lab integration: not implemented.
-- Интеллект700 integration: not implemented.
-- Screenshot visual recognition: not implemented.
-- Combined decision logic: not implemented.
-- BUY / SELL / WAIT outputs: disabled/not implemented.
+The v0.3.3 UI remains a session-only screenshot preview. It does not implement persistent storage, screenshot recognition, either analytical engine, or BUY / SELL / WAIT outputs. See `versions/v0.3.3/README.md`, `versions/v0.3.3/INSTALL-WINDOWS.md`, and `versions/v0.3.3/VERIFICATION.md`.
 
-## v0.3.0 persistent app capability
+## Previous current state — v0.3.2 preview
 
-The preserved v0.3.0 candidate contains:
-- Expo/React Native mobile UI.
-- Select chart screenshot from iPhone photo library.
-- Preview and clear selected screenshot.
-- Record device-provided file metadata.
-- App-managed persistent Documents copy with AsyncStorage metadata and startup restoration (implementation exists; physical iPhone test remains pending).
+The v0.3.2 preview remains preserved separately. Selected screenshot stays in app memory only; it is not restored after app closure. It remains available through the Snack preview. It is not replaced or deleted by the v0.3.3 installer candidate.
 
-## v0.3.2 preview capability
+## Persistent-storage candidate — v0.3.0
 
-The separate preview candidate contains:
-- Screenshot selection from iPhone photo library, preview, metadata display, and remove action.
-- Correctly rendered current-session status message.
-- Both engines shown separately as disconnected.
-- No analysis or trading signal output.
-- Session-only screenshot state; no permanent copy or automatic restore.
-- Snack saved successfully; automated iOS bundle export and unit-test workflow passed.
-- Physical iPhone runtime check remains pending.
-
-Do not treat the preview as a replacement for v0.3.0. Do not interpret implementation or automated CI as physical-device verification. See `journals/TESTING.md` and `docs/KNOWN-ISSUES.md`.
+The v0.3.0 persistent-storage implementation remains preserved. It has not been replaced by the session-only UI preview or the v0.3.3 IPA candidate. Physical persistence verification remains pending.
 
 ## Main project constraints
 
@@ -66,19 +50,21 @@ Do not treat the preview as a replacement for v0.3.0. Do not interpret implement
 - Release/versioning: `docs/RELEASE-AND-VERSIONING.md`
 - Chronological development: `journals/DEVELOPMENT.md`
 - Decisions: `journals/DECISIONS.md`
-- Research: `journals/RESEARCH.md`
 
 ## Version history
 
 - v0.1.0 — initial mobile foundation and screenshot intake.
 - v0.2.0 — structured screenshot metadata.
-- v0.3.0 — persistent screenshot storage candidate; physical verification pending.
-- v0.3.1 — separate session-only UI preview; preserved historical candidate.
-- v0.3.2 — session-only Expo Go preview with live status text correction; Snack saved and CI passed, physical verification pending.
+- v0.3.0 — persistent screenshot storage candidate.
+- v0.3.1 — separate session-only UI preview.
+- v0.3.2 — corrected session-only Expo Go preview.
+- v0.3.3 — standalone iPhone unsigned IPA packaging candidate; physical-device verification pending.
 - project documentation foundation v1.0.0 — governance and documentation baseline.
 
 ## Immediate next actions
 
-1. Verify the v0.3.2 preview opens on the user's physical iPhone in Expo Go and that image picking/preview/removal works.
-2. Continue investigating KI-0001 and restore the persistent v0.3.0 storage flow.
-3. Keep both engines, visual recognition, and signal output disabled until their source adapters and tests are independently implemented and verified.
+1. Verify v0.3.3 native iOS build and obtain IPA artifact.
+2. Install the IPA through Sideloadly on the user's iPhone.
+3. Verify first launch, Photos permission, screenshot selection, preview, and removal on the physical iPhone.
+4. Continue investigating the preserved v0.3.0 persistent-storage blocker.
+5. Keep both engines, visual recognition, and signal output disabled until source adapters and tests are independently implemented and verified.

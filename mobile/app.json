@@ -2,23 +2,22 @@
   "expo": {
     "name": "Binary Intelligence",
     "slug": "binary-intelligence",
-    "version": "0.3.0",
+    "version": "0.3.3",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "scheme": "binaryintelligence",
-    "platforms": [
-      "ios",
-      "android"
-    ],
+    "platforms": ["ios", "android"],
+    "ios": {
+      "bundleIdentifier": "com.yull77.binaryintelligence",
+      "buildNumber": "3",
+      "supportsTablet": false
+    },
     "plugins": [
-      [
-        "expo-image-picker",
-        {
-          "photosPermission": "Разрешить Binary Intelligence выбирать скриншоты графиков из медиатеки.",
-          "cameraPermission": false,
-          "microphonePermission": false
-        }
-      ]
+      ["expo-image-picker", {
+        "photosPermission": "Разрешить Binary Intelligence выбирать скриншоты графиков из медиатеки.",
+        "cameraPermission": false,
+        "microphonePermission": false
+      }]
     ]
   }
 }

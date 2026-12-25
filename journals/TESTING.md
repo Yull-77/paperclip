@@ -1,3 +1,27 @@
+## TEST-0007 — v0.3.3 unsigned iPhone IPA workflow
+
+**Date:** 2026-12-25  
+**Branch:** `candidate/v0.3.3-iphone-installer`  
+**Baseline commit:** `b3dde8ca6a251a1c535537fccbeb8a642745c972`  
+**Workflow:** `.github/workflows/v0.3.3-iphone-ipa.yml`  
+**Result at initial commit:** BUILD PENDING.
+
+Planned checks:
+- Install JavaScript dependencies and run existing unit tests.
+- Validate Expo iOS bundle identifier and app version.
+- Generate the native iOS project with `npx expo prebuild --platform ios --clean`.
+- Compile Release for generic iOS with Xcode 27 and code signing disabled.
+- Verify generated app metadata and executable.
+- Package `Payload/*.app` into an unsigned `.ipa`, run `unzip -t`, and record SHA-256.
+- Upload IPA, checksum, and Windows install guide as a 14-day workflow artifact.
+
+Not verified:
+- Sideloadly signing/installation with the user's Apple ID.
+- First launch and iOS Photos permission on a physical iPhone.
+- Screenshot selection, preview, and removal on the physical device.
+
+The IPA is intentionally unsigned in CI. No Apple credentials are stored in GitHub. A successful CI build is not physical-device verification.
+
 # Testing journal
 
 Append-only test evidence. Include exact command, branch/commit, platform, environment, result, and limitations.
