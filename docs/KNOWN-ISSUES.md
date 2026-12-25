@@ -1,6 +1,6 @@
 # Known issues and blockers
 
-Last reviewed: 2026-12-25
+Last reviewed: 2026-12-26
 
 ## KI-0001 — Expo Snack runtime cannot resolve expo-file-system
 
@@ -25,6 +25,10 @@ Last reviewed: 2026-12-25
 5. Determine whether the failure is dependency registration, Snack runtime limitation, version mismatch, or API mismatch.
 6. Preserve persistent screenshot saving in v0.3.0; do not treat its omission from the separate preview as a fix.
 7. Verify the original persistence flow on a physical iPhone before closing this issue.
+
+
+
+**2026-12-26 addendum — v0.4.0 investigation:** A separate candidate now explicitly declares `expo-file-system ~58.0.18` and `@react-native-async-storage/async-storage 2.2.0` in its Snack dependency manifest. The Snack source save passed at https://snack.expo.dev/Sk8NQvN54OihPTVzQKlee. This does not yet demonstrate that the user's Expo Go runtime resolves the modules; the issue stays open until the candidate is opened on the physical iPhone and the storage flow passes.
 
 **Acceptance:** The persistent-storage candidate opens without a module-resolution error in the target iPhone runtime; select/save/force-close/reopen/restore/delete tests pass. Update this issue with evidence and close it only after those checks.
 
@@ -60,3 +64,21 @@ Last reviewed: 2026-12-25
 **Reason:** The v0.3.1 Expo Go preview stores the selected image in application memory only and does not restore it after closing the app. The persistent implementation remains in v0.3.0.
 
 **Acceptance:** No persistence acceptance applies to the preview. Complete and verify persistence against v0.3.0 after KI-0001 is resolved.
+
+
+## KI-0007 — v0.4.0 persistent screenshot flow not yet device-verified
+
+**Status:** Open / physical-device check pending  
+**Candidate:** `candidate/v0.4.0-persistent-screenshot`  
+**Automated evidence:** 20/20 unit tests passed and Expo iOS JavaScript export passed in workflow 51842224807. Snack source publication passed in workflow 51842336612.
+
+**Not yet verified on a physical iPhone:**
+- Expo Go opens the v0.4.0 Snack without module-resolution errors.
+- Photos permission and picker result.
+- Copy into app-private Documents storage.
+- Full force-close/reopen restores the saved screenshot.
+- Replacement preserves only the new image after successful save.
+- Clear removes the stored reference and managed file.
+- Large image, cancellation and interrupted/low-storage behavior.
+
+Do not mark persistence device-verified or close this issue until these checks are run and the device/build details are recorded in `journals/TESTING.md`.
