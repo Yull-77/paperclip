@@ -1,0 +1,137 @@
+# agents.md — Binary Intelligence project rules
+
+Last updated: 2026-12-25
+Applies to: the entire repository and every contributor/AI agent working in it.
+
+## 1. Source of truth and current baseline
+
+- Repository: `Yull-77/Binary-Intelligence` (private GitHub repository).
+- The latest existing application candidate at the time this document was created is `candidate/v0.3.0-persistent-screenshot`.
+- Its recorded head is `c8aad026e146044522e1c96d008fdd9da528fec5`.
+- `main` is the protected-by-process release line. Do not change it unless the user explicitly approves promotion.
+- The documentation foundation is being prepared on `project/foundation-v1.0.0`. This is a candidate branch, not an approved working release.
+- Before editing, inspect the actual branch, files, latest commit, changelog, journals, and version snapshot. Never rely only on a conversation summary.
+
+## 2. Product objective
+
+Binary Intelligence is an iPhone-first chart-analysis application intended to accept chart screenshots and, in later stages, analyze them using two independent existing analytical systems:
+
+1. **Binary Indicator Lab** — the user's existing indicator/signal logic.
+2. **Интеллект700** — the user's separate analytical context, scenario, and dangerous-market-state logic.
+
+A shared decision layer may be considered only after both systems are independently integrated and verified. The app is not a new strategy generator and must not replace either source system with an invented algorithm.
+
+## 3. Non-negotiable logic boundaries
+
+- Keep Binary Indicator Lab and Интеллект700 as separate engines/modules, with separate adapters, tests, diagnostics, and version/source references.
+- Do not rewrite, simplify, merge, reinterpret, or silently alter the original logic of either engine.
+- Preserve source behavior and semantics. Any required adapter must translate data/interfaces, not change trading logic.
+- Screenshot intake and image recognition are data-input stages. They must not independently invent trade signals.
+- Distinguish clearly between information visible in a screenshot, information extracted by recognition, metadata supplied by the device, and market data obtained from a trusted external source.
+- Never fabricate exact OHLC, tick history, hidden indicator values, candle states, levels, pattern identity, or engine outputs.
+- Every future extracted value must carry provenance and, where applicable, confidence/quality information. Uncertain observations must remain uncertain and be visible.
+- No BUY / SELL / WAIT or other trade instruction may be presented as a verified result while required engine inputs or the engine itself are missing, stale, or unverified.
+- Never make a signal appear merely because the UI needs to display something. Missing input means an explicit unavailable/WAIT-for-data state, not a fabricated direction.
+- Keep the user's ability to inspect why a result was produced. Avoid opaque aggregation.
+
+## 4. Work in small, reviewable units
+
+For every task:
+
+1. Read this file and the relevant project journal/documentation.
+2. Identify the exact baseline branch, commit, version, and affected files.
+3. State the task, scope, exclusions, and acceptance checks before implementation when the task is substantial.
+4. Inspect the current implementation and tests before proposing changes.
+5. Implement one coherent, independently testable change at a time.
+6. Run relevant automated tests and build/export checks.
+7. Review the diff for regressions, accidental logic changes, secrets, and unrelated edits.
+8. Update the changelog, master journal, test journal, and version snapshot as applicable.
+9. Report separately what is implemented, what passed automated checks, what was manually/device tested, and what remains unverified.
+
+Do not bundle unrelated improvements into one change. Do not claim completion while acceptance checks are outstanding.
+
+## 5. Versioning and GitHub rules
+
+- Every application-code change receives a new version. Never overwrite or delete an existing version snapshot.
+- Store immutable source snapshots under `versions/<version>/`. Include the source files needed to reconstruct that version, dependency/configuration files, a README, and a verification record.
+- Record each version and its scope in `CHANGELOG.md`.
+- Keep exploratory work on a clearly named candidate branch. Do not commit experimental Snack publishing or diagnostic workflows to the app's release branch unless they are required and accepted.
+- Do not force-push, rebase away, delete old branches, delete tags, rewrite history, or replace old snapshots.
+- Never merge/promote a candidate to `main`, or describe it as the working version, without the user's explicit approval.
+- Preserve an easy rollback path: retain all snapshots and their source commits.
+- Documentation changes must be recorded in the project journal. Significant documentation baselines should be snapshotted under `versions/`.
+- Branch names must identify purpose and version, e.g. `candidate/v0.4.0-...` or `project/foundation-v1.0.0`.
+
+## 6. Current technical baseline and platform discipline
+
+- Current candidate app: Expo / React Native, SDK and dependency versions are declared in `mobile/package.json`.
+- Do not guess compatible package versions. Check the installed package manifest, Expo SDK compatibility, official package documentation, and actual bundler behavior before changing dependencies.
+- A successful GitHub Actions workflow or Snack save is not proof that the application runs on an iPhone.
+- Keep Snack experiments separate from application source. A Snack link is shareable/public to anyone who obtains it; never place secrets, private keys, credentials, or confidential user data into a Snack.
+- For persistence work, test the actual platform filesystem behavior. Helper unit tests alone do not prove device persistence.
+- Do not remove a feature merely to bypass a build error. First determine the real cause and preserve the intended acceptance criteria.
+
+## 7. Verification vocabulary
+
+Use these statuses consistently:
+
+- **Not started** — no implementation exists.
+- **In progress** — implementation is underway.
+- **Implemented, not verified** — code exists, but relevant checks are incomplete.
+- **Automated checks passed** — named automated checks passed; this does not imply device or production verification.
+- **Device verified** — the stated flow was tested on a physical device and evidence was recorded.
+- **Blocked** — a documented blocker prevents completion.
+- **Accepted** — the user has approved the result for the stated purpose.
+- **Promoted** — the user approved moving the version to the approved release line.
+
+Never use "done", "working", or "verified" without naming what was actually checked.
+
+## 8. Testing requirements
+
+For each code change, select and record applicable checks:
+
+- Unit tests for pure functions and validation.
+- Component/integration tests for screen flows and state transitions.
+- Expo dependency resolution and bundling/export for the target platform.
+- Physical iPhone checks for Photos permissions, image selection, image display, file copy, persistence after a full app restart, replacement, and deletion.
+- Regression checks for the two engine adapters once those are introduced.
+- Parity tests against the original Binary Indicator Lab / Интеллект700 sources before declaring integrations faithful.
+- End-to-end decision tests only after both engine contracts and expected outcomes are documented.
+
+Record command, environment, commit, result, and remaining limitations in `journals/TESTING.md`.
+
+## 9. Privacy and security
+
+- Do not commit screenshots, account details, trading credentials, API tokens, passwords, signing credentials, or personal information.
+- Default to local-only image storage unless the user explicitly approves a server/cloud feature and its data handling.
+- Document every new network transfer, external service, permission, and data-retention behavior before implementation.
+- Do not upload chart images to GitHub, Expo Snack, analytics, or AI services as an incidental side effect.
+- Use least-privilege access and environment secrets; never print secrets into workflow logs.
+
+## 10. Journals and documentation
+
+- `journals/MASTER.md` is the current status and navigation index.
+- `journals/DEVELOPMENT.md` records chronological implementation activity.
+- `journals/DECISIONS.md` records durable product/architecture decisions and their rationale.
+- `journals/RESEARCH.md` records research questions, evidence, and unresolved assumptions.
+- `journals/TESTING.md` records test runs and device verification.
+- `docs/WORK-QUEUE.md` is the prioritized implementation queue.
+- Use templates under `journals/templates/`.
+- Add journal entries; do not erase historical entries. Correct an earlier entry with a dated correction rather than silently editing history.
+
+## 11. Completion report format
+
+Every substantial task report must state:
+
+1. Baseline branch and commit.
+2. New branch and resulting commit.
+3. Files added/changed.
+4. Implementation status.
+5. Automated checks and exact results.
+6. Physical-device/manual checks and exact results.
+7. Known issues and deferred work.
+8. Whether the user needs to approve promotion.
+
+## 12. Explicit prohibitions
+
+Do not invent product requirements, trading rules, signal semantics, source-code behavior, test results, external data, or user approval. Do not modify either analytical source project from this repository. Do not merge the two engines during early integration. Do not switch the approved working version without the user's explicit approval.
