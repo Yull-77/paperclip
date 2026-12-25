@@ -32,6 +32,9 @@ Last reviewed: 2026-12-26
 
 **Acceptance:** The persistent-storage candidate opens without a module-resolution error in the target iPhone runtime; select/save/force-close/reopen/restore/delete tests pass. Update this issue with evidence and close it only after those checks.
 
+
+
+**2026-12-26 v0.4.2 addendum:** Mobile validation passed (20/20 unit tests and Expo iOS export) and Snack source publication passed with explicit SDK 58 storage dependencies. Published Snack: https://snack.expo.dev/PvYwyVhk4HRybJMvPnLlH. This does not close the issue: actual Expo Go runtime resolution on the physical iPhone is still unverified.
 ## KI-0002 — v0.3.0 persistence not yet verified on physical iPhone
 
 **Status:** Open  
@@ -39,6 +42,9 @@ Last reviewed: 2026-12-26
 
 **Acceptance:** Complete Level E tests in `docs/TEST-STRATEGY.md` and record device/build details.
 
+
+
+**2026-12-26 v0.4.2 automated checks:** 20 unit tests passed, the iOS JS bundle exported, and the Expo Snack source was published. These checks do not exercise the physical iPhone filesystem. The device acceptance steps remain open.
 ## KI-0003 — Analytical engines are not connected
 
 **Status:** Planned / not started  
