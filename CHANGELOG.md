@@ -1,3 +1,21 @@
+## v0.3.5 — 2026-12-25 — CocoaPods workspace detection correction
+
+Status: separate candidate; not promoted to `main`.
+
+Purpose:
+- Correct the workspace selection error found in v0.3.4 iOS build logs.
+
+Evidence and changes:
+- v0.3.4 passed npm install, unit tests, Expo config validation, Expo Prebuild, and workspace-discovery step.
+- The Xcode log showed `Target 'BinaryIntelligence' ... (no dependencies)`, confirming the workflow selected the nested `project.xcworkspace` instead of the top-level CocoaPods workspace.
+- v0.3.5 limits discovery to top-level `ios/*.xcworkspace`, rejects the project-internal workspace, and verifies `contents.xcworkspacedata`.
+- Retains `SWIFT_ENABLE_EXPLICIT_MODULES=NO` from v0.3.4.
+- App logic remains unchanged.
+
+Native Xcode rebuild and IPA packaging: pending. Physical iPhone installation/runtime: pending.
+
+Snapshot: `versions/v0.3.5/`.
+
 ## v0.3.4 — 2026-12-25 — Xcode Swift module scanning compatibility candidate
 
 Status: separate candidate; not promoted to `main`.

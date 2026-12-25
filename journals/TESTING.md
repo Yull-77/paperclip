@@ -1,3 +1,22 @@
+## TEST-0009 — v0.3.4 workspace-selection failure and v0.3.5 correction
+
+**Date:** 2026-12-25  
+**Source branch:** `candidate/v0.3.4-ios-module-scan-fix`  
+**Workflow:** https://github.com/Yull-77/Binary-Intelligence/actions/runs/51825741156  
+**Result:** UNIT TESTS / EXPO PREBUILD / WORKSPACE DISCOVERY PASSED; NATIVE BUILD FAILED.
+
+The Xcode log showed:
+- The selected workspace was `mobile/ios/BinaryIntelligence.xcodeproj/project.xcworkspace`.
+- Xcode printed `Target 'BinaryIntelligence' in project 'BinaryIntelligence' (no dependencies)`.
+- The Pods project was therefore excluded; generated Expo module maps were missing at compile time.
+- `SWIFT_ENABLE_EXPLICIT_MODULES=NO` did not fix the actual root cause.
+
+Follow-up:
+- v0.3.5 was created with workspace discovery restricted to top-level `ios/*.xcworkspace`.
+- It rejects a project-internal workspace and checks `contents.xcworkspacedata`.
+- Retains the v0.3.4 explicit-modules compatibility setting as a harmless build setting.
+- v0.3.5 build result: pending.
+
 ## TEST-0008 — v0.3.3 native iOS build failure and v0.3.4 fix attempt
 
 **Date:** 2026-12-25  

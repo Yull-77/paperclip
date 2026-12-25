@@ -1,3 +1,20 @@
+## 2026-12-25 — v0.3.5 CocoaPods workspace selection correction
+
+**Branch:** `candidate/v0.3.5-cocoapods-workspace-fix`  
+**Baseline:** `candidate/v0.3.4-ios-module-scan-fix`.
+
+The v0.3.4 CI log showed that the workspace finder chose the nested `BinaryIntelligence.xcodeproj/project.xcworkspace`. Xcode consequently built only the app target and reported that it had no dependencies. This excluded the CocoaPods dependencies and caused the missing Expo modulemap errors.
+
+The v0.3.5 candidate:
+- Bumps app/package version to 0.3.5 and iOS build number to 5.
+- Restricts discovery to top-level `ios/*.xcworkspace`.
+- Rejects paths under `.xcodeproj` and checks workspace metadata.
+- Prints the selected workspace and scheme to the CI log.
+- Retains the existing Swift explicit-module setting.
+- Keeps app UI and analysis logic unchanged.
+
+v0.3.3 and v0.3.4 remain preserved with their build failures documented. No main promotion.
+
 ## 2026-12-25 — v0.3.4 Xcode module scanning compatibility candidate
 
 **Branch:** `candidate/v0.3.4-ios-module-scan-fix`  

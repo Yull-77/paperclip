@@ -1,6 +1,6 @@
 {
   "name": "binary-intelligence-mobile",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "private": true,
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
@@ -14,5 +14,5 @@
     "react": "19.3.0",
     "react-native": "0.88.0"
   },
-  "description": "Binary Intelligence v0.3.4 — standalone iOS app candidate for free Apple ID sideloading."
+  "description": "Binary Intelligence v0.3.5 — standalone iOS app candidate for free Apple ID sideloading."
 }
