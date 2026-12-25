@@ -1,3 +1,37 @@
+## v0.4.7 — 2026-12-26 — AsyncStorage Base64 screenshot persistence
+
+Status: separate candidate; not promoted to main.
+
+Baseline:
+- Branch: candidate/v0.4.6-snack-preloaded-dependency-manifest.
+- Base commit: 2d946ee117b25a8fb3e7da5c900dd5f98e13cbea.
+- App/package version: 0.4.7; iOS build number 13; bundle ID com.yull77.binaryintelligence.
+
+Reason:
+- The user tested v0.4.6 on a physical iPhone and again received Unable to resolve module 'expo-file-system.js' before the app UI loaded.
+- v0.4.7 removes the application's FileSystem import and package dependency instead of repeating another manifest-only FileSystem fix.
+
+Included:
+- ImagePicker JPEG Base64 output at maximum quality, without crop, using the iOS compatible representation mode.
+- Local AsyncStorage persistence of image data and versioned metadata.
+- Preview using the JPEG Base64 data-URI form.
+- Two-slot replacement: stage and verify the new record, switch and verify the active pointer, then clear the inactive slot.
+- Rollback attempt to the prior active pointer if activation fails.
+- Clear active reference and both local slots.
+- Nine deterministic Base64 storage-core tests.
+- Separate immutable snapshot under versions/v0.4.7/.
+
+Tradeoff:
+- Base64 increases stored payload size by about one-third versus the binary JPEG. Large-image and low-storage behavior require device testing.
+
+Verification:
+- Local isolated Base64 core tests: PASS — 9/9.
+- GitHub mobile tests/iOS export: pending.
+- Snack dependency-state validation and publication: pending.
+- Physical iPhone / Expo Go: pending.
+
+No screenshot recognition, engine integration or trading signal logic added. v0.4.5 and v0.4.6 remain preserved with physical-device errors documented. No promotion to main.
+
 ## v0.4.6 — 2026-12-26 — Register SDK 58 preloaded modules in Snack manifest
 
 Status: separate candidate; not promoted to `main`.

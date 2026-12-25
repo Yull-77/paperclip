@@ -66,6 +66,9 @@ export default function App() {
         mediaTypes: ["images"],
         allowsEditing: false,
         quality: 1,
+        base64: true,
+        preferredAssetRepresentationMode:
+          ImagePicker.UIImagePickerPreferredAssetRepresentationMode.Compatible,
       });
 
       if (!result.canceled && result.assets && result.assets.length > 0) {
@@ -104,9 +107,9 @@ export default function App() {
       setChartImage(null);
       setScreenshotObservation(null);
       setPersistenceStatus(
-        result.fileDeleted
+        result.dataCleared
           ? "Скриншот удалён из приложения и локального хранилища."
-          : "Скриншот удалён из истории приложения, но файл не удалось очистить автоматически."
+          : "Ссылка на скриншот удалена, но не все локальные данные удалось очистить."
       );
     } catch (error) {
       setPersistenceStatus("Не удалось завершить удаление. Сохранённая копия не подтверждена как удалённая.");
@@ -135,7 +138,7 @@ export default function App() {
             </Text>
           </View>
           <View style={styles.versionBadge}>
-            <Text style={styles.versionText}>v0.4.6</Text>
+            <Text style={styles.versionText}>v0.4.7</Text>
           </View>
         </View>
 
@@ -281,7 +284,7 @@ export default function App() {
         </View>
 
         <Text style={styles.footer}>
-          Binary Intelligence · v0.4.6 · 26.12.2026
+          Binary Intelligence · v0.4.7 · 26.12.2026
         </Text>
       </ScrollView>
     </SafeAreaView>

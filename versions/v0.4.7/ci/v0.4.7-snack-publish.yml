@@ -1,0 +1,188 @@
+name: Publish Binary Intelligence v0.4.7 without FileSystem runtime dependency
+
+on:
+  push:
+    branches:
+      - candidate/v0.4.7-asyncstorage-base64-screenshot
+    paths:
+      - "mobile/App.js"
+      - "mobile/app.json"
+      - "mobile/package.json"
+      - "mobile/src/analysis/**"
+      - "mobile/src/storage/**"
+      - ".github/workflows/v0.4.7-snack-publish.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: binary-intelligence-v047-snack
+  cancel-in-progress: false
+
+jobs:
+  publish-snack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out v0.4.7 candidate
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.1"
+
+      - name: Install Snack SDK
+        run: npm install --no-save --no-audit --no-fund snack-sdk@latest
+
+      - name: Validate Base64 storage and publish without FileSystem
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          import { Snack } from 'snack-sdk';
+
+          const read = (path) => readFileSync(path, 'utf8');
+          const packageJson = JSON.parse(read('mobile/package.json'));
+          const appConfig = JSON.parse(read('mobile/app.json')).expo;
+
+          if (packageJson.version !== '0.4.7' || appConfig.version !== '0.4.7') {
+            throw new Error('App and package versions must both be 0.4.7.');
+          }
+          if (appConfig.ios?.buildNumber !== '13') {
+            throw new Error('Expected iOS build number 13.');
+          }
+          if (packageJson.dependencies['expo-file-system']) {
+            throw new Error('v0.4.7 must not declare expo-file-system.');
+          }
+
+          const expectedManifest = {
+            'expo-image-picker': '58.0.10',
+            '@react-native-async-storage/async-storage': '2.2.0',
+          };
+          for (const [name, exactVersion] of Object.entries(expectedManifest)) {
+            const version = packageJson.dependencies[name];
+            if (typeof version !== 'string' || version.replace(/^[~^]/, '') !== exactVersion) {
+              throw new Error('Dependency manifest mismatch for ' + name +
+                ': expected ' + exactVersion + ', found ' + version);
+            }
+          }
+
+          const files = {
+            'App.js': { type: 'CODE', contents: read('mobile/App.js') },
+            'src/analysis/screenshotObservation.js': {
+              type: 'CODE', contents: read('mobile/src/analysis/screenshotObservation.js'),
+            },
+            'src/storage/screenshotStorage.js': {
+              type: 'CODE', contents: read('mobile/src/storage/screenshotStorage.js'),
+            },
+            'src/storage/screenshotBase64StorageCore.js': {
+              type: 'CODE', contents: read('mobile/src/storage/screenshotBase64StorageCore.js'),
+            },
+          };
+
+          const storageSource = files['src/storage/screenshotStorage.js'].contents;
+          const coreSource = files['src/storage/screenshotBase64StorageCore.js'].contents;
+          if (/expo-file-system/i.test(storageSource) || /expo-file-system/i.test(coreSource)) {
+            throw new Error('Screenshot persistence still references expo-file-system.');
+          }
+          if (!storageSource.includes('@react-native-async-storage/async-storage')) {
+            throw new Error('Screenshot persistence must use AsyncStorage.');
+          }
+          if (!files['App.js'].contents.includes('base64: true')) {
+            throw new Error('ImagePicker Base64 output is not enabled.');
+          }
+          if (!files['App.js'].contents.includes('UIImagePickerPreferredAssetRepresentationMode.Compatible')) {
+            throw new Error('Compatible image representation is not selected.');
+          }
+          for (const required of [
+            'loadSavedScreenshot', 'saveScreenshot', 'removeSavedScreenshot',
+          ]) {
+            if (!files['App.js'].contents.includes(required)) {
+              throw new Error('App.js is missing persistence integration: ' + required);
+            }
+          }
+
+          const snackDependencies = {
+            'expo-image-picker': { version: expectedManifest['expo-image-picker'] },
+            '@react-native-async-storage/async-storage': {
+              version: expectedManifest['@react-native-async-storage/async-storage'],
+            },
+          };
+
+          const resolverSnack = new Snack({
+            name: 'Binary Intelligence v0.4.7 — Base64 storage preflight',
+            description: 'Persistent JPEG Base64 screenshot storage through AsyncStorage. No expo-file-system import.',
+            sdkVersion: '58.0.0',
+            files,
+            dependencies: snackDependencies,
+          });
+
+          console.log('SNACK_RESOLUTION_STAGE=started');
+          const state = await resolverSnack.getStateAsync();
+          const dependencies = state.dependencies || {};
+          const missingDependencies = state.missingDependencies || {};
+          if (Object.keys(missingDependencies).length > 0) {
+            throw new Error('Snack reports missing peer dependencies: ' +
+              JSON.stringify(missingDependencies));
+          }
+
+          for (const [name, exactVersion] of Object.entries(expectedManifest)) {
+            const dependency = dependencies[name];
+            if (!dependency) throw new Error('Snack state omitted required dependency: ' + name);
+            if (dependency.version !== exactVersion) {
+              throw new Error('Wrong Snack state version for ' + name +
+                ': expected ' + exactVersion + ', got ' + dependency.version);
+            }
+            if (dependency.error) {
+              throw new Error('Dependency error for ' + name + ': ' +
+                String(dependency.error.message || dependency.error));
+            }
+          }
+          if (!dependencies['expo-image-picker'].handle) {
+            throw new Error('Snackager did not return the ImagePicker bundle handle.');
+          }
+          if (dependencies['@react-native-async-storage/async-storage'].handle) {
+            throw new Error('SDK 58 AsyncStorage should be supplied by the runtime, not Snackager.');
+          }
+          if (dependencies['expo-file-system']) {
+            throw new Error('FileSystem must not appear in the v0.4.7 Snack dependency state.');
+          }
+
+          console.log('SNACK_EXTERNAL_BUNDLE=expo-image-picker@58.0.10');
+          console.log('SNACK_PRELOADED_MODULE=@react-native-async-storage/async-storage@2.2.0');
+          console.log('SNACK_FILE_SYSTEM_IMPORT=absent');
+          console.log('SNACK_RESOLUTION_STAGE=complete');
+
+          const publishSnack = new Snack({
+            name: 'Binary Intelligence v0.4.7 — persistent Base64 screenshot storage',
+            description: 'iPhone-first chart screenshot app. Uses ImagePicker JPEG Base64 and local AsyncStorage. No expo-file-system import, no cloud upload, no chart recognition, no connected trading engines or signals.',
+            sdkVersion: '58.0.0',
+            files,
+            dependencies,
+          });
+
+          console.log('SNACK_PUBLISH_STAGE=before_saveAsync');
+          const saved = await publishSnack.saveAsync({ ignoreUser: true });
+          console.log('SNACK_PUBLISH_STAGE=after_saveAsync');
+          if (!saved?.id || !saved?.url) {
+            throw new Error('Snack save did not return both an id and a URL.');
+          }
+
+          const url = 'https://snack.expo.dev/' + saved.id;
+          const summary = [
+            '# Binary Intelligence v0.4.7 Expo Snack',
+            '',
+            '**Snack URL:** ' + url,
+            '**Expo SDK:** 58.0.0',
+            '**Storage:** JPEG Base64 in app-local AsyncStorage.',
+            '**FileSystem:** not imported or declared by the application.',
+            '**External package:** expo-image-picker 58.0.10.',
+            '**SDK 58 runtime module:** AsyncStorage 2.2.0.',
+            '',
+            'Snack save passed after dependency-state validation. Physical iPhone startup and persistence still require device testing.',
+          ].join(String.fromCharCode(10)) + String.fromCharCode(10);
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+          console.log('EXPO_SNACK_URL=' + url);
+          console.log('EXPO_SNACK_ID=' + saved.id);
+          NODE

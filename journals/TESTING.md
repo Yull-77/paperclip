@@ -1,3 +1,37 @@
+## TEST-0016 — v0.4.7 AsyncStorage Base64 screenshot persistence (pending CI/device)
+
+**Date:** 2026-12-26  
+**Branch:** candidate/v0.4.7-asyncstorage-base64-screenshot  
+**Base commit:** 2d946ee117b25a8fb3e7da5c900dd5f98e13cbea
+
+### User-reported v0.4.6 result
+
+The user opened v0.4.6 on a physical iPhone and again received Unable to resolve module 'expo-file-system.js'; the app UI did not start.
+
+### v0.4.7 design
+
+- App removes the expo-file-system import and package dependency.
+- ImagePicker returns JPEG Base64; preview uses the documented JPEG data URI.
+- AsyncStorage stores the Base64 string and metadata.
+- Two-slot replacement verifies the staged record and active pointer before clearing the inactive slot.
+- Local isolated storage-core test command: node --test screenshotBase64StorageCore.test.js.
+- Local isolated result: 9 tests passed, 0 failed.
+
+### Required CI and physical-device verification
+
+- [ ] Full mobile unit suite passes.
+- [ ] Expo iOS JavaScript export passes.
+- [ ] Snack state confirms ImagePicker external bundle and AsyncStorage SDK58 runtime module.
+- [ ] Snack source saves successfully.
+- [ ] Physical iPhone opens v0.4.7 without FileSystem module-resolution error.
+- [ ] Photos picker returns Base64 data and preview appears.
+- [ ] Save → full close → reopen → restore passes.
+- [ ] Replace → full close → reopen → new screenshot restored passes.
+- [ ] Clear → full close → reopen → screenshot stays absent passes.
+- [ ] One large screenshot tested; record memory/storage behavior.
+
+The isolated in-memory core tests do not prove AsyncStorage persistence or Expo Go runtime. Do not close KI-0001/KI-0002 until physical-device evidence is recorded.
+
 ## TEST-0015 — v0.4.6 registered SDK 58 dependency manifest (pending)
 
 **Date:** 2026-12-26  

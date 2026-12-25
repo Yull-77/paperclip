@@ -3,21 +3,27 @@
 Last updated: 2026-12-26  
 Repository: `Yull-77/Binary-Intelligence` (private)
 
-## Current candidate — v0.4.6 SDK 58 dependency manifest correction
+## Current candidate — v0.4.7 AsyncStorage Base64 screenshot storage
 
-- Candidate branch: `candidate/v0.4.6-snack-preloaded-dependency-manifest`
-- Base branch: `candidate/v0.4.5-snack-preloaded-expo-modules`
-- Base commit: `c05199c1984eacba237079b455a5dfbd898c68c8`
-- App/package version: 0.4.6; iOS build number 12; bundle ID `com.yull77.binaryintelligence`
-- Plan: journal 5100, Stage 2 — app foundation and local screenshot persistence.
-- User physically tested v0.4.5 and reported `Unable to resolve module 'expo-file-system.js'`; app UI did not start.
-- Root cause: v0.4.5 omitted FileSystem and AsyncStorage entries from the saved Snack dependency state. SDK 58 skips external bundling for these preloaded entries but does not auto-insert omitted entries into the saved manifest.
-- v0.4.6 registers exact-version entries, verifies them in Snack SDK state and publishes the same validated dependency state.
-- Screenshot persistence code remains unchanged. No recognition, engine integration or signal output added.
-- Snack dependency-state validation and publication: PASS — https://snack.expo.dev/AL8-CFcItJXsJPF6ttdCj.
-- Mobile validation: PASS — workflow 51847684339; 20 tests passed, 0 failed; Expo iOS export passed (625 modules).
-- Physical iPhone / Expo Go runtime and persistence: pending.
-- `main`: unchanged; candidate is not promoted.
+- Candidate branch: candidate/v0.4.7-asyncstorage-base64-screenshot
+- Baseline branch: candidate/v0.4.6-snack-preloaded-dependency-manifest
+- Baseline commit: 2d946ee117b25a8fb3e7da5c900dd5f98e13cbea
+- App/package version: 0.4.7; iOS build number 13; bundle ID com.yull77.binaryintelligence
+- Plan: journal 5100, Stage 2 — reliable screenshot intake and local persistence.
+- User opened v0.4.6 on a physical iPhone and again received Unable to resolve module 'expo-file-system.js'; app UI did not start.
+- v0.4.5 and v0.4.6 remain preserved unchanged with their device failures documented.
+- v0.4.7 removes the app's FileSystem import and dependency. ImagePicker supplies JPEG Base64 and AsyncStorage stores the image and metadata locally.
+- Screenshot replacement uses two slots and a verified active-pointer switch. Failed staging or pointer switching should preserve the previous active screenshot.
+- Image recognition and both analytical engines remain unimplemented. BUY / SELL / WAIT remain disabled.
+- Automated checks, Snack publication and physical iPhone verification: pending.
+- main: unchanged; candidate is not promoted.
+
+## Preserved v0.4.6 candidate
+
+- Branch: candidate/v0.4.6-snack-preloaded-dependency-manifest
+- Automated validation: 20/20 tests and 625-module iOS export passed; Snack save passed.
+- Physical iPhone: user reproduced Unable to resolve module 'expo-file-system.js'; runtime correction unsuccessful.
+- Snapshot and publication preserved under versions/v0.4.6/.
 
 ## Preserved prior candidates
 
@@ -38,9 +44,9 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 - Main plan: [journals/5100.md](5100.md)
 - Stage 1 source map: [5100-stage-1-source-map.md](5100-stage-1-source-map.md), branch `research/5100-stage-1-source-map`.
 - Stage 1 static source mapping: recorded.
-- Stage 2 app foundation: persistence implementation and automated storage tests exist. Snack runtime remains blocked: v0.4.5 failed on physical iPhone; v0.4.6 addresses the missing dependency-manifest entries.
+- Stage 2 app foundation: v0.4.0–v0.4.6 local persistence candidates are preserved. v0.4.5 and v0.4.6 failed to start on the physical iPhone because FileSystem could not be resolved. v0.4.7 removes that runtime dependency; automated/device checks pending.
 - Stage 2 physical iPhone/Expo Go verification remains pending.
-- v0.4.6 Snack: https://snack.expo.dev/AL8-CFcItJXsJPF6ttdCj. Next: complete mobile CI validation, then open this exact Snack on iPhone and test Photos permission, save, force-close/reopen/restore, replace and clear. Record iOS and Expo Go versions plus results.
+- Next: validate and publish v0.4.7, then open its exact Snack on iPhone and test launch, Photos permission, save, force-close/reopen/restore, replace and clear. Record iOS and Expo Go versions plus results.
 
 ## Main project constraints
 
@@ -83,4 +89,6 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 - v0.4.2 — Snack version-guard correction; runtime FileSystem fetch error reproduced by user.
 - v0.4.3 — dependency-resolution diagnostic; preserved.
 - v0.4.4 — false assumption about preloaded module bundle handles; preserved.
-- v0.4.5 — SDK58 preloaded FileSystem/AsyncStorage correction; automated checks and Snack publication passed; physical device pending.
+- v0.4.5 — SDK58 preloaded FileSystem/AsyncStorage correction; user reproduced runtime error on iPhone.
+
+- v0.4.7 — AsyncStorage Base64 screenshot persistence candidate; automated and physical-device verification pending.

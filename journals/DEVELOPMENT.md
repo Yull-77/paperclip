@@ -1,3 +1,33 @@
+## 2026-12-26 — v0.4.7 remove FileSystem runtime dependency
+
+**Branch:** candidate/v0.4.7-asyncstorage-base64-screenshot  
+**Baseline:** candidate/v0.4.6-snack-preloaded-dependency-manifest at 2d946ee117b25a8fb3e7da5c900dd5f98e13cbea.  
+**User evidence:** four physical iPhone screenshots from v0.4.6 showing Unable to resolve module 'expo-file-system.js' during src/storage/screenshotStorage.js evaluation.
+
+Investigation and design:
+- Re-read agents.md and the Stage 2 section of journal 5100.
+- Inspected Expo SDK 58 ImagePicker documentation: its base64 option provides JPEG data and the documented data-URI prefix can be used by a React Native Image.
+- The official SDK 58 ImagePicker documentation describes quality 1 as maximum compression quality and the iOS Compatible representation mode as the most compatible representation.
+- Repeated v0.4.5/v0.4.6 failures show that registering FileSystem in the Snack manifest is not enough for the runtime used on the user's iPhone. v0.4.7 therefore removes the static FileSystem import and package dependency.
+- AsyncStorage remains the local persistent key-value store; no cloud upload or remote image processing is introduced.
+
+v0.4.7 implementation:
+- Bump app/package version to 0.4.7 and iOS build number to 13.
+- Ask ImagePicker for JPEG Base64 at maximum quality, without crop.
+- Store Base64 plus metadata in two AsyncStorage slots and maintain a separate active-slot pointer.
+- Verify staged data before switching the active pointer. Only after pointer verification is the inactive slot cleaned.
+- If staging or pointer switching fails, preserve/restore the previous active screenshot.
+- Use a JPEG data URI for the preview and display decoded byte size plus source metadata.
+- Remove expo-file-system from app imports and package dependencies.
+- Add nine Base64 persistence unit tests.
+- Preserve engine placeholders and disabled BUY/SELL/WAIT.
+- Add immutable snapshot under versions/v0.4.7/.
+
+Verification at commit creation:
+- Local isolated Base64 storage-core test: 9/9 PASS.
+- GitHub mobile workflow, Snack state validation/publication and physical iPhone checks: pending.
+- No promotion to main.
+
 ## 2026-12-26 — v0.4.6 Snack dependency manifest correction
 
 **Branch:** `candidate/v0.4.6-snack-preloaded-dependency-manifest`  

@@ -9,15 +9,15 @@ The app is being developed incrementally. The two engines must remain independen
 
 ## Current status
 
-- Latest application candidate: **v0.3.5** — standalone iPhone IPA build candidate.
-- Candidate branch: `candidate/v0.3.5-iphone-installer`.
-- Baseline: `candidate/v0.3.2-expo-go-preview-fix`.
-- Approved release line: `main`; do not promote candidates without the user's explicit approval.
-- v0.3.5 adds the native iOS build configuration and unsigned IPA workflow; see [versions/v0.3.5/README.md](versions/v0.3.5/README.md).
-- The IPA is signed and installed on Windows through Sideloadly using the user's own Apple ID. The IPA itself is unsigned in CI.
-- Physical iPhone installation, first launch, Photos permission, screenshot selection, preview, and removal must still be tested.
-- Persistent screenshot storage remains preserved separately in v0.3.0; it is not part of the v0.3.5 UI candidate.
-- Screenshot recognition, market-data augmentation, both engine integrations, combined decisions, and BUY / SELL / WAIT outputs are not implemented.
+- Latest application candidate: **v0.4.7** — AsyncStorage Base64 screenshot persistence.
+- Candidate branch: candidate/v0.4.7-asyncstorage-base64-screenshot.
+- Baseline: candidate/v0.4.6-snack-preloaded-dependency-manifest at 2d946ee117b25a8fb3e7da5c900dd5f98e13cbea.
+- v0.4.5 and v0.4.6 are preserved; the user reproduced Unable to resolve module expo-file-system.js on iPhone in both.
+- v0.4.7 removes the application's FileSystem import and package dependency, stores JPEG Base64 locally with AsyncStorage, and keeps screenshot save/restore/replace/clear behavior.
+- Automated mobile tests/export and Snack publication: pending.
+- Physical iPhone runtime and persistence: pending.
+- main remains unchanged; user approval is required for promotion.
+- Screenshot recognition, both engine integrations, combined decisions, and BUY / SELL / WAIT outputs are not implemented.
 
 ## Start here
 
