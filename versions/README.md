@@ -17,6 +17,9 @@ Version snapshots:
 - `versions/v0.4.0/` — initial local persistent screenshot foundation; preserved.
 - `versions/v0.4.1/` — version synchronization candidate; Snack version guard failed and is preserved.
 - `versions/v0.4.2/` — corrected Snack workflow guard and synchronized app version; automated mobile verification pending, physical iPhone test pending.
+- `versions/v0.4.3/` — Snack dependency-resolution diagnostic candidate; preserved.
+- `versions/v0.4.4/` — Snackager pre-bundle check; preserved false requirement for external SDK58-preloaded FileSystem handle.
+- `versions/v0.4.5/` — uses SDK58-preloaded FileSystem/AsyncStorage and resolves ImagePicker externally; mobile CI and Snack publication passed, physical iPhone verification pending.
 - `versions/project-foundation-v1.0.0/` — project governance/documentation baseline.
 
 Never edit a historical snapshot in place and never delete one. A correction or improvement receives a new version directory. Each snapshot should include a README and a verification record. The current candidate and approval state are tracked in `journals/MASTER.md`.
