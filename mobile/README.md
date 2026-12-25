@@ -1,36 +1,40 @@
 # Binary Intelligence — mobile app
 
-Candidate version: **v0.2.0**  
+Candidate version: **v0.3.0**  
 Framework: **Expo SDK 58 / React Native 0.88**  
 Platforms: iOS and Android
 
 ## Current scope
 
 - Select, preview, and remove a chart screenshot from the device library.
-- Build a local structured observation record containing image filename, MIME type, dimensions, and file size when supplied by the platform.
-- Flag missing or small image dimensions for manual review; this is not a visual-quality verdict.
-- Keep Binary Indicator Lab and Интеллект700 as separate, unconnected placeholders.
-- Explicitly state which market data cannot be recovered from image metadata alone.
+- Copy the selected image into the app's persistent Documents directory.
+- Store the local file URI and metadata in AsyncStorage.
+- Restore the saved image after the app is reopened.
+- Remove both the stored metadata and the app-managed image when the user clears the selected screenshot.
+- Build a local structured observation record with filename, MIME type, dimensions, and file size when available.
+- Keep Binary Indicator Lab and Интеллект700 separate and unconnected.
 - Keep BUY / SELL / WAIT disabled until both analytical engines are integrated and verified.
 
-## Not implemented in v0.2.0
+## Data storage and privacy
+
+The screenshot and its metadata are stored locally inside this app's private device storage. This version does not upload the image to a server or to GitHub. Removing the selected screenshot removes the app-managed copy and its saved metadata. Uninstalling the app may remove its local data.
+
+## Not implemented in v0.3.0
 
 - Computer vision, OCR, candle or price-level recognition.
 - Binary Indicator Lab integration.
 - Интеллект700 integration.
-- Combined decision logic, trading signals, server, account system, or persistent analysis history.
+- Combined decision logic, trading signals, server sync, or multi-device history.
 
 ## Checks
 
-The candidate branch also has a GitHub Actions workflow that installs dependencies, runs the tests, and bundles the iOS JavaScript on a cloud runner after each candidate-branch push.
-
-Run the pure metadata helper tests locally with:
+Run metadata and storage-helper tests with:
 
 ```sh
 npm test
 ```
 
-These tests do not validate the Expo app on a physical iPhone. Device launch and image-picker permission still require a separate iPhone test.
+The automated test suite covers pure helper functions. Actual file copying, app restart restoration, and permission behavior still require verification in Expo Go on a physical iPhone.
 
 ## Version rule
 
