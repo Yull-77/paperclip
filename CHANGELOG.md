@@ -57,5 +57,5 @@ Not included:
 
 Verification:
 - Source reviewed against Expo SDK 58 FileSystem and AsyncStorage documentation.
-- Five storage-helper tests are included; execution on the GitHub Actions runner is pending.
+- GitHub Actions run completed successfully: dependency installation, all 9 unit tests passed, and iOS JavaScript bundling/export succeeded.
 - Physical iPhone save/restart/restore/delete test is pending.
