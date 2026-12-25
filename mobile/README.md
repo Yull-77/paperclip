@@ -25,7 +25,7 @@ An analysis-history storage scaffold is included for later stages. It does not y
 
 ## Expo Go preview
 
-Snack candidate: https://snack.expo.dev/PvYwyVhk4HRybJMvPnLlH
+Snack candidate: Expo Snack link will be recorded after verified dependency resolution.
 
 The Snack workflow explicitly lists Expo SDK 58 dependencies:
 - expo-image-picker ~58.0.10
