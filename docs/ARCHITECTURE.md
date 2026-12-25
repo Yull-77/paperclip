@@ -18,6 +18,24 @@ A future shared decision layer may combine the verified outputs. It must not sil
 - Any future recognition confidence and data-quality warnings must be visible to the user.
 - No working version is promoted without explicit user approval.
 
+## v0.4.0 — restored local persistence foundation
+
+Implemented on the separate candidate branch:
+- The main app screen now calls the persistent screenshot storage adapter rather than holding the selected image only in React state.
+- App startup validates and restores the saved metadata and local image file.
+- Save and replacement copy into app-private Documents storage, verify the copy and metadata write, then attempt cleanup of the previous managed file.
+- Clear removes the saved metadata and only deletes a file inside the app-managed screenshot directory.
+- Storage core is separated from Expo/AsyncStorage adapters for deterministic unit testing.
+- Local analysis-history storage core and AsyncStorage adapter are scaffolded for future analysis sessions.
+
+Verification:
+- 20 automated unit tests passed.
+- Expo iOS JavaScript export passed.
+- Expo Snack source was saved with explicit SDK 58 FileSystem and AsyncStorage dependencies.
+- Physical iPhone runtime and restart/restore remain unverified.
+
+No screenshot recognition or analytical engine was added. The Binary Indicator Lab and Интеллект700 remain disconnected; signal output stays disabled.
+
 ## v0.3.0 — persistent screenshot storage
 
 Implemented on the candidate branch:
