@@ -18,6 +18,17 @@ A future shared decision layer may combine the verified outputs. It must not sil
 - Any future recognition confidence and data-quality warnings must be visible to the user.
 - No working version is promoted without explicit user approval.
 
+## v0.2.0 — structured screenshot intake
+
+Implemented on the candidate branch:
+- Local metadata observation record for the selected image (filename, MIME type, dimensions, file size when supplied).
+- Preliminary dimension warning for manual review only; no automatic image-quality verdict.
+- Explicit recognition state remains `not_implemented`; candle, level, and indicator values remain null.
+- Explicit list of data not recoverable from image metadata alone: exact OHLC, tick history, and hidden indicator values.
+- Unit tests for metadata handling and file-size formatting.
+
+This stage does not add OCR, computer vision, either trading engine, or trade signals.
+
 ## Initial implementation — v0.1.0
 
 Implemented:
