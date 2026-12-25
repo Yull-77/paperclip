@@ -1,0 +1,91 @@
+name: Publish Binary Intelligence v0.3.0 to Expo Snack
+
+on:
+  push:
+    branches:
+      - candidate/v0.3.0-snack-publish
+    paths:
+      - .github/workflows/publish-binary-intelligence-snack.yml
+
+permissions:
+  contents: read
+
+jobs:
+  publish-snack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout v0.3.0 source
+        uses: actions/checkout@v4
+        with:
+          ref: candidate/v0.3.0-persistent-screenshot
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Snack SDK
+        working-directory: mobile
+        run: npm install --no-save snack-sdk@latest
+
+      - name: Publish Snack
+        working-directory: mobile
+        env:
+          GITHUB_STEP_SUMMARY: ${{ github.step_summary }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          import { Snack } from 'snack-sdk';
+
+          const fileMap = {
+            'App.js': 'App.js',
+            'src/analysis/screenshotObservation.js': 'src/analysis/screenshotObservation.js',
+            'src/storage/screenshotStorage.js': 'src/storage/screenshotStorage.js',
+            'src/storage/screenshotStorageUtils.js': 'src/storage/screenshotStorageUtils.js',
+          };
+
+          const files = Object.fromEntries(
+            Object.entries(fileMap).map(([snackPath, localPath]) => [
+              snackPath,
+              { type: 'CODE', contents: readFileSync(localPath, 'utf8') },
+            ])
+          );
+
+          const snack = new Snack({
+            name: 'Binary Intelligence v0.3.0',
+            description: 'Screenshot intake and persistent local screenshot storage prototype.',
+            sdkVersion: '58.0.0',
+            files,
+            dependencies: {
+              'expo-image-picker': { version: '~58.0.10' },
+              'expo-file-system': { version: '~58.0.18' },
+              '@react-native-async-storage/async-storage': { version: '2.2.0' },
+            },
+          });
+
+          await snack.getStateAsync();
+          const saved = await snack.saveAsync({ ignoreUser: true });
+
+          if (!saved?.id) {
+            throw new Error('Expo Snack did not return a saved Snack ID.');
+          }
+
+          const webUrl = `https://snack.expo.dev/${saved.id}`;
+          const report = [
+            '# Binary Intelligence v0.3.0 — Expo Snack',
+            '',
+            `**Open the prototype:** ${webUrl}`,
+            '',
+            `**Snack ID:** ${saved.id}`,
+            '',
+            `**Expo Go experience URL:** ${saved.url ?? 'not returned'}`,
+            '',
+            'Source: candidate/v0.3.0-persistent-screenshot',
+            'This is a public Snack link. The app engines are still marked as not connected.',
+          ].join('\\n');
+
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, report + '\\n');
+          console.log('SNACK_WEB_URL=' + webUrl);
+          console.log('SNACK_EXPERIENCE_URL=' + (saved.url ?? ''));
+          console.log('SNACK_ID=' + saved.id);
+          NODE
