@@ -27,6 +27,7 @@ jobs:
         run: npm install --no-save snack-sdk@latest
 
       - name: Resolve FileSystem dependency and publish minimal Snack
+        timeout-minutes: 5
         env:
           GITHUB_STEP_SUMMARY: ${{ github.step_summary }}
         run: |
@@ -115,7 +116,9 @@ jobs:
             },
           });
 
+          console.log('DIAGNOSTIC_STAGE=before_getStateAsync');
           const state = await snack.getStateAsync();
+          console.log('DIAGNOSTIC_STAGE=after_getStateAsync');
           const dependency = state.dependencies?.['expo-file-system'];
           const missing = state.missingDependencies ?? {};
 
@@ -135,7 +138,9 @@ jobs:
             throw new Error('Snack reports unresolved peer dependencies: ' + JSON.stringify(missing));
           }
 
+          console.log('DIAGNOSTIC_STAGE=before_saveAsync');
           const saved = await snack.saveAsync({ ignoreUser: true });
+          console.log('DIAGNOSTIC_STAGE=after_saveAsync');
           if (!saved?.id) {
             throw new Error('Expo Snack did not return a saved Snack ID.');
           }
