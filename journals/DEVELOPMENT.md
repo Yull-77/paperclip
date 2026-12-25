@@ -1,3 +1,33 @@
+## 2026-12-26 — v0.4.5 corrected Snack SDK58 preloaded modules
+
+**Branch:** `candidate/v0.4.5-snack-preloaded-expo-modules`  
+**Base:** `candidate/v0.4.4-snackager-prebundle-verification`.  
+**User evidence:** four iPhone screenshots showing `Unable to fetch module expo-file-system@~58.0.18 for ios` while evaluating `src/storage/screenshotStorage.js`.
+
+Root-cause investigation:
+- Verified that `expo-file-system@58.0.18` is the official package version for Expo SDK58; it was not an invalid version pin.
+- Inspected the official Snack SDK58 module map and found that `expo-file-system` and `@react-native-async-storage/async-storage` are preloaded/bundled runtime modules.
+- v0.4.2 explicitly supplied those modules as external Snackager dependencies. That caused an unnecessary package fetch in the Snack runtime.
+- A v0.4.4 preflight incorrectly required an external bundle handle for FileSystem. The official Snack SDK marks preloaded modules as already available, so a separate handle is not expected. v0.4.4 was preserved with this false check recorded.
+
+v0.4.5 changes:
+- Package/app version 0.4.5; iOS build number 11.
+- Removed explicit Snackager dependency entries for SDK58-preloaded FileSystem and AsyncStorage.
+- Kept `expo-image-picker@58.0.10` as the external dependency and required a successful pre-bundled handle before Snack publication.
+- Kept the persistent local screenshot logic unchanged.
+- Added immutable snapshot under `versions/v0.4.5/`.
+
+Automated checks:
+- Mobile validation workflow 51845711955: PASS; 20 tests passed, 0 failed; iOS JS bundle exported (625 modules).
+- Snack workflow 51845521777: PASS; ImagePicker dependency handle present; SDK58 FileSystem/AsyncStorage reported as preloaded; Snack saved at https://snack.expo.dev/hJzLRU_BEkrYYoBnASatx.
+
+Not verified:
+- Physical iPhone/Expo Go startup after this correction.
+- Photos permissions, screenshot selection and preview.
+- Persistence after force-close/reopen, replacement and clear.
+
+v0.4.2, v0.4.3 and v0.4.4 remain preserved. No promotion to main.
+
 ## 2026-12-26 — v0.4.2 final automated checks passed
 
 Addendum to the v0.4.2 implementation record:
