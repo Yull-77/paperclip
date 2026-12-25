@@ -1,3 +1,49 @@
+## TEST-0010 — v0.4.0 local screenshot persistence foundation
+
+**Date:** 2026-12-26  
+**Branch:** `candidate/v0.4.0-persistent-screenshot`  
+**Baseline:** `candidate/v0.3.5-cocoapods-workspace-fix` at `d87f4146456ae104ab160b671346cabce45c93b3`.
+
+### Automated mobile validation
+
+**Workflow:** https://github.com/Yull-77/Binary-Intelligence/actions/runs/51842224807  
+**Run:** 51842224807  
+**Result:** PASS.
+
+- npm dependency installation: PASS.
+- Unit tests: 20 passed, 0 failed.
+- Expo iOS JavaScript bundle/export: PASS.
+- Metro bundled 625 modules.
+
+The test suite covered screenshot metadata, file extension and managed-path helpers, screenshot save/restore/replacement, failed metadata write preserving the previous screenshot, stale records, unsupported URI scheme, safe clearing, and analysis-history append/list/remove/clear/malformed-data handling.
+
+### Snack source publication
+
+**Workflow:** https://github.com/Yull-77/Binary-Intelligence/actions/runs/51842336612  
+**Run:** 51842336612  
+**Result:** PASS.
+
+- Snack SDK install: PASS.
+- `saveAsync`: PASS.
+- Explicitly supplied expo-file-system ~58.0.18 and @react-native-async-storage/async-storage 2.2.0.
+- Snack: https://snack.expo.dev/Sk8NQvN54OihPTVzQKlee.
+
+This confirms source publication only. It does not prove Snack runtime module resolution or iPhone filesystem behavior.
+
+### Physical-device checks
+
+All remain NOT RUN by developer:
+- Open candidate in Expo Go on physical iPhone.
+- Photos permission allow/deny.
+- Select and preview a screenshot.
+- Confirm saved file exists in app-private storage.
+- Force-close app fully and reopen; verify restore.
+- Replace screenshot; confirm new version restored.
+- Clear screenshot; force-close/reopen and confirm no previous image returns.
+- Large image and low-storage/interrupted-save behavior.
+
+KI-0001 and KI-0002 remain open pending physical-device evidence.
+
 ## TEST-0009 — v0.3.4 workspace-selection failure and v0.3.5 correction
 
 **Date:** 2026-12-25  
