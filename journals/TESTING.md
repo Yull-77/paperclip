@@ -2,6 +2,17 @@
 
 Append-only test evidence. Include exact command, branch/commit, platform, environment, result, and limitations.
 
+## TEST-0004 — Isolated Snack SDK 58 FileSystem diagnostic
+
+**Date:** 2026-12-25  
+**Branch:** `candidate/diagnostic-snack-sdk58-filesystem`  
+**Workflow file:** `.github/workflows/snack-filesystem-smoke.yml`  
+**Status:** NOT RUN / no workflow run returned by the current GitHub Actions lookup.
+
+The diagnostic app imports only `File`, `Directory`, and `Paths` from `expo-file-system`. It does not access personal files, import screenshot persistence, or include trading logic. The workflow is designed to record SDK preload classification and dependency-resolution state before publishing a Snack.
+
+**Limit:** No dependency-resolution pass, Snack publication result, or physical iPhone runtime result is recorded. This test cannot close KI-0001 until it actually runs and the generated app is opened on device.
+
 ## TEST-0001 — v0.3.0 automated CI validation
 
 **Date:** 2026-12-25  
