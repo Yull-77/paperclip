@@ -1,3 +1,34 @@
+## 2026-12-26 — v0.4.0 persistent screenshot foundation
+
+**Branch:** `candidate/v0.4.0-persistent-screenshot`  
+**Baseline:** `candidate/v0.3.5-cocoapods-workspace-fix` at `d87f4146456ae104ab160b671346cabce45c93b3`.  
+**Plan:** journal 5100, Stage 2.
+
+Changes:
+- Connected the app screen to persistent screenshot save, restore, replace and clear operations.
+- Reused the v0.3.0 app-private storage design, but moved the core persistence state machine behind injectable adapters for deterministic tests.
+- Added safe record/file validation and ensured deletion only targets the app-managed screenshot directory.
+- Preserved the previous screenshot when replacement copy or metadata persistence fails.
+- Added local analysis-history storage scaffold; no analysis entries are generated yet.
+- Restored explicit Expo SDK 58 FileSystem and AsyncStorage dependencies in v0.4.0.
+- Added a Snack workflow that publishes the required storage modules and explicitly supplies the native package versions.
+- Added immutable snapshot under `versions/v0.4.0/`.
+
+Automated checks:
+- GitHub Actions mobile validation run 51842224807: PASS.
+- 20 unit tests passed, 0 failed.
+- Expo iOS JavaScript bundle exported successfully (625 modules).
+- Snack workflow run 51842336612: PASS; Snack saved as https://snack.expo.dev/Sk8NQvN54OihPTVzQKlee.
+
+Not verified:
+- Physical iPhone/Expo Go runtime.
+- Photos permissions.
+- Save → force-close → reopen → restore.
+- Replacement and clear on a real device.
+- Large image and low-storage behavior.
+
+No screenshot recognition or analytical-engine logic was added. Binary Indicator Lab and Интеллект700 remain disconnected; signal outputs remain disabled. No promotion to main.
+
 ## 2026-12-25 — v0.3.5 CocoaPods workspace selection correction
 
 **Branch:** `candidate/v0.3.5-cocoapods-workspace-fix`  
