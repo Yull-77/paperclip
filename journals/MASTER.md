@@ -10,6 +10,8 @@ The project is at the mobile foundation/prototype stage. The latest application 
 - Baseline branch: `candidate/v0.3.0-persistent-screenshot`
 - Baseline commit recorded at foundation start: `c8aad026e146044522e1c96d008fdd9da528fec5`
 - Documentation/governance branch: `project/foundation-v1.0.0`
+- Current investigation branch: `candidate/diagnostic-snack-sdk58-filesystem`
+- Separate draft diagnostic PR: [#1](https://github.com/Yull-77/Binary-Intelligence/pull/1), not merged.
 - Approved release status: not promoted; `main` remains unchanged.
 - Binary Indicator Lab integration: not implemented.
 - Интеллект700 integration: not implemented.
@@ -27,6 +29,13 @@ Recorded in the candidate source:
 - Attempt to persist the screenshot in app Documents and metadata in AsyncStorage, restoring the most recent item on app open.
 
 Do not interpret "implemented" as physical-device verified. See `journals/TESTING.md` and `docs/KNOWN-ISSUES.md`.
+
+## KI-0001 investigation result so far
+
+- Expo SDK 58 documentation confirms that `~58.0.18` is the recommended FileSystem package version and that the `File`, `Directory`, and `Paths` API is valid and included in Expo Go.
+- Snack SDK documentation distinguishes resolved dependency state from the separate missing-peer-dependency report.
+- A minimal diagnostic Snack workflow has been prepared, but no corresponding workflow run or iPhone runtime result has yet been observed.
+- The cause of the user-reported module-resolution failure is still unknown. Do not change the app dependency or persistence implementation without new evidence.
 
 ## Main project constraints
 
@@ -63,4 +72,4 @@ Do not interpret "implemented" as physical-device verified. See `journals/TESTIN
 
 ## Immediate next action
 
-Resolve KI-0001 and then complete the physical iPhone persistence test matrix. Do not start engine integration until the user and team have reviewed the roadmap and authoritative source versions for both engines.
+Obtain and inspect the minimal Snack FileSystem diagnostic workflow output, then open its generated test app on the physical iPhone. Only after the isolated import succeeds should the full v0.3.0 Snack be republished and retested. Then complete the physical iPhone persistence matrix. Do not start engine integration until the user and team have reviewed the roadmap and authoritative source versions for both engines.
