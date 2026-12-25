@@ -2,6 +2,21 @@
 
 Append-only chronological record. New entries go at the top. If a past entry needs correction, add a dated correction; do not silently erase history.
 
+## 2026-12-25 — KI-0001 SDK/API compatibility check and isolated test preparation
+
+**Investigation branch:** `candidate/diagnostic-snack-sdk58-filesystem`  
+**Application baseline inspected:** `candidate/v0.3.0-persistent-screenshot` at `c8aad026e146044522e1c96d008fdd9da528fec5`  
+**Scope:** Research and diagnostic tooling only; mobile application source was not changed.
+
+Findings:
+- Expo SDK 58 FileSystem documentation recommends `~58.0.18`, lists Expo Go support, and documents the exact `File`, `Directory`, and `Paths` API used by v0.3.0.
+- Snack SDK documentation says `getStateAsync()` waits for pending dependency resolution. Resolved dependencies can expose a `handle`; `missingDependencies` is a separate report of missing peer dependencies.
+- The earlier empty missing-dependency check was therefore insufficient evidence that the runtime bundle could import FileSystem.
+
+Created an isolated diagnostic workflow and README that publish a minimal Snack importing only the three FileSystem exports. The diagnostic does not read or write personal files and does not include application or trading logic.
+
+**Execution status:** No workflow run or physical iPhone runtime result has been observed yet. The diagnosis remains open. No app version was incremented because no application source code changed. A separate draft PR #1 was opened against `main` and remains unmerged.
+
 ## 2026-12-25 — Project documentation foundation v1.0.0
 
 **Branch:** `project/foundation-v1.0.0`  
@@ -14,7 +29,7 @@ Created:
 - Provisional engine interface contracts.
 - Test strategy, privacy/data rules, release/versioning rules.
 - Known-issue register and prioritized work queue.
-- Master, development, decisions, research, and testing journals.
+- Master, development, decision, research, and testing journals.
 - Journal templates and version-snapshot index.
 
 No application source code was changed by this documentation baseline. This branch is not promoted to `main`.
