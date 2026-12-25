@@ -1,3 +1,14 @@
+## 2026-12-26 — v0.4.2 final automated checks passed
+
+Addendum to the v0.4.2 implementation record:
+- Mobile candidate validation workflow 51843639960 completed successfully.
+- 20 unit tests passed; 0 failures.
+- Expo iOS JavaScript bundle/export passed (625 modules).
+- Snack publication workflow 51843418221 completed successfully; v0.4.2 source saved at https://snack.expo.dev/PvYwyVhk4HRybJMvPnLlH.
+- Physical iPhone / Expo Go checks remain pending.
+
+The v0.4.1 Snack attempt is retained with its failure evidence: it failed before source save because the workflow had a stale 0.4.0 version assertion. No v0.4.1 files were overwritten.
+
 ## 2026-12-26 — v0.4.2 corrected Snack version guard
 
 **Branch:** `candidate/v0.4.2-persistent-screenshot`  
