@@ -16,5 +16,6 @@ Preview-only limitation:
 - The persistent-storage v0.3.0 implementation remains preserved and is not replaced.
 
 Snapshot: `versions/v0.3.2/`.
-Verification: automated and physical iPhone checks pending at the time of this entry.
+Automated verification: GitHub Actions unit tests and Expo iOS JavaScript export passed; Snack publication returned ID `VvDUWsq01ncuyfDKAMaxH`.
+Physical iPhone / Expo Go verification remains pending.
 
