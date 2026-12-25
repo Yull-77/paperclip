@@ -35,6 +35,10 @@ Last reviewed: 2026-12-26
 
 
 **2026-12-26 v0.4.2 addendum:** Mobile validation passed (20/20 unit tests and Expo iOS export) and Snack source publication passed with explicit SDK 58 storage dependencies. Published Snack: https://snack.expo.dev/PvYwyVhk4HRybJMvPnLlH. This does not close the issue: actual Expo Go runtime resolution on the physical iPhone is still unverified.
+
+
+**2026-12-26 v0.4.5 root-cause correction:** The user supplied physical iPhone screenshots of the `Unable to fetch module expo-file-system@~58.0.18 for ios` error. Investigation confirmed that SDK58 Snack runtime preloads FileSystem and AsyncStorage; the package version 58.0.18 itself is valid. v0.4.5 no longer requests these modules as external Snackager packages and resolves only `expo-image-picker@58.0.10` externally. Mobile CI and Snack preflight/publication passed (20/20 tests, 625-module iOS export, published Snack https://snack.expo.dev/hJzLRU_BEkrYYoBnASatx). This is an implementation correction, but the issue remains OPEN until the user confirms the red error is gone on the physical iPhone and completes the image save/restart/restore/replace/clear tests.
+
 ## KI-0002 — v0.3.0 persistence not yet verified on physical iPhone
 
 **Status:** Open  
@@ -71,6 +75,10 @@ Last reviewed: 2026-12-26
 
 **Acceptance:** No persistence acceptance applies to the preview. Complete and verify persistence against v0.3.0 after KI-0001 is resolved.
 
+
+
+
+**2026-12-26 v0.4.5 addendum:** The Snack dependency configuration has been corrected to use Expo SDK58 preloaded FileSystem/AsyncStorage modules. The new published Snack is https://snack.expo.dev/hJzLRU_BEkrYYoBnASatx. Automated checks passed; actual iPhone runtime/persistence remains pending.
 
 ## KI-0007 — v0.4.0 persistent screenshot flow not yet device-verified
 
