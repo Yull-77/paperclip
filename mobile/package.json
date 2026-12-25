@@ -1,6 +1,6 @@
 {
   "name": "binary-intelligence-mobile",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
@@ -14,5 +14,5 @@
     "react": "19.3.0",
     "react-native": "0.88.0"
   },
-  "description": "Binary Intelligence — Expo Go UI preview; screenshot stays in memory for the current session only."
+  "description": "Binary Intelligence — Expo Go UI preview v0.3.2; screenshot stays in memory for the current session only."
 }
