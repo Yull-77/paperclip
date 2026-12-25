@@ -106,3 +106,6 @@ Last reviewed: 2026-12-26
 - Large image, cancellation and interrupted/low-storage behavior.
 
 Do not mark persistence device-verified or close this issue until these checks are run and the device/build details are recorded in `journals/TESTING.md`.
+
+
+**2026-12-26 v0.4.7 final physical-device acceptance:** The user pressed «Убрать скриншот» and the app confirmed removal from application and local storage. After fully closing Expo Go and reopening the same Snack, the app displayed «Сохранённого скриншота пока нет» and no image returned. Together with the recorded launch, save, restore and replacement tests, this completes the primary v0.4.7 screenshot persistence acceptance. KI-0001 is resolved for v0.4.7; legacy snapshots that still import FileSystem remain unchanged and can still exhibit their old issue. The separate v0.3.0 historical persistence check remains a legacy record and is not the active v0.4.7 candidate.

@@ -71,10 +71,32 @@ The user opened the v0.4.6 Snack on a physical iPhone and again received Unable 
 - A 4.86 MB JPEG at 2268 × 4032 px was saved and restored after restart.
 - This does not establish an upper file-size limit or behavior under low-storage/memory pressure.
 
-**Still pending:**
-1. Clear the screenshot, fully close/reopen Expo Go, and confirm the screenshot stays absent.
+**Deletion and absence after full close/reopen: PASS (user-provided iPhone screenshots, 2026-12-26).**
+- The user pressed «Убрать скриншот».
+- The app displayed: «Скриншот удалён из приложения и локального хранилища.»
+- The image preview and its metadata disappeared; the empty-state picker screen appeared.
+- The user fully closed Expo Go and reopened the same v0.4.7 Snack.
+- The app displayed: «Сохранённого скриншота пока нет.»
+- The screenshot did not reappear and the app opened without a FileSystem error.
 
-Current physical-device status: startup, picker, preview, save/read-back, full restart restore, replacement and restore of the replacement are confirmed. Clear across a full restart remains unverified. The entire Stage 2 device acceptance is therefore still open.
+## Stage 2 — primary acceptance summary
+
+**Primary Stage 2 acceptance: COMPLETE on v0.4.7.**
+- Expo Go launch/module compatibility: PASS.
+- Image selection and preview: PASS.
+- Local save with read-back verification: PASS.
+- Restore after full app close/reopen: PASS.
+- Replace with a different image and restore the replacement after full restart: PASS.
+- Clear and confirm absence after full restart: PASS.
+- Local analysis-history storage scaffold and automated tests: PRESENT / PASS.
+- Expo SDK 58 dependency validation and iOS export: PASS.
+
+Limitations retained:
+- The analysis-history store is a prepared local scaffold; it is not populated by analysis records until future visual-analysis/engine stages produce them.
+- A 4.86 MB / 2268 × 4032 JPEG passed a basic save/restore smoke test; maximum image size and low-storage/memory-pressure behavior are not established.
+- Screenshot recognition and both analytical engines are not implemented.
+
+This completes the primary Stage 2 device acceptance criteria. It does not mean the whole application or trading-analysis system is complete.
 
 Passing automated tests, JavaScript export or Snack save does not substitute for these physical-device checks.
 
@@ -87,3 +109,28 @@ Passing automated tests, JavaScript export or Snack save does not substitute for
 - Any change to source Pine Script.
 
 Candidate only. main remains unchanged. User approval is required for promotion.
+
+## Physical iPhone deletion after full restart — PASS (user evidence, 2026-12-26)
+
+- The user pressed «Убрать скриншот».
+- The app confirmed: «Скриншот удалён из приложения и локального хранилища.»
+- The preview and image metadata disappeared and the empty-state screen appeared.
+- The user fully closed Expo Go and reopened the same v0.4.7 Snack.
+- The app showed: «Сохранённого скриншота пока нет.» No image returned.
+- No FileSystem module-resolution error appeared.
+
+This confirms the clear operation persists across a full Expo Go process restart on the tested physical iPhone.
+
+## Stage 2 — primary acceptance summary
+
+**Primary Stage 2 acceptance: COMPLETE on v0.4.7.**
+- Expo Go launch and module compatibility: PASS.
+- Image selection and preview: PASS.
+- Local save with record read-back verification: PASS.
+- Restore after full app close/reopen: PASS.
+- Replace with a different image and restore the replacement after full restart: PASS.
+- Clear and confirm absence after full restart: PASS.
+- Local analysis-history storage scaffold and tests: PRESENT / PASS.
+- Expo SDK 58 dependency validation and iOS export: PASS.
+
+The analysis-history storage is a prepared local scaffold; it is not yet populated by analytical results because Screenshot Vision and both analytical engines are not implemented. Maximum image size and low-storage/memory-pressure boundaries remain unmeasured. This does not block the listed Stage 2 scope.

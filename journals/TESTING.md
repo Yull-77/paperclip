@@ -1,3 +1,38 @@
+## TEST-0017 — v0.4.7 deletion persists after full Expo Go restart
+
+**Date:** 2026-12-26  
+**Branch:** candidate/v0.4.7-asyncstorage-base64-screenshot  
+**App version:** 0.4.7  
+**Device:** user's physical iPhone; Expo Go / published v0.4.7 Snack  
+**Evidence:** two user-provided screenshots, one immediately after removal and one after reopening.
+
+### Steps and results
+
+1. [x] Pressed «Убрать скриншот». App showed: «Скриншот удалён из приложения и локального хранилища.»
+2. [x] The screenshot preview and file metadata disappeared; the empty-state picker screen was displayed.
+3. [x] Fully closed Expo Go and reopened the same v0.4.7 Snack.
+4. [x] The image remained absent. App showed: «Сохранённого скриншота пока нет.»
+5. [x] No FileSystem error or app startup failure appeared.
+
+**Result: PASS.** The removal of the active screenshot reference and local screenshot data persists across a full Expo Go process restart on the tested iPhone.
+
+This completes the primary physical-device screenshot lifecycle for v0.4.7:
+- select and preview;
+- save and verify;
+- close/reopen and restore;
+- replace with a different image and restore the replacement;
+- clear and verify absence after close/reopen.
+
+### Stage 2 supporting foundation
+
+- [x] Local analysis-history storage scaffold exists with list/append/remove/clear operations and versioned record validation.
+- [x] Analysis-history storage tests are included in the 29-test mobile suite.
+- [x] Expo SDK 58 dependency configuration, iOS JavaScript export and physical ImagePicker flow were checked.
+- [x] The 4.86 MB / 2268 × 4032 JPEG passed the basic save/restore smoke test.
+
+Limit: the history store is prepared but remains empty until later analysis stages generate records. No screenshot recognition or engine integration is claimed. Maximum image size, low-storage behavior and memory-pressure limits were not established.
+
+TEST-0016's earlier "clear pending" note is superseded by this dated device result; its original chronology is retained.
 ## TEST-0016 — v0.4.7 AsyncStorage Base64 screenshot persistence (pending CI/device)
 
 **Date:** 2026-12-26  

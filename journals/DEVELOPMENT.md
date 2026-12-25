@@ -1,3 +1,22 @@
+## 2026-12-26 — v0.4.7 deletion after full Expo Go restart; Stage 2 acceptance
+
+**Branch:** candidate/v0.4.7-asyncstorage-base64-screenshot  
+**Candidate commit before evidence update:** e32eb4a83f32cb22b76d72755c63d6cfa52ed399  
+**Evidence:** two user-provided iPhone screenshots, one after pressing the remove button and one after fully reopening Expo Go.
+
+Confirmed:
+- Immediately after pressing «Убрать скриншот», the app displayed «Скриншот удалён из приложения и локального хранилища.»
+- Screenshot preview and metadata disappeared; the empty-state screen was displayed.
+- After fully closing Expo Go and reopening the same v0.4.7 Snack, the app displayed «Сохранённого скриншота пока нет.»
+- The screenshot did not return and the app had no startup/module error.
+- This completes physical-device save, restore, replacement, restore-of-replacement, and deletion/absence-after-restart testing.
+- The 4.86 MB JPEG / 2268 × 4032 image had already passed a save/restore smoke test.
+- Analysis-history storage scaffold (list/append/remove/clear) and its tests exist; it remains unpopulated until analysis stages create records.
+
+Journal 5100 Stage 2 primary acceptance is complete on candidate v0.4.7. This does not complete Screenshot Vision, either analytical engine, or the overall Binary Intelligence app. Maximum image size and low-storage/memory-pressure limits remain unmeasured.
+
+No application code changed in this documentation update. No user image data was committed. v0.4.7 remains a candidate; no promotion to main.
+
 ## 2026-12-26 — v0.4.7 replacement and restore after full Expo Go restart
 
 **Branch:** candidate/v0.4.7-asyncstorage-base64-screenshot  

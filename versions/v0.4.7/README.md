@@ -39,3 +39,15 @@ Base64 adds roughly one-third to the stored payload size compared with binary JP
 ## Verification
 
 See VERIFICATION.md. Mobile CI passed (29 tests, iOS export 606 modules), and Snack publication passed: https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ. Physical-device testing is separate; this candidate is not device-verified until it starts on the user's iPhone and the complete screenshot flow passes.
+
+## Physical-device acceptance update — 2026-12-26
+
+On the user's iPhone, the v0.4.7 screenshot lifecycle passed:
+- initial image selection, preview and local save;
+- restore after full Expo Go close/reopen;
+- replacement with a different 2268 × 4032 / 4.86 MB JPEG and restore of that replacement after restart;
+- clear, followed by full Expo Go close/reopen, with the empty state preserved and no screenshot restored.
+
+The prepared local analysis-history storage scaffold and its tests are present. It is not yet populated with analysis results. Maximum image-size and low-storage/memory-pressure limits remain unmeasured.
+
+Primary Stage 2 acceptance is complete for the v0.4.7 scope. The app remains a candidate and is not promoted to main.

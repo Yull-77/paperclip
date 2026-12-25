@@ -17,7 +17,7 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 - Image recognition and both analytical engines remain unimplemented. BUY / SELL / WAIT remain disabled.
 - Mobile validation: PASS — workflow 51849035308; 29 tests passed, 0 failed; iOS export passed (606 modules).
 - Snack dependency-state validation/publication: PASS — workflow 51849035333; https://snack.expo.dev/ZREfpHM3vs9GOETd7ieqQ.
-- Physical iPhone: PASS for launch, image selection, preview, current-session save/read-back, full restart restore, replacement with a different image followed by full restart restore, and a 4.86 MB large-image smoke test. New image `chart-1798233846483.jpg`, 2268 × 4032 JPEG, 4.86 MB, reappeared after restart without reselection. Clear across a full restart remains pending.
+- Physical iPhone: PASS for full screenshot lifecycle — launch, picker, preview, local save/read-back, restore after full close/reopen, replacement with a different image and restore of the replacement, then clear and confirmed absence after full close/reopen. Larger 4.86 MB / 2268 × 4032 JPEG passed save/restore smoke test.
 - main: unchanged; candidate is not promoted.
 
 ## Preserved v0.4.6 candidate
@@ -46,9 +46,9 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 - Main plan: [journals/5100.md](5100.md)
 - Stage 1 source map: [5100-stage-1-source-map.md](5100-stage-1-source-map.md), branch `research/5100-stage-1-source-map`.
 - Stage 1 static source mapping: recorded.
-- Stage 2 app foundation: v0.4.0–v0.4.6 local persistence candidates are preserved. v0.4.5 and v0.4.6 failed to start on the physical iPhone because FileSystem could not be resolved. v0.4.7 removes that runtime dependency; mobile CI and Snack publication passed; physical iPhone verification pending.
-- Stage 2 physical iPhone/Expo Go: launch, selection, preview, save/read-back, restore, replacement, and restore of the replacement after full close/reopen confirmed. A 4.86 MB image also restored. Only clear-after-restart remains pending.
-- Next: press «Убрать скриншот», confirm the app reports removal, fully close/reopen Expo Go and verify that no image returns. This is the final outstanding Stage 2 persistence test.
+- Stage 2 app foundation: COMPLETE on candidate v0.4.7. Legacy v0.4.5/v0.4.6 remain preserved with their FileSystem runtime errors; v0.4.7 removes that dependency. Mobile CI, Snack publication and full physical-iPhone screenshot lifecycle all passed.
+- Stage 2 physical iPhone/Expo Go: COMPLETE — launch, selection, preview, save/read-back, restore, replacement and restore after restart, clear and confirmed absence after restart. Local analysis-history scaffold and tests are present; it will be populated after later analysis stages.
+- Next according to journal 5100: begin Stage 3 — Screenshot Vision Engine research/specification. Do not connect the analytical engines or produce signals until their separate interfaces and input provenance are specified.
 
 ## Main project constraints
 
@@ -94,3 +94,7 @@ Repository: `Yull-77/Binary-Intelligence` (private)
 - v0.4.5 — SDK58 preloaded FileSystem/AsyncStorage correction; user reproduced runtime error on iPhone.
 
 - v0.4.7 — AsyncStorage Base64 screenshot persistence candidate; mobile CI (29 tests, 606-module iOS export) and Snack publication passed; physical iPhone verification pending.
+
+## 2026-12-26 Stage 2 completion addendum
+
+Physical-device deletion test passed: app confirmed local removal; after full Expo Go close/reopen it showed «Сохранённого скриншота пока нет» and no image returned. TEST-0017 and versions/v0.4.7/VERIFICATION.md record the evidence. The prepared local analysis-history scaffold and its automated tests are present. Primary Stage 2 acceptance is complete on candidate v0.4.7; app remains unpromoted.

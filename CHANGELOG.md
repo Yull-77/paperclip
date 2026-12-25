@@ -267,3 +267,13 @@ Snapshot: `versions/v0.3.2/`.
 Automated verification: GitHub Actions unit tests and Expo iOS JavaScript export passed; Snack publication returned ID `VvDUWsq01ncuyfDKAMaxH`.
 Physical iPhone / Expo Go verification remains pending.
 
+
+
+### v0.4.7 physical-device acceptance addendum — 2026-12-26
+
+- Delete confirmation on iPhone: PASS — app reported removal from app and local storage.
+- Full Expo Go close/reopen after deletion: PASS — empty-state message returned; no image reappeared.
+- Combined with prior physical tests, screenshot save/restore/replace/delete lifecycle acceptance is complete for candidate v0.4.7.
+- Stage 2 primary acceptance from journal 5100 is complete on v0.4.7. The analysis-history storage is a prepared/tested scaffold and will be populated in later analysis stages.
+- Maximum screenshot size and low-storage/memory-pressure limits remain unmeasured.
+- No app code changed in this documentation update; v0.4.7 remains a candidate and is not promoted.
