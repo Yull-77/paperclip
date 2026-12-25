@@ -3,7 +3,7 @@ name: Binary Intelligence v0.3.5 iPhone IPA
 on:
   push:
     branches:
-      - candidate/v0.3.5-ios-module-scan-fix
+      - candidate/v0.3.5-cocoapods-workspace-fix
     paths:
       - "mobile/**"
       - "versions/v0.3.5/**"
