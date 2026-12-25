@@ -1,30 +1,50 @@
 # Binary Intelligence — mobile app
 
-Candidate version: **v0.3.5**  
+Candidate version: **v0.4.0**  
 Framework: **Expo SDK 58 / React Native 0.88**  
-Target: **iPhone / iOS 16.4+**  
+Target: **iPhone / iOS**  
 Bundle identifier: `com.yull77.binaryintelligence`
 
 ## Current scope
 
-- Standalone iOS app build from the existing v0.3.2 session-only interface.
-- Select, preview, and remove a chart screenshot from the iPhone photo library.
-- Display image metadata supplied by iOS.
-- Keep Binary Indicator Lab and Интеллект700 separate and visibly disconnected.
-- Keep BUY / SELL / WAIT disabled until both analytical engines are integrated and verified.
-- Screenshot remains in app memory for the current session only; persistent storage is not part of this version.
+- Select a chart screenshot from the device photo library.
+- Copy the image into the app-private Documents directory.
+- Save a versioned metadata record in local AsyncStorage.
+- Restore the saved screenshot after the app is reopened.
+- Replace the previous screenshot only after the new file and metadata are verified.
+- Clear the saved metadata and app-managed image.
+- Display image metadata only; chart recognition is not implemented.
+- Keep Binary Indicator Lab and Интеллект700 separate and disconnected.
+- Keep BUY / SELL / WAIT disabled.
 
-## iPhone installation
+## Local data handling
 
-This source builds an **unsigned IPA**. The IPA cannot be installed by tapping it on the iPhone. Use Sideloadly on Windows to sign it with your own Apple ID and install it over USB.
+Screenshot bytes and metadata stay on the device in app-private storage. There is no screenshot upload, cloud sync, analytics or remote processing. Removing the screenshot removes its saved reference and attempts to delete only the managed app-private file. App uninstall may remove local app data.
 
-See [the Windows installation guide](../versions/v0.3.5/INSTALL-WINDOWS.md).
+An analysis-history storage scaffold is included for later stages. It does not yet receive analysis records because there is no screenshot recognition or analytical output.
 
-The free Apple signing profile expires after 7 days. Sideloadly offers automatic refresh, subject to the computer being available and the iPhone being reachable. A free Apple account is limited to three simultaneously sideloaded apps. See the [Sideloadly FAQ](https://sideloadly.io/faq.html).
+## Expo Go preview
+
+Snack candidate: https://snack.expo.dev/Sk8NQvN54OihPTVzQKlee
+
+The Snack workflow explicitly lists Expo SDK 58 dependencies:
+- expo-image-picker ~58.0.10
+- expo-file-system ~58.0.18
+- @react-native-async-storage/async-storage 2.2.0
+
+Snack source publication and iOS JavaScript export passed. Physical iPhone runtime, Photos permissions, persistent save/restart/restore, replacement and clear still require testing.
 
 ## Checks
 
-Run existing unit tests with `npm test`. The iOS IPA build is performed by the versioned GitHub Actions workflow on an Xcode 27 macOS runner. A successful build validates compilation and packaging only; app launch, Photos permission, selection, and removal still require a physical-iPhone test.
+Run the unit suite with `npm test`. Current automated result: 20 tests passed, 0 failed. The test suite uses in-memory adapters for storage-core logic; it does not verify physical iOS filesystem persistence.
+
+## Not implemented in v0.4.0
+
+- OCR/computer vision or candle/level recognition.
+- Binary Indicator Lab integration.
+- Интеллект700 integration.
+- Trading signals or combined decision logic.
+- Market-data feeds, server upload or multi-device history.
 
 ## Version rule
 
