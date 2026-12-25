@@ -5,4 +5,11 @@ This directory stores immutable application and documentation baselines.
 - Application code snapshots: `versions/vMAJOR.MINOR.PATCH/`.
 - Significant project-governance/documentation snapshots: `versions/project-<name>-vMAJOR.MINOR.PATCH/`.
 
+Version snapshots:
+- `versions/v0.1.0/` — initial mobile foundation.
+- `versions/v0.2.0/` — structured screenshot intake.
+- `versions/v0.3.0/` — persistent screenshot-storage candidate.
+- `versions/v0.3.1/` — separate session-only Expo Go UI preview; not a replacement for v0.3.0.
+- `versions/project-foundation-v1.0.0/` — project governance/documentation baseline.
+
 Never edit a historical snapshot in place and never delete one. A correction or improvement receives a new version directory. Each snapshot should include a README and a verification record. The current candidate and approval state are tracked in `journals/MASTER.md`.
