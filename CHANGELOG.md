@@ -1,3 +1,15 @@
+## v0.5.3 — 2026-12-26 — Line response-band thickness refinement
+
+Status: separate candidate; not promoted to `main`.
+
+- Base: v0.5.2 at 39dd567e6740e6f39fa1c016ed5031bd1faa0627.
+- Corrects the synthetic edge case where a two-sample line produced a four-sample adjacent-contrast response band and was rejected by the 1–3 sample thickness filter.
+- Trims one response sample at each edge for response bands of at least three samples, then validates resulting candidate thickness (1–3 samples).
+- Preserves raw `responseBandSamples` separately from `thicknessSamples`.
+- Adds regression assertions for the trimmed two-sample result.
+- Keeps all lines unconfirmed; no grid/axis/wick/body classification.
+- Automated, Snack and physical-device checks remain pending.
+
 ## v0.5.2 — 2026-12-26 — Stage 3.3 foundation: visual line primitive candidates
 
 Status: separate candidate; not promoted to `main`.

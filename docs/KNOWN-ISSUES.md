@@ -150,3 +150,15 @@ The current detector scans contrast support along rows and columns inside the fi
 Every output is explicitly `unconfirmed_visual_line_candidate`, `candidate_only`, with confidence null. It must not be used as a confirmed input to Market Understanding or either trading engine.
 
 **Acceptance:** Run automated synthetic tests; inspect physical iPhone output; assemble manually labelled chart and non-chart screenshots; measure detection coverage and false-candidate rate; only then design separately validated grid/axis/wick/body classification.
+
+
+## KI-0012 — Line response thickness is estimated on a downsampled grid
+
+**Status:** In progress / automated and real-image validation pending  
+**Candidates:** v0.5.2 and v0.5.3.
+
+The detector measures contrast-response bands on the downsampled analysis grid (maximum 256 samples per side). A thin line can activate adjacent rows/columns on both edges. v0.5.3 trims one outer sample from each side when the response band has at least three samples and records the original band width separately.
+
+This is a geometric heuristic. The 1–3 sample result is not a physical pixel thickness and cannot establish whether the source is a gridline, axis, candle wick or UI edge.
+
+**Acceptance:** execute synthetic unit tests; compare coordinates and thickness against manually labelled source images at multiple scales, resolutions and contrast levels; quantify misses and false candidates; inspect on iPhone before downstream use.

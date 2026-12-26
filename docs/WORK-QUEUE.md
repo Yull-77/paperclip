@@ -18,6 +18,7 @@ Prioritization: blockers first, then prerequisites, then dependent capabilities.
 | W-011 | P4 | Complete release readiness and request user approval | Not started | W-001–W-010 |
 | W-012 | P0 | Execute mobile tests and iOS export for v0.5.2 when runner is available | BLOCKED — runner assignment not yet proven | GitHub Actions runner allocation |
 | W-013 | P1 | Validate line primitives against manually labelled chart/non-chart screenshots | Not started — candidate geometry only; false-candidate rate unknown | W-004 |
+| W-014 | P1 | Execute v0.5.3 synthetic regression suite and inspect response-band measurements | Pending — runner allocation blocker | W-012 |
 | W-012 | P0 | Re-run v0.5.0/v0.5.1 automated validation when GitHub assigns a runner | BLOCKED — jobs failed before runner assignment; no code commands executed | GitHub Actions runner availability |
 
 ## Queue rules

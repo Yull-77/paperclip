@@ -2,35 +2,36 @@
 
 Last updated: 2026-12-26
 
-## Current development candidate — v0.5.2 visual line primitive candidates
+## Current development candidate — v0.5.3 line response-band refinement
 
-- Branch: `candidate/v0.5.2-line-primitive-candidates`
-- Base: v0.5.1 at a9c587daa3ee3a1fb0ba5ec95045db43721abf33
-- App/package: 0.5.2; iOS build 18; Expo SDK 58.
-- v0.5.2 carries forward local JPEG pixel metrics and unconfirmed chart-region geometry proposals.
-- Adds candidate-only horizontal and vertical contrast-line fragments inside the top-ranked chart-region geometry proposal.
-- Each line has source and normalized coordinates, source pixel bounds, support ratio, mean contrast and explicit unconfirmed status.
-- No fragment is called a grid line, axis, candle wick/body or market object.
-- Synthetic line tests and no-region negative test are implemented; automated execution and physical iPhone/labelled-set checks remain pending.
+- Branch: `candidate/v0.5.3-line-response-band-fix`
+- Base: v0.5.2 at 39dd567e6740e6f39fa1c016ed5031bd1faa0627.
+- App/package: 0.5.3; iOS build 19; Expo SDK 58.
+- Carries forward v0.5.2 pixel metrics, chart-region geometry proposals and unconfirmed horizontal/vertical contrast-line primitives.
+- Refines thin-line geometry by trimming one sample from each edge of response bands with at least three samples.
+- The final candidate thickness is limited to 1–3 samples; raw response-band width remains available as separate evidence.
+- Synthetic test assertions were added; repository unit tests and iOS export are still unverified because GitHub runner assignment has not been available.
+- Real-image labelled-set evaluation and physical iPhone review remain pending.
 - `main` unchanged; no promotion.
 
 ## Preserved candidates
 
-- v0.5.2: visual line primitives; validation pending.
-- v0.5.1: version metadata synchronization; preserved, validation blocked by GitHub runner allocation.
+- v0.5.3: line response-band thickness refinement; validation pending.
+- v0.5.2: horizontal/vertical visual line candidates; preserved unchanged.
+- v0.5.1: version metadata synchronization; preserved.
 - v0.5.0: chart-region geometry proposals; preserved unchanged.
-- v0.4.9: pure-JS JPEG pixel decoder; validation pending; preserved.
-- v0.4.8: Skia pixel foundation; Snack peer dependency blocker; preserved.
+- v0.4.9: pure-JS JPEG pixel decoder; preserved.
+- v0.4.8: Skia pixel foundation; preserved.
 - v0.4.7: screenshot persistence; primary Stage 2 physical iPhone acceptance complete.
 - All prior snapshots and branches remain available for rollback.
 
 ## Journal 5100 status
 
 - Stage 2: complete on v0.4.7 candidate (physical-device lifecycle evidence in TEST-0017).
-- Stage 3.1: bounded local pixel metrics and unconfirmed visual-detail regions implemented in v0.4.8/v0.4.9; full validation pending.
-- Stage 3.2: geometry-based chart-region proposals implemented in v0.5.0; unconfirmed and not a validated chart recognizer.
-- Stage 3.3 foundation: horizontal/vertical local contrast-line primitives implemented in v0.5.2; they are not classified market objects and have not passed labelled-set evaluation.
-- Remaining Stage 3: identify candle bodies/wicks/direction, price/time scales, grid, labels, visible indicators, instrument/timeframe, image quality and structured observations with provenance and confidence/uncertainty. These need separate increments and validation.
+- Stage 3.1: bounded local JPEG pixel metrics and unconfirmed visual-detail regions implemented.
+- Stage 3.2: geometry-based chart-region proposals implemented in v0.5.0; unconfirmed.
+- Stage 3.3 foundation: horizontal/vertical contrast-line candidates implemented in v0.5.2 and refined in v0.5.3; remain unconfirmed primitives.
+- Remaining Stage 3: classify candle bodies/wicks/direction, price/time scales, grid, labels, visible indicators, instrument/timeframe and image quality; create structured observations with provenance and confidence/uncertainty. Each requires separate implementation and validation.
 - Binary Indicator Lab and Интеллект700 remain separate and unconnected. No trade instructions are enabled.
 
 ## Main project constraints

@@ -364,6 +364,23 @@ The IPA is intentionally unsigned in CI. No Apple credentials are stored in GitH
 
 Append-only test evidence. Include exact command, branch/commit, platform, environment, result, and limitations.
 
+## TEST-0023 — v0.5.3 line response-band thickness refinement
+
+Branch: `candidate/v0.5.3-line-response-band-fix`; base commit: `39dd567e6740e6f39fa1c016ed5031bd1faa0627`.
+
+Implemented assertions, pending actual Node test execution:
+- For the synthetic two-sample horizontal/vertical grid, at least one candidate has `thicknessSamples === 2`.
+- Final candidate thickness is 1–3 samples.
+- Raw `responseBandSamples` is retained and not smaller than the output thickness.
+- Candidate orientation, unconfirmed class, candidate-only status, null confidence and source pixel bounds remain checked.
+- No-chart-region negative case remains checked.
+- Full mobile suite and Expo iOS export.
+- Snack dependency resolution/publication.
+- Physical iPhone line candidate inspection and real chart/non-chart labelled-set evaluation.
+
+Numeric design simulation: the synthetic grid's response bands produced two-sample horizontal/vertical runs after trimming. This does not count as execution of the repository's Node tests.
+
+
 ## TEST-0022 — v0.5.2 visual line primitive candidates
 
 Branch: `candidate/v0.5.2-line-primitive-candidates`; base commit: `a9c587daa3ee3a1fb0ba5ec95045db43721abf33`.

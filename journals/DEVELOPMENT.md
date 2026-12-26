@@ -319,6 +319,26 @@ The v0.3.2 source snapshot and v0.3.0 persistent-storage candidate remain intact
 
 Append-only chronological record. New entries go at the top. If a past entry needs correction, add a dated correction; do not silently erase history.
 
+## 2026-12-26 — v0.5.3 line response-band thickness refinement
+
+**Branch:** `candidate/v0.5.3-line-response-band-fix`  
+**Baseline:** `candidate/v0.5.2-line-primitive-candidates` at 39dd567e6740e6f39fa1c016ed5031bd1faa0627.
+
+Reason:
+- A numeric synthetic-grid simulation showed that adjacent-pixel contrast around a two-sample bright stripe can form a four-sample response band. The v0.5.2 thickness gate rejected that band, so the synthetic line test would not have passed.
+
+Changes:
+- Trim one sample at each response-band edge when the band has at least three samples.
+- Calculate the final candidate geometry after trimming and require 1–3 samples thickness.
+- Preserve the original detector response width in `responseBandSamples`.
+- Extend the synthetic test to assert a two-sample candidate and bounded candidate thickness.
+- Bump app/package version to 0.5.3 and iOS build to 19; update both visible labels and regression expectation.
+- Correct CI workflow path and branch filters for the actual candidate branch.
+- Preserve v0.5.2 snapshot unchanged; add separate immutable v0.5.3 snapshot.
+
+Validation: manual numeric synthetic simulation passed for horizontal and vertical two-sample lines. The Node test suite, Expo export, Snack publication and physical-device evaluation remain pending actual CI/device execution.
+
+
 ## 2026-12-26 — v0.5.2 Stage 3.3 visual line primitive candidates
 
 **Branch:** `candidate/v0.5.2-line-primitive-candidates`  

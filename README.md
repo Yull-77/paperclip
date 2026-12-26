@@ -6,19 +6,19 @@ An iPhone-first chart-analysis application built around two separate existing an
 
 ## Current candidate
 
-- Latest development candidate: **v0.5.2**.
-- Branch: `candidate/v0.5.2-line-primitive-candidates`.
-- Base: v0.5.1 at a9c587daa3ee3a1fb0ba5ec95045db43721abf33.
-- Expo SDK 58; iOS build 18.
+- Latest development candidate: **v0.5.3**.
+- Branch: `candidate/v0.5.3-line-response-band-fix`.
+- Base: v0.5.2 at 39dd567e6740e6f39fa1c016ed5031bd1faa0627.
+- Expo SDK 58; iOS build 19.
 - Screenshot selection and local persistence lifecycle were physically verified on iPhone in v0.4.7; that persistence foundation is carried forward.
-- Screenshot Vision measures local pixel properties, proposes unconfirmed chart-region geometry and now extracts unconfirmed long horizontal/vertical contrast fragments.
-- These fragments are not classified as chart gridlines, axes, candle wicks or bodies.
-- Candle/OHLC/scale/grid/label/indicator/instrument/timeframe recognition remains incomplete.
-- Binary Indicator Lab and Интеллект700 remain separate and disconnected. All trade outputs remain disabled.
+- Screenshot Vision measures local pixel properties, proposes unconfirmed chart-region geometry and extracts unconfirmed horizontal/vertical contrast fragments.
+- v0.5.3 refines thickness measurement by trimming edge samples from a contrast response band; line type remains unclassified.
+- No confirmed candles, OHLC, scales, grid, labels, visible indicators, instrument/timeframe or market structure are produced.
+- Binary Indicator Lab and Интеллект700 remain separate and disconnected. Trade outputs are disabled.
 
 ## Verification
 
-v0.5.2 adds synthetic horizontal/vertical line tests and a no-chart-region negative test. Automated execution, Expo iOS export, Snack publication, physical-device review and labelled-image evaluation remain pending. Earlier GitHub Actions attempts for v0.5.0/v0.5.1 did not acquire runners and did not execute tests.
+A numeric synthetic simulation showed that the test grid's two-sample horizontal and vertical lines produce two-sample candidates after response-band trimming. The repository's Node tests, Expo iOS export, Snack publication, physical iPhone review and labelled-image evaluation remain pending.
 
 ## Project rules
 
