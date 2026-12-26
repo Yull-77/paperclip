@@ -72,6 +72,17 @@ Do not bundle unrelated improvements into one change. Do not claim completion wh
 - Do not remove a feature merely to bypass a build error. First determine the real cause and preserve the intended acceptance criteria.
 
 ### Expo Go as the primary manual/device verification route
+### Expo Snack link as the default iPhone launch workflow
+
+- For the user's normal iPhone testing workflow, prepare and publish the exact candidate application source as an **Expo Snack**, then send the user the direct Snack URL. The user opens that link on the iPhone in **Expo Go**.
+- This is the default workflow; **do not require the user to have a computer, install Git/Node.js, run terminal commands, clone the repository, or start a local Expo server** to perform an ordinary candidate preview or manual check.
+- The agent is responsible for preparing the candidate-specific Snack from the intended branch and commit, including the required app source files and compatible dependency configuration. Do not send a link to a different version as a substitute.
+- Every Snack URL must be tied to and recorded against the exact app version, candidate branch, and source commit. A link from an older Snack/version must never be described as the current candidate or used to verify newer code.
+- Distinguish the following states: Snack publication completed; Snack opened/launched in Expo Go; user/device test performed; device verification accepted and recorded. A successful save/publication or preview is not proof of a physical-device test. Mark **Device verified** only after the user has actually opened and exercised the exact candidate on the physical iPhone and the result is recorded.
+- If Snack creation/publication is blocked, investigate and report the publication blocker and continue feasible independent checks. Do not silently replace the normal workflow with instructions requiring the user's computer. Offer a local computer-based route only when the user explicitly asks for it or when a documented technical limitation makes Snack/Expo Go unsuitable, and explain that limitation.
+- Snack projects are shareable to anyone holding the link. Publish application source/configuration only; never upload chart screenshots, personal/account information, credentials, private keys, tokens, or other confidential data.
+- If a candidate requires native code or a native module unavailable in Expo Go, do not remove or weaken that feature merely to fit Snack. Explain the limitation and use an appropriate development/standalone build route only when necessary.
+
 
 - For visual, interface, and runtime checks on the user's physical iPhone, use **Expo Go as the default primary manual verification route** whenever the candidate's dependencies and native modules are supported by the installed Expo Go runtime.
 - Test the **exact candidate version and source commit**. A Snack created from an older version does not verify the current candidate. Record the exact version, commit, Snack URL, device, steps, observations, and limitations in `journals/TESTING.md`.
