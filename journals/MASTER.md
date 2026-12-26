@@ -57,6 +57,13 @@ Last updated: 2026-12-26
 - Record publication, opening/launch, user-exercised physical-device testing and accepted device verification as separate states. Snack publication alone is not device verification.
 - If publishing is blocked, investigate/report the Snack publication blocker; do not silently require the user to run a local build on a computer.
 
+### Preferred Expo Snack handoff method — added 2026-12-26
+
+- Use a Snack editor URL with `files=` containing URL-encoded JSON entries that point directly to public `raw.githubusercontent.com` files.
+- Pin sources to the exact candidate commit; include the matching SDK/dependency versions and check the final URL length.
+- Do not default to `@git` import links after the project-specific not-found failures.
+- Treat the generated link as an import attempt only until the editor loads the expected files and Snack returns a saved/published Snack URL. Physical iPhone verification remains a separate step.
+
 ## Main project constraints
 
 1. Keep both analytical systems separate.
