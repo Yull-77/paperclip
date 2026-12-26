@@ -1,3 +1,33 @@
+## TEST-0036 — Controlled line-interference run: baseline image (0px overlay)
+
+**Date:** 2026-12-26  
+**Variant:** `00_baseline_preview_crop.png` — no added line overlay.  
+**Device evidence:** user-provided iPhone screenshots IMG_0495.png–IMG_0499.png.  
+**App:** Binary Intelligence v0.5.6; iOS build 22; Expo SDK 58.
+
+### Observed app output
+- [x] Image loaded: 404 × 419 px; JPEG; 110.2 KB.
+- [x] Pixel analysis completed.
+- [x] Analysis raster and sampling grid: 404 × 419.
+- [x] Contrast P90–P10: 19/255.
+- [x] Edge activity: 2.9%.
+- [x] Mean luminance: 38.57/255.
+- [x] Chart-region candidates: 0.
+- [x] Straight-line candidates: H=0, V=0.
+- [x] Candle-shape candidates: 0.
+- [x] Visual-detail candidates: 2 (full image 404 × 419; second region X=336, Y=209, 68 × 70 px).
+- [x] App raised the low-resolution review flag because the short side is below 480 px.
+
+### Assessment
+**Baseline executed; unsuitable as a positive candle-detection baseline.** The input visibly contains a chart with candle bars, but v0.5.6 generated zero chart-region and zero candle-shape candidates for this reduced 404 × 419 crop. Therefore, candidate retention cannot yet be evaluated meaningfully on this image: subsequent overlay variants may also return zero simply because the baseline detector did not propose any candles. H=0/V=0 is only the detector's output for this specific image, not evidence that overlays were suppressed.
+
+### Next comparison
+Continue with horizontal 1 px, then 3 px and 4 px, and the 3 px diagonal variant. Compare each report to these baseline metrics, but keep all conclusions provisional. A full-resolution 1170 × 1217 source image is still required for a meaningful validation of candle candidate preservation.
+
+**No code changed. No application version or branch promotion.**
+ 
+---
+
 ## TEST-0035 — Controlled line-interference input set prepared (device execution pending)
 
 **Date:** 2026-12-26  
