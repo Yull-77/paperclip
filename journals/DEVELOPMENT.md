@@ -319,6 +319,27 @@ The v0.3.2 source snapshot and v0.3.0 persistent-storage candidate remain intact
 
 Append-only chronological record. New entries go at the top. If a past entry needs correction, add a dated correction; do not silently erase history.
 
+## 2026-12-26 — v0.5.4 higher-resolution Screenshot Vision sampling grid
+
+**Branch:** `candidate/v0.5.4-higher-resolution-vision-grid`  
+**Baseline:** `candidate/v0.5.3-line-response-band-fix` at a8f8f46002ab1c8e302d09d258d06f1bd796aca4.
+
+Changes:
+- Raised the default `MAX_SAMPLE_SIDE` from 256 to 512.
+- Kept the explicit requested sampling side clamped to 512.
+- Preserved the JPEG decoded analysis raster cap at 1024 × 1024.
+- Added a synthetic unit test for a 473 × 1024 analysis raster; expected sampling is 473 × 512 = 242,176 samples.
+- Added display of effective sampling-grid dimensions to the screenshot vision card.
+- Bumped app/package version to 0.5.4 and iOS build to 20.
+- Updated the version synchronization regression expectation.
+- Added immutable v0.5.4 snapshot containing the complete 20-file mobile source tree and verification/publication records.
+- No candlestick classifications, indicator logic, engines, trade signals or network transfers were introduced.
+
+Design calculation: the same tall raster previously sampled at 256 × 256 (65,536 values); new default is 473 × 512 (242,176 values), approximately 3.69× the samples. This is a deterministic dimension calculation, not a benchmark or test execution.
+
+Automated tests, Expo export, Snack publication, physical iPhone performance and labelled screenshot review remain pending.
+
+
 ## 2026-12-26 — v0.5.3 line response-band thickness refinement
 
 **Branch:** `candidate/v0.5.3-line-response-band-fix`  

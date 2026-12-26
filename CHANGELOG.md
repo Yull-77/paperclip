@@ -1,3 +1,15 @@
+## v0.5.4 — 2026-12-26 — Higher-resolution Screenshot Vision sampling grid
+
+Status: separate candidate; not promoted to `main`.
+
+- Base: v0.5.3 at a8f8f46002ab1c8e302d09d258d06f1bd796aca4.
+- Raises the default pixel-analysis sampling side from 256 to 512; the existing 512-side cap remains.
+- Keeps the decoded JPEG analysis raster bounded to 1024 × 1024 pixels.
+- Adds a regression test expecting a 473 × 1024 portrait raster to use a 473 × 512 sampling grid (242,176 samples).
+- Displays the effective sampling-grid dimensions in the app.
+- No line/candlestick classification, trading or analytical engine behavior changed.
+- Automated test execution, Expo export, Snack and physical iPhone performance checks: pending.
+
 ## v0.5.3 — 2026-12-26 — Line response-band thickness refinement
 
 Status: separate candidate; not promoted to `main`.

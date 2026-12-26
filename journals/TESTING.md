@@ -364,6 +364,23 @@ The IPA is intentionally unsigned in CI. No Apple credentials are stored in GitH
 
 Append-only test evidence. Include exact command, branch/commit, platform, environment, result, and limitations.
 
+## TEST-0025 — v0.5.4 higher-resolution sampling grid
+
+Branch: `candidate/v0.5.4-higher-resolution-vision-grid`; base commit: `a8f8f46002ab1c8e302d09d258d06f1bd796aca4`.
+
+New checks, pending repository Node execution:
+- A 473 × 1024 analysis raster defaults to gridWidth=473 and gridHeight=512.
+- Sample count must equal 473 × 512 = 242,176.
+- Existing max sampling side remains capped at 512 even if caller requests more.
+- Version consistency: app/package 0.5.4, iOS build 20 and both UI labels.
+- Full mobile unit suite and Expo iOS export.
+- Snack dependency resolution/publication.
+- Physical iPhone runtime/memory/latency and screenshot persistence regression.
+- Compare candidate-line output at 256 vs 512 sampling against a labelled set of chart/non-chart screenshots.
+
+Dimension calculation: old grid was 256 × 256 = 65,536; new portrait example is 473 × 512 = 242,176 (about 3.69× more samples). The arithmetic is deterministic; it is not a repository test result or a performance benchmark.
+
+
 ## TEST-0024 — 2026-12-26 GitHub-hosted runner allocation check (v0.5.3)
 
 Candidate: `candidate/v0.5.3-line-response-band-fix`.

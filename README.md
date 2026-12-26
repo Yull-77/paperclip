@@ -6,19 +6,19 @@ An iPhone-first chart-analysis application built around two separate existing an
 
 ## Current candidate
 
-- Latest development candidate: **v0.5.3**.
-- Branch: `candidate/v0.5.3-line-response-band-fix`.
-- Base: v0.5.2 at 39dd567e6740e6f39fa1c016ed5031bd1faa0627.
-- Expo SDK 58; iOS build 19.
+- Latest development candidate: **v0.5.4**.
+- Branch: `candidate/v0.5.4-higher-resolution-vision-grid`.
+- Base: v0.5.3 at a8f8f46002ab1c8e302d09d258d06f1bd796aca4.
+- Expo SDK 58; iOS build 20.
 - Screenshot selection and local persistence lifecycle were physically verified on iPhone in v0.4.7; that persistence foundation is carried forward.
-- Screenshot Vision measures local pixel properties, proposes unconfirmed chart-region geometry and extracts unconfirmed horizontal/vertical contrast fragments.
-- v0.5.3 refines thickness measurement by trimming edge samples from a contrast response band; line type remains unclassified.
-- No confirmed candles, OHLC, scales, grid, labels, visible indicators, instrument/timeframe or market structure are produced.
-- Binary Indicator Lab and Интеллект700 remain separate and disconnected. Trade outputs are disabled.
+- Screenshot Vision measures pixel properties, proposes unconfirmed chart-region geometry and unconfirmed horizontal/vertical contrast fragments.
+- v0.5.4 raises the default sampling grid from 256 to 512 per side (still capped at 512); decoded screenshot raster remains capped at 1024.
+- No candles, OHLC, scales, confirmed grid/axes, labels, indicators, instrument/timeframe or market structure are yet recognized.
+- Both analytical engines remain separate and disconnected. Trade outputs remain disabled.
 
 ## Verification
 
-A numeric synthetic simulation showed that the test grid's two-sample horizontal and vertical lines produce two-sample candidates after response-band trimming. The repository's Node tests, Expo iOS export, Snack publication, physical iPhone review and labelled-image evaluation remain pending.
+A new regression test checks 473 × 1024 → 473 × 512 sampling. Repository test execution, Expo export, Snack publication, physical iPhone performance and labelled-image validation remain pending.
 
 ## Project rules
 

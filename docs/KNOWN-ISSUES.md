@@ -177,3 +177,19 @@ Latest v0.5.3 evidence:
 The commands for dependency installation, tests, Expo export and Snack publication did not execute. The latest public GitHub Status snapshot checked at the time reported no unresolved incident, but its timestamp (03:14 UTC) preceded these runs (05:37–05:38 UTC). The exact cause remains unknown; do not classify this as an application-code failure.
 
 Next diagnostic: verify repository Actions are enabled and inspect Settings → Actions → Runners / available hosted-runner capacity and usage; if the same zero-runner behavior persists, send the run IDs and job IDs to GitHub Support. Resume the full suite once a hosted or approved self-hosted runner actually executes the steps.
+
+
+## KI-0014 — Higher-resolution sampling requires device performance and image-quality validation
+
+**Status:** In progress / device and labelled-set checks pending  
+**Candidate:** v0.5.4.
+
+v0.5.4 raises the default per-side analysis sampling limit from 256 to 512. For a portrait analysis raster of 473 × 1024, the sampling grid grows from 256 × 256 (65,536 values) to 473 × 512 (242,176 values). This provides more local spatial detail for later work, but also increases per-pixel processing.
+
+**Acceptance:**
+- Execute the new synthetic sampling test and full test suite.
+- Export and open on a physical iPhone.
+- Measure analysis time and memory on small and large screenshots.
+- Compare identical inputs at 256 and 512 sampling against a manually labelled chart/non-chart set.
+- Confirm line geometry does not become less stable and no new false classification is introduced.
+- Keep all extracted objects unconfirmed until measured recognition performance is adequate.
