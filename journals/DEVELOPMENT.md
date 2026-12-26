@@ -1,3 +1,12 @@
+## 2026-12-26 — Explicit prohibition on Runner-based app preview; direct Snack → Expo Go required
+
+- Clarified `agents.md` with a standalone mandatory rule: publish the exact candidate as an Expo Snack and send its direct URL; the user opens that link on iPhone in Expo Go.
+- Explicitly prohibited using GitHub Actions Runner to publish the Snack, launch the app, perform the user's manual device verification, or make Runner availability a prerequisite for the normal test flow.
+- The user is not required to use a computer, terminal, Git, Node.js, or a local Expo server for this check.
+- The exact candidate version and source commit must match the Snack URL. Snack publication, opening in Expo Go, user testing, and accepted device verification remain separate recorded states.
+- If direct Snack publication is unavailable, record the specific blocker rather than switching to a Runner-based or computer-based workaround.
+- Documentation-only update; no app source, application version, immutable app snapshot, or `main` branch changed. No candidate promotion.
+
 ## 2026-12-26 — Governance: Expo Snack link is the default iPhone test route
 
 - Added an explicit project rule to `agents.md`: prepare and publish a Snack for the exact candidate version/commit and send its direct URL to the user.
