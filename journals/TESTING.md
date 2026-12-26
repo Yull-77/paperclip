@@ -1,3 +1,57 @@
+## TEST-0041 — Full-resolution positive baseline on iPhone (1170 × 1217)
+
+**Date:** 2026-12-26  
+**App:** Binary Intelligence v0.5.6; iOS build 22; Expo SDK 58.  
+**Application source:** `candidate/v0.5.6-candle-line-interference-fix`, commit `c2f303d65710a40eeaa1dc1ef2871651f89886d4`.  
+**Device evidence:** user-provided screenshots IMG_0523.png–IMG_0528.png.
+
+### Input and preprocessing
+- [x] App-imported image: `chart-1798278307492.jpg`, 1170 × 1217 px, 474.7 KB (as displayed by the app).
+- [x] Pixel analysis completed on iPhone.
+- [x] Analysis copy: 984 × 1024 px.
+- [x] Sampling grid: 512 × 512.
+- [x] The chart visually matches the separately uploaded source `IMG_0483.jpeg` (1170 × 1217, 220,218 bytes, SHA-256 `a123ae45f944622750e93818be453b3003b1f9d3655fb80c673ed582afba295c`). Exact byte/pixel identity between the iPhone photo-library asset and the chat-uploaded copy is not established; file sizes differ.
+
+### Observed image metrics
+- [x] Contrast P90–P10: 19/255.
+- [x] Edge activity: 2.6%.
+- [x] Mean luminance: 39.13/255.
+- [x] Chart-region candidates: 2.
+  - Candidate 1: X=0, Y=0, 681 × 609 px; geometric score 0.634 (not a recognition probability).
+  - Candidate 2: X=680, Y=708, 490 × 509 px; geometric score 0.503 (not a recognition probability).
+- [x] Straight-line candidates: H=0, V=0.
+- [x] Candle-shape candidates: **25**, all unconfirmed; direction unknown.
+- [x] Visual-detail candidates: 3, all unconfirmed.
+- [x] Both analytical engines remain disconnected; no BUY/SELL/WAIT or final decision was produced.
+
+### Geometry observations from displayed examples
+- Candidate 01: full 17 × 68 px; body 17 × 46 px.
+- Candidate 02: full 15 × 94 px; body 15 × 27 px.
+- Candidate 03: full 17 × 243 px; body 17 × 88 px.
+- Candidate 04: full 17 × 116 px; body 17 × 89 px.
+- Candidate 05: full 15 × 326 px; body 15 × 46 px.
+- Candidate 06: full 19 × 376 px; body 19 × 61 px.
+
+The very tall full-shape bounds of candidates 03, 05 and 06 may span multiple candles or other colored structures. These are geometry candidates only and must not be described as 25 correctly recognized individual candles. Manual labelled-coordinate evaluation remains required.
+
+### Assessment
+**POSITIVE BASELINE DETECTION — suitable to continue controlled overlays.** Unlike the reduced 404 × 419 preview set, this full-size run detects 25 candidate candle-like forms and 2 chart-region candidates. This creates a nonzero baseline for measuring candidate retention under controlled overlays.
+
+The result does not yet validate precision/recall, candle identity, body/wick correctness, line suppression, or the v0.5.6 correction. The 25 candidates remain unconfirmed and several example bounding boxes are unusually tall.
+
+### Corrected full-resolution overlay pack
+A replacement test archive `BIL_full_resolution_tests_v2.zip` was prepared from the full-resolution chat-uploaded source. All five inputs are PNGs decoded from the same source image; only the designated overlay pixels differ. Because the app downsamples 1170 px to a 984 px analysis raster, source stroke widths were corrected to approximate target analysis widths:
+- Baseline: no overlay.
+- H1: 1 px source (~0.84 analysis px).
+- H3: 4 px source (~3.36 analysis px).
+- H4: 5 px source (~4.21 analysis px).
+- D3: 4 px source (~3.36 analysis px).
+This v2 pack supersedes the earlier full-resolution JPEG pack whose line widths were scaled too aggressively. Verify the v2 baseline once in the app before proceeding to H1, due to the unconfirmed byte identity of the app-imported and chat-uploaded source copies.
+
+**No code changed. No application version or promotion.**
+ 
+---
+
 ## TEST-0040 — Controlled line-interference run: diagonal 3 px overlay (D3)
 
 **Date:** 2026-12-26  
