@@ -2,20 +2,21 @@
 
 Last updated: 2026-12-26
 
-## Current development candidate — v0.5.5 RGB candle-shape geometry candidates
+## Current development candidate — v0.5.6 candle line-interference correction
 
-- Branch: `candidate/v0.5.5-candle-shape-candidates`
-- Base: v0.5.4 at 2e42f0929fdf38cd8ed5db3074ad6a6615333780.
-- App/package: 0.5.5; iOS build 21; Expo SDK 58.
-- Adds RGB-aware geometry proposals for colored, narrow vertical forms with a wider multi-row body and optional upper/lower extensions inside the first unconfirmed chart-region candidate.
-- Emits full/body coordinates in original-image pixels, sampled body color, geometry measurements, and provenance. Every result is `candidate_only`, `confidence: null`, `direction: null`.
-- UI displays up to six candidates and states that direction is unknown. Monochrome/hollow candles may not be detected.
-- Synthetic regression cases added for colored body/wick-like forms, monochrome grid rejection, and no-chart-region behavior. A focused source-level smoke harness passed (4 colored candidates; 0 monochrome candidates; no-chart case unavailable; trade output disabled). The repository test suite itself remains pending.
-- Automated tests/iOS export/Snack remain blocked before execution by GitHub runner allocation (`runner_id=0`, no steps); physical iPhone checks and labelled real-image validation remain pending. Snack publication is pending.
-- No BUY/SELL, OHLC, market-object confirmation, engine integration, or trading logic changed. `main` unchanged; no promotion.
+- Branch: `candidate/v0.5.6-candle-line-interference-fix`
+- Base: v0.5.5 at 29b5b9e774845e855eee4c0b8cfa49f46ec39f5f.
+- App/package: 0.5.6; iOS build 22; Expo SDK 58.
+- Corrects candle-candidate false negatives caused by long horizontal colored lines and thin diagonal overlays. Long horizontal strokes are removed from the column-support mask; candidate columns require 3 vertically continuous chromatic samples.
+- Source color samples remain intact. Candidate body/full-shape geometry, source coordinates, null confidence/direction and candidate-only semantics are preserved.
+- Regression fixtures cover horizontal overlays of 1/3/4 samples, diagonal overlays, and a horizontal colored line without candle bodies.
+- Focused source-level smoke: baseline=4, horizontal overlay thickness 1/3/4=4 each, diagonal overlay=4, horizontal-line-only=0. Repository tests, Expo export, Snack and physical-device verification remain pending.
+- Also removes a duplicate version-consistency test entry from the npm test script.
+- No BUY/SELL, OHLC, confirmed candle direction, engine integration or trading logic changed. `main` unchanged; no promotion.
 
 ## Preserved candidates
 
+- v0.5.6: candle line-interference correction; validation pending.
 - v0.5.5: RGB candle-shape geometry candidates; validation pending.
 - v0.5.4: higher-resolution analysis grid; validation pending.
 - v0.5.3: line response-band thickness refinement; validation pending.
@@ -35,6 +36,7 @@ Last updated: 2026-12-26
 - Stage 3.3 foundation: horizontal/vertical contrast-line primitives implemented in v0.5.2 and refined in v0.5.3; remain unconfirmed.
 - Stage 3.3 support: v0.5.4 raises sampling detail to preserve more thin image features for later recognition.
 - Stage 3.4 first increment: v0.5.5 proposes colored candle-like body/wick geometry with source coordinates; candidates remain unconfirmed and direction is unknown.
+- Stage 3.4 robustness correction: v0.5.6 suppresses long horizontal strokes from column support and requires vertical chromatic continuity to reduce interference from horizontal/diagonal chart overlays. Synthetic smoke passed for listed fixtures; repository/device/labelled-set validation pending.
 - Remaining Stage 3: validate candidate precision/recall against labelled real screenshots; extend to monochrome/hollow candle styles only with evidence; then determine candle direction, price/time scales, grid, labels, visible indicators, instrument/timeframe, image-quality interpretation and complete structured observations with provenance/confidence.
 - Binary Indicator Lab and Интеллект700 remain separate and unconnected. No trade instructions enabled.
 

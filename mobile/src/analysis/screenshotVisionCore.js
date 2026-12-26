@@ -259,7 +259,36 @@ function buildCandleShapeCandidates(grid, chartRegion, sourceWidth, sourceHeight
     if(hi>=48&&lo<=240&&hi-lo>=chromaThreshold)colored[i]=1;
   }
   const maxBodyWidth=Math.max(4,Math.floor(regionWidth*0.04)),candidates=[];
-  const hasColor=(x)=>{for(let y=y0;y<y1;y++)if(colored[y*grid.gridWidth+x])return true;return false;};
+  const minimumVerticalSupportRunSamples=3;
+  const horizontalStrokeSuppressionRatio=0.30;
+  const minimumHorizontalStrokeWidthSamples=Math.max(12,Math.ceil(regionWidth*horizontalStrokeSuppressionRatio));
+  const shapeMask=new Uint8Array(colored);
+
+  // Remove long horizontal chromatic strokes from the column-presence mask.
+  // This prevents a full-width moving-average/level line from joining every x-column.
+  for(let y=y0;y<y1;y++){
+    let x=x0;
+    while(x<x1){
+      if(!shapeMask[y*grid.gridWidth+x]){x++;continue;}
+      const runStart=x;
+      while(x<x1&&shapeMask[y*grid.gridWidth+x])x++;
+      if(x-runStart>=minimumHorizontalStrokeWidthSamples){
+        for(let clearX=runStart;clearX<x;clearX++)shapeMask[y*grid.gridWidth+clearX]=0;
+      }
+    }
+  }
+
+  // Thin horizontal and diagonal overlays have too little vertical support per column.
+  const hasVerticalSupport=(x)=>{
+    let current=0,longest=0;
+    for(let y=y0;y<y1;y++){
+      if(shapeMask[y*grid.gridWidth+x]){
+        current++;
+        if(current>longest)longest=current;
+      }else current=0;
+    }
+    return longest>=minimumVerticalSupportRunSamples;
+  };
   const mapBounds=(left,top,right,bottom)=>{
     const nx=left/grid.gridWidth,ny=top/grid.gridHeight,nr=right/grid.gridWidth,nb=bottom/grid.gridHeight;
     const sx=clamp(Math.floor(nx*sourceWidth),0,sourceWidth-1),sy=clamp(Math.floor(ny*sourceHeight),0,sourceHeight-1);
@@ -268,8 +297,8 @@ function buildCandleShapeCandidates(grid, chartRegion, sourceWidth, sourceHeight
   };
   let x=x0;
   while(x<x1){
-    if(!hasColor(x)){x++;continue;}
-    const runStart=x;while(x<x1&&hasColor(x))x++;
+    if(!hasVerticalSupport(x)){x++;continue;}
+    const runStart=x;while(x<x1&&hasVerticalSupport(x))x++;
     const runEnd=x,bodyWidth=runEnd-runStart;if(bodyWidth<2||bodyWidth>maxBodyWidth)continue;
     const rowCounts=new Uint16Array(regionHeight);let minY=y1,maxY=y0;
     for(let cx=runStart;cx<runEnd;cx++)for(let cy=y0;cy<y1;cy++){
@@ -302,9 +331,10 @@ function buildCandleShapeCandidates(grid, chartRegion, sourceWidth, sourceHeight
   }
   return{status:candidates.length?"unconfirmed_candle_shape_candidates":"no_candle_shape_candidates",count:candidates.length,candidates,
     method:"local_rgb_chromatic_shape_geometry",
-    evidence:{chromaThreshold,minimumBodyWidthSamples:2,maximumBodyWidthSamples:maxBodyWidth,minimumBodyHeightSamples:2,bodyRowCoverageRatio:0.55},
+    evidence:{chromaThreshold,minimumBodyWidthSamples:2,maximumBodyWidthSamples:maxBodyWidth,minimumBodyHeightSamples:2,bodyRowCoverageRatio:0.55,
+      minimumVerticalSupportRunSamples,horizontalStrokeSuppressionRatio,minimumHorizontalStrokeWidthSamples},
     limits:["monochrome_or_hollow_candles_may_not_be_detected","color_palette_does_not_establish_bullish_or_bearish_direction","chart_region_is_still_an_unconfirmed_geometry_candidate"],
-    note:"Это кандидаты геометрии цветных форм, а не подтверждённые свечи. Цвет не трактуется как направление; confidence и direction остаются null."};
+    note:"Это кандидаты геометрии цветных форм, а не подтверждённые свечи. Длинные горизонтальные штрихи и тонкие линейные наложения исключаются из поиска опорных столбцов; цвет не трактуется как направление."};
 }
 
 function metric(value, unit) {

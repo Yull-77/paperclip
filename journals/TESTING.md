@@ -1,3 +1,32 @@
+## TEST-0029 — v0.5.6 candle line-interference regression (source smoke passed; full validation pending)
+
+**Date:** 2026-12-26  
+**Branch:** `candidate/v0.5.6-candle-line-interference-fix`  
+**Baseline:** v0.5.5 at 29b5b9e774845e855eee4c0b8cfa49f46ec39f5f.  
+**App/package:** 0.5.6; iOS build 22; Expo SDK 58.
+
+### Focused source smoke — PASS for listed synthetic scenarios
+- [x] Baseline colored candle fixture: 4 unconfirmed candidates.
+- [x] Horizontal colored overlay, 1-sample thickness: 4 candidates retained.
+- [x] Horizontal colored overlay, 3-sample thickness: 4 candidates retained.
+- [x] Horizontal colored overlay, 4-sample thickness: 4 candidates retained.
+- [x] Diagonal colored overlay: 4 candidates retained.
+- [x] Horizontal colored line without candle bodies: 0 candidates.
+- [x] Candidate recognition confidence and direction remain null; trade output remains disabled.
+
+These checks loaded the actual updated core source in an isolated JavaScript runtime. They are not the repository Node test suite.
+
+### Required remaining checks
+- [ ] Run `npm test` (now with the duplicate test path removed).
+- [ ] Run Expo iOS export and Snack dependency validation/publication.
+- [ ] Open the exact v0.5.6 Snack in Expo Go on the physical iPhone.
+- [ ] Review real chart screenshots with overlays/indicators and monochrome/hollow candle styles.
+- [ ] Measure real labelled-set false positives and missed candidates.
+- [ ] Check coordinates, runtime latency, memory and screenshot persistence regression.
+
+**Status:** Implemented; focused synthetic source smoke passed; full automated and device validation pending.
+GitHub Actions runner allocation remains a separate infrastructure issue. No pass is claimed for commands that have not executed.
+
 ## TEST-0028 — v0.5.5 isolated Screenshot Vision smoke and runner allocation block
 
 **Date:** 2026-12-26  

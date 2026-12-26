@@ -1,12 +1,12 @@
 {
   "name": "binary-intelligence-mobile",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "private": true,
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
-    "test": "node --test src/analysis/screenshotObservation.test.js src/storage/screenshotStorageUtils.test.js src/storage/screenshotStorageCore.test.js src/storage/analysisHistoryStorageCore.test.js src/storage/screenshotBase64StorageCore.test.js src/analysis/screenshotVisionCore.test.js src/versionConsistency.test.js src/versionConsistency.test.js"
+    "test": "node --test src/analysis/screenshotObservation.test.js src/storage/screenshotStorageUtils.test.js src/storage/screenshotStorageCore.test.js src/storage/analysisHistoryStorageCore.test.js src/storage/screenshotBase64StorageCore.test.js src/analysis/screenshotVisionCore.test.js src/versionConsistency.test.js"
   },
   "dependencies": {
     "expo": "~58.0.0",
@@ -18,5 +18,5 @@
     "jpeg-js": "0.4.4",
     "base64-js": "1.5.1"
   },
-  "description": "Binary Intelligence v0.5.5 — unconfirmed RGB candle-shape geometry candidates."
+  "description": "Binary Intelligence v0.5.6 — candle geometry candidates with line-interference suppression."
 }

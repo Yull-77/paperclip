@@ -1,3 +1,28 @@
+## 2026-12-26 — v0.5.6 candle line-interference correction
+
+**Branch:** `candidate/v0.5.6-candle-line-interference-fix`  
+**Baseline:** v0.5.5 at 29b5b9e774845e855eee4c0b8cfa49f46ec39f5f.  
+**Reason:** a controlled synthetic fixture exposed a false-negative in v0.5.5: a horizontal or diagonal chromatic overlay caused the any-colored-pixel-per-column grouping to connect the entire plot width, suppressing candle candidates.
+
+Implementation:
+- Build a separate shape-support mask from the original chromatic mask.
+- Suppress long horizontal chromatic runs at least 30% of candidate plot width from this support mask only; keep original RGB chromatic samples intact for measuring candle bodies and colors.
+- Require at least three vertically consecutive chromatic samples in a column before considering it part of a candle-shape group. This rejects one-pixel horizontal/diagonal overlays.
+- Preserve existing maximum body-width, row-support, full/body coordinate mapping, unconfirmed candidate status and null direction/confidence.
+- Add synthetic regression fixtures for horizontal overlays with thickness 1, 3 and 4 samples; a diagonal overlay; and a line-only negative case.
+- Remove duplicate invocation of versionConsistency.test.js in the npm test command.
+- App/package version 0.5.6; iOS build 22; separate immutable snapshot.
+
+Focused source-level smoke (actual core file in isolated JavaScript runtime):
+- Baseline colored candle fixture: 4 candidates.
+- Horizontal overlay thickness 1/3/4: 4 candidates each.
+- Diagonal overlay: 4 candidates.
+- Horizontal line without candle bodies: 0 candidates.
+
+Not verified:
+- Repository `npm test` suite, Expo iOS export, Snack preflight/publication, physical iPhone Expo Go, latency/memory, and manually labelled real chart screenshots.
+- No candle confirmation, direction, OHLC, engine integration, trade output or signal changes.
+
 ## 2026-12-26 — v0.5.5 isolated smoke result and GitHub runner block
 
 - Executed the actual v0.5.5 Screenshot Vision core source in an isolated JavaScript runtime. The colored synthetic chart fixture returned 4 unconfirmed candle-shape candidates; monochrome grid returned 0; non-chart/no-chart-region returned `unavailable_no_chart_region_candidate`; BUY/SELL remained null and trade output disabled.

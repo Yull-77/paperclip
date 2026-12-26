@@ -170,3 +170,62 @@ test("does not turn monochrome grid lines into candle-shape candidates",()=>{
  assert.equal(r.candleShapeCandidates.status,"no_candle_shape_candidates");
  assert.equal(r.candleShapeCandidates.count,0);assert.equal(r.tradeSignals.status,"disabled");
 });
+
+
+function candleFixtureWithOverlay(overlay){
+ const candles=[
+  {x:52,top:68,bodyTop:78,bodyBottom:106,bottom:120,color:[35,210,150]},
+  {x:87,top:88,bodyTop:96,bodyBottom:124,bottom:138,color:[235,76,76]},
+  {x:122,top:62,bodyTop:73,bodyBottom:99,bottom:110,color:[35,210,150]},
+  {x:157,top:108,bodyTop:116,bodyBottom:145,bottom:158,color:[235,76,76]}
+ ];
+ return raster(256,256,(x,y)=>{
+  if(x<32||x>=224||y<24||y>=232)return[8,8,8];
+  const grid=(x%24<2)||(y%24<2),base=grid?150:42;
+  for(const c of candles){
+   const center=c.x+2;
+   if(x===center&&y>=c.top&&y<c.bottom)return c.color;
+   if(x>=c.x&&x<c.x+5&&y>=c.bodyTop&&y<c.bodyBottom)return c.color;
+  }
+  if(overlay.type==="horizontal"&&y>=overlay.y&&y<overlay.y+overlay.thickness)return overlay.color;
+  if(overlay.type==="diagonal"&&y===overlay.y+Math.floor((x-32)*overlay.slope))return overlay.color;
+  return[base,base,base];
+ });
+}
+
+test("retains candle-shape candidates when a thin horizontal indicator line crosses all candles",()=>{
+ for(const thickness of [1,3]){
+  const pixels=candleFixtureWithOverlay({type:"horizontal",y:100,thickness,color:[35,210,150]});
+  const r=analyzeScreenshotRaster({pixels,width:256,height:256,sourceWidth:1024,sourceHeight:1024});
+  assert.equal(r.chartRegionCandidates.status,"candidate_regions_found");
+  assert.ok(r.candleShapeCandidates.count>=4,"horizontal line thickness "+thickness+" should not suppress candle bodies");
+  assert.equal(r.candleShapeCandidates.evidence.minimumVerticalSupportRunSamples,3);
+  for(const c of r.candleShapeCandidates.candidates){
+   assert.equal(c.status,"candidate_only");
+   assert.equal(c.direction,null);
+   assert.equal(c.confidence,null);
+  }
+ }
+});
+
+test("retains candle-shape candidates when a thin diagonal indicator line crosses the chart",()=>{
+ const pixels=candleFixtureWithOverlay({type:"diagonal",y:48,slope:0.35,color:[35,210,150]});
+ const r=analyzeScreenshotRaster({pixels,width:256,height:256,sourceWidth:1024,sourceHeight:1024});
+ assert.equal(r.chartRegionCandidates.status,"candidate_regions_found");
+ assert.ok(r.candleShapeCandidates.count>=4,"diagonal line should not suppress candle body columns");
+ assert.equal(r.tradeSignals.status,"disabled");
+});
+
+test("rejects a horizontal colored indicator line without candle bodies",()=>{
+ const pixels=raster(256,256,(x,y)=>{
+  if(x<32||x>=224||y<24||y>=232)return[8,8,8];
+  const grid=(x%24<2)||(y%24<2),base=grid?150:42;
+  if(y===100)return[35,210,150];
+  return[base,base,base];
+ });
+ const r=analyzeScreenshotRaster({pixels,width:256,height:256,sourceWidth:1024,sourceHeight:1024});
+ assert.equal(r.chartRegionCandidates.status,"candidate_regions_found");
+ assert.equal(r.candleShapeCandidates.count,0);
+ assert.equal(r.candleShapeCandidates.status,"no_candle_shape_candidates");
+ assert.equal(r.tradeSignals.status,"disabled");
+});

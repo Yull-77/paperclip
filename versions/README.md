@@ -47,3 +47,4 @@ Never edit a historical snapshot in place and never delete one. A correction or 
 - `versions/v0.5.4/` — raises default pixel-analysis sampling side from 256 to 512, adds 473 × 1024 sampling test, and displays actual grid size; tests/device performance validation pending.
 
 - `versions/v0.5.5/` — adds candidate-only RGB candle-shape geometry proposals; direction remains unknown and all automated/device/labelled-set validation is pending.
+- `versions/v0.5.6/` — corrects false negatives from long horizontal and thin diagonal colored overlays during candle-shape candidate detection; validation pending.
