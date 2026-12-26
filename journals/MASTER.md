@@ -1,3 +1,15 @@
+## Full-resolution baseline result — 2026-12-26
+
+- User's iPhone run of the 1170 × 1217 chart completed at 984 × 1024 analysis resolution and 512 × 512 sampling grid.
+- Metrics: contrast 19/255; edge activity 2.6%; mean luminance 39.13/255.
+- Output: 2 unconfirmed chart-region candidates, 25 unconfirmed candle-shape candidates, 0 horizontal/vertical straight-line candidates, and 3 unconfirmed visual-detail regions.
+- This is a positive baseline compared with the 404 × 419 preview runs, which returned zero candle candidates. The controlled overlay comparison can now continue.
+- The 25 results are not 25 confirmed candles. Several displayed full-shape boxes are unusually tall (243, 326 and 376 px), suggesting possible merged structures and requiring manual coordinate validation.
+- The app-imported JPEG is reported as 474.7 KB; the visually matching chat-uploaded original is 220,218 bytes. Exact byte/pixel identity is not established. A corrected v2 test archive has been created; verify its baseline once before H1.
+- See TEST-0041. No app code changed; no promotion.
+
+---
+
 ## Controlled line-interference test set — all five runs completed (2026-12-26)
 
 - Baseline, H1, H3, H4 and D3 were all opened and analyzed on the iPhone in v0.5.6 using the same 404 × 419 reduced preview crop.
