@@ -1,3 +1,35 @@
+## TEST-0026 — 2026-12-26 repeated cross-label hosted-runner allocation diagnosis
+
+**Branch:** `diagnostic/ubuntu-slim-probe-2026-12-26`  
+**Scope:** Infrastructure-only diagnostic. No application code, dependency manifest, workflow definition, Pine Script, or approved release branch was changed.
+
+After the earlier v0.5.3 failures, the minimal runner-allocation probes were re-run against three supported GitHub-hosted Linux labels:
+
+| Label | Workflow run | Attempt | Job | Result |
+|---|---:|---:|---:|---|
+| `ubuntu-latest` | `51912083323` | 3 | `160519429290` | Failed before runner assignment |
+| `ubuntu-24.04` | `51912198047` | 2 | `160519435727` | Failed before runner assignment |
+| `ubuntu-slim` | `51915641794` | 2 | `160519442770` | Failed before runner assignment |
+
+For all three jobs, GitHub returned:
+- `runner_id=0`;
+- empty `runner_name`;
+- `steps=[]`;
+- no checkout, shell command, dependency installation, tests, Expo export, or Snack publication executed.
+
+The jobs completed as failures within seconds. Changing the runner label therefore did not resolve the allocation failure.
+
+Additional account/repository observations:
+- The connected GitHub repository listing exposed five repositories under this account. A follow-up query found no queued or in-progress workflow runs in those five repositories at the time of inspection. This does not reveal activity in repositories not visible to the connected account integration and does not reconstruct historical concurrency.
+- The GitHub Status page reported all systems operational and no incident for 2026-12-26 at the time checked.
+- The connected repository integration can read workflow runs and job summaries but did not expose check-run annotations, private billing budgets, or Actions account usage. These require inspection in the GitHub account UI or GitHub Support.
+
+**Conclusion:** This is not evidence of an application-code failure. It is not explained by a specific Ubuntu image, and current cross-repository concurrency saturation was not observed. The unresolved causes are an applicable Actions usage/budget hard stop or an account/repository-level GitHub restriction/provisioning refusal. Inspect Actions budgets and the failed-run annotations; if neither explains it, escalate the run/job IDs to GitHub Support.
+
+**Application status:** v0.5.4 remains a candidate; its automated validation is still unverified. No application version was created or promoted. `main` was not changed.
+  
+---
+
 ## TEST-0020 — v0.5.0 Stage 3.2 chart-region geometry candidate proposals
 
 Branch: candidate/v0.5.0-chart-region-candidates; baseline: c631b4d27fe33fa66d76cc3f7fafb681b2473d6b.
