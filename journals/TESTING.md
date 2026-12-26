@@ -1,3 +1,25 @@
+## TEST-0033 — v0.5.6 inline Snack URL method (blocked by URL length)
+
+**Date:** 2026-12-26  
+**Branch:** `candidate/v0.5.6-candle-line-interference-fix`  
+**App/package:** 0.5.6; iOS build 22; Expo SDK 58.
+
+- [x] Re-read the official Snack URL parameter documentation: `files` accepts a URL-encoded JSON object containing multiple inline `CODE` files.
+- [x] Retrieved the six exact source files from the current v0.5.6 candidate branch and constructed the inline files URL with the exact dependency list and SDK version.
+- [x] Calculated the complete generated URL length: 121,698 characters.
+- [x] Checked the delivery constraint: `snack.expo.dev` is served via Cloudflare; Cloudflare documents a 32 KB URI limit and returns 414 for longer request URIs.
+- [ ] URL opened as a working Snack editor draft.
+- [ ] Persistent Snack ID/direct URL obtained.
+- [ ] Candidate opened in Expo Go or tested on physical iPhone.
+
+**Result:** the inline `files` route cannot be used for the current six-file source set as one URL because the encoded request exceeds the hosting edge's documented limit. The oversized address was not sent as a purported working test link.
+
+**Historical correction:** the first successful published Snack recorded in TEST-0006 (v0.3.2) was created using `Snack.saveAsync({ ignoreUser: true })`; the journal does not record the inline-query method for that publication.
+
+Direct `Snack.saveAsync` remains blocked by unavailable `api.expo.dev` DNS in this execution environment. No Runner was used. No app code/version or `main` change; no candidate promotion.
+
+---
+
 ## TEST-0032 — v0.5.6 direct Expo Snack publication attempt (blocked before save)
 
 **Date:** 2026-12-26  
