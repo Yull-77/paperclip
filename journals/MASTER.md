@@ -12,6 +12,7 @@ Last updated: 2026-12-26
 - Fixes duplicate version-consistency test invocation in `npm test`.
 - Local Screenshot Vision Core test harness: 12/12 PASS on Node.js 22.16.0; the carried-forward core file's Git blob SHA was verified against GitHub. This is not a full mobile-suite or Expo export result.
 - GitHub Actions cannot allocate hosted runners in this repository at present; minimal diagnostic jobs for ubuntu-latest and ubuntu-24.04 both failed before any steps.
+- v0.5.5 GitHub mobile/ Snack runs 51913321059 and 51913321121 again failed before runner allocation (runner_id=0, zero steps); see TEST-0028 / KI-0013.
 - Physical iPhone/Expo Go validation and real labelled screenshot evaluation remain pending.
 - `main` unchanged; no promotion.
 

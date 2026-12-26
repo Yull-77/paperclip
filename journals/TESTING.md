@@ -364,6 +364,18 @@ The IPA is intentionally unsigned in CI. No Apple credentials are stored in GitH
 
 Append-only test evidence. Include exact command, branch/commit, platform, environment, result, and limitations.
 
+## TEST-0028 — v0.5.5 GitHub Actions runner allocation
+
+Candidate: `candidate/v0.5.5-high-res-line-regression`; code commit: `da053d00e56f05078a333bfdc49a7b5fe7763685`.
+
+- Mobile validation run: `51913321059`; job `160503395963`.
+- Snack publication run: `51913321121`; job `160503396279`.
+- Both requested `ubuntu-latest`, returned `runner_id=0` and empty step arrays.
+- No checkout, dependency installation, npm tests, Expo export or Snack preflight/publication command executed.
+- This does not indicate an application-code test failure. The local Screenshot Vision harness passed 12/12 as recorded in TEST-0027.
+- Full mobile suite, Expo export and Snack publication remain unverified.
+
+
 ## TEST-0026 — v0.5.4 local Screenshot Vision verification and hosted-runner probe
 
 Candidate: `candidate/v0.5.4-higher-resolution-vision-grid`; commit `e8890ccd9860d1cfb1161503a98766ba5e8492f7`.
