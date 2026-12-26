@@ -1,3 +1,14 @@
+## Latest v0.5.6 iPhone test update — 2026-12-26
+
+- User-provided iPhone screenshots show the v0.5.6 app rendering, loading a 1170 × 1217 JPEG and completing one pixel-analysis pass on a 984 × 1024 raster with a 512 × 512 grid.
+- UI report: 2 unconfirmed chart-region candidates, 3 visual-detail candidates, 21 unconfirmed candle-shape candidates, straight-line candidates H=0/V=0. Direction is unknown; both analytical engines remain disconnected; no trade decision is produced.
+- **Partial pass:** app runtime and one real-image analysis are evidenced. Recognition accuracy and the v0.5.6 line-interference correction are not yet validated on a labelled real chart or a controlled overlay comparison. Some candidate geometry appears too tall and chart-region proposals are broad; see TEST-0034.
+- Screenshot local-save success is displayed, but close/reopen persistence, replacement and deletion on this exact candidate remain pending.
+- Persistent Snack ID/direct share URL is not visible in the supplied evidence and remains unrecorded. The import mirror `snackpreview056` points to exact application blobs from source commit `c2f303d65710a40eeaa1dc1ef2871651f89886d4`.
+- No app code changed; no promotion. Full `npm test`, Expo export, labelled-image evaluation and complete device acceptance remain pending.
+
+---
+
 ## v0.5.6 Snack publication status — 2026-12-26
 
 - Exact source set fetched from the candidate branch: six code files; SDK 58 and dependencies identified.
