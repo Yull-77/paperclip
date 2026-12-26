@@ -162,3 +162,18 @@ The detector measures contrast-response bands on the downsampled analysis grid (
 This is a geometric heuristic. The 1–3 sample result is not a physical pixel thickness and cannot establish whether the source is a gridline, axis, candle wick or UI edge.
 
 **Acceptance:** execute synthetic unit tests; compare coordinates and thickness against manually labelled source images at multiple scales, resolutions and contrast levels; quantify misses and false candidates; inspect on iPhone before downstream use.
+
+
+## KI-0013 — GitHub Actions jobs terminate before hosted runner assignment
+
+**Status:** Open / repository-account infrastructure investigation  
+**Affected:** v0.5.0, v0.5.1 and v0.5.3 candidate validation and Snack publishing.
+
+Latest v0.5.3 evidence:
+- Mobile run 51904003926: job 160473796329; rerun job 160474579533.
+- Snack run 51904034682: job 160473895899; rerun job 160474588769.
+- Each job requested `ubuntu-latest`, returned `runner_id=0`, an empty runner name and zero executed steps.
+
+The commands for dependency installation, tests, Expo export and Snack publication did not execute. The latest public GitHub Status snapshot checked at the time reported no unresolved incident, but its timestamp (03:14 UTC) preceded these runs (05:37–05:38 UTC). The exact cause remains unknown; do not classify this as an application-code failure.
+
+Next diagnostic: verify repository Actions are enabled and inspect Settings → Actions → Runners / available hosted-runner capacity and usage; if the same zero-runner behavior persists, send the run IDs and job IDs to GitHub Support. Resume the full suite once a hosted or approved self-hosted runner actually executes the steps.

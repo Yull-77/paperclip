@@ -364,6 +364,32 @@ The IPA is intentionally unsigned in CI. No Apple credentials are stored in GitH
 
 Append-only test evidence. Include exact command, branch/commit, platform, environment, result, and limitations.
 
+## TEST-0024 — 2026-12-26 GitHub-hosted runner allocation check (v0.5.3)
+
+Candidate: `candidate/v0.5.3-line-response-band-fix`.
+
+Mobile validation:
+- Run: `51904003926`
+- Job attempt 1: `160473796329`; attempt 2 after rerun: `160474579533`.
+- Runner label: `ubuntu-latest`.
+- Both attempts: `runner_id=0`, empty runner name, 0 steps, failed before checkout/install/test.
+
+Snack publication:
+- Run: `51904034682`
+- Job attempt 1: `160473895899`; attempt 2 after rerun: `160474588769`.
+- Runner label: `ubuntu-latest`.
+- Both attempts: `runner_id=0`, empty runner name, 0 steps, failed before install/preflight/publication.
+
+Run timestamps:
+- Mobile created 2026-12-26 05:37:50 UTC; first job completed 05:37:58 UTC.
+- Snack created 2026-12-26 05:38:09 UTC; first job completed 05:38:16 UTC.
+- Rerun attempt 2 was also complete by 05:40:24 UTC.
+
+GitHub Status API snapshot: `All Systems Operational`, no unresolved incidents, last updated 2026-12-26 03:14:16 UTC. This predates these runs. It does not prove the runner issue was global or account-specific.
+
+Conclusion: the v0.5.3 test and Snack commands did not execute. This is not a test result and does not indicate application-code failure or success. Repository/account Actions settings and GitHub runner provisioning remain to be checked. See KI-0013.
+
+
 ## TEST-0023 — v0.5.3 line response-band thickness refinement
 
 Branch: `candidate/v0.5.3-line-response-band-fix`; base commit: `39dd567e6740e6f39fa1c016ed5031bd1faa0627`.

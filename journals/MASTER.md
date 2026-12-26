@@ -12,6 +12,7 @@ Last updated: 2026-12-26
 - The final candidate thickness is limited to 1–3 samples; raw response-band width remains available as separate evidence.
 - Synthetic test assertions were added; repository unit tests and iOS export are still unverified because GitHub runner assignment has not been available.
 - Real-image labelled-set evaluation and physical iPhone review remain pending.
+- Latest v0.5.3 mobile/ Snack CI runs and reruns failed before runner allocation (runner_id=0, no steps); exact cause remains unconfirmed. See TEST-0024 / KI-0013.
 - `main` unchanged; no promotion.
 
 ## Preserved candidates
