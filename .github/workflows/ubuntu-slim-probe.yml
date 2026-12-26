@@ -1,0 +1,21 @@
+name: GitHub Actions ubuntu-slim allocation probe
+on:
+  push:
+    branches: [diagnostic/ubuntu-slim-probe-2026-12-26]
+    paths: [".github/workflows/ubuntu-slim-probe.yml"]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ubuntu-slim-allocation-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-slim
+    timeout-minutes: 2
+    steps:
+      - name: Confirm runner allocation
+        run: |
+          echo "RUNNER_ASSIGNED=YES"
+          echo "RUNNER_NAME=${RUNNER_NAME}"
+          echo "RUNNER_OS=${RUNNER_OS}"
+          echo "RUNNER_ARCH=${RUNNER_ARCH}"
