@@ -1,3 +1,43 @@
+## TEST-0037 — Controlled line-interference run: horizontal 1 px overlay (H1)
+
+**Date:** 2026-12-26  
+**Variant:** `01_horizontal_1px.png` — magenta horizontal line, 1 px.  
+**Device evidence:** user-provided iPhone screenshots IMG_0500.png–IMG_0503.png.  
+**App:** Binary Intelligence v0.5.6; iOS build 22; Expo SDK 58.
+
+### Observed app output
+- [x] Image loaded: 404 × 419 px; JPEG; 112.2 KB.
+- [x] Pixel analysis completed.
+- [x] Analysis raster and sampling grid: 404 × 419.
+- [x] Contrast P90–P10: 19/255.
+- [x] Edge activity: 3.1%.
+- [x] Mean luminance: 38.64/255.
+- [x] Chart-region candidates: 0.
+- [x] Straight-line candidates: H=0, V=0.
+- [x] Candle-shape candidates: 0.
+- [x] Visual-detail candidates: 2; same displayed regions as the baseline (full image 404 × 419 and second region X=336, Y=209, 68 × 70 px).
+- [x] Low-resolution review flag remains visible (short side below 480 px).
+
+### Comparison against TEST-0036 baseline
+- Contrast: unchanged, 19/255.
+- Edge activity: +0.2 percentage points (2.9% → 3.1%).
+- Mean luminance: +0.07 (38.57 → 38.64).
+- Chart regions, straight-line candidates, candle candidates and visual-detail count: unchanged (0, H0/V0, 0, and 2 respectively).
+
+### Assessment
+**H1 executed; suppression effect not established.** The added magenta horizontal line is visibly present in the supplied screenshot, but the app reports no horizontal-line candidate. The baseline already returned zero chart-region and candle-shape candidates, so this zero-to-zero comparison cannot establish that the line was excluded without losing candles. No positive candle baseline exists at this preview resolution.
+
+The slight metric changes are consistent with adding a small number of pixels but do not establish detection or successful suppression. Treat the run as a recorded observation, not a pass for the line-interference fix.
+
+### Remaining
+- [ ] Run H3, H4 and D3 with the same app build.
+- [ ] Obtain and test the original 1170 × 1217 chart image or another sufficiently detailed source where the baseline produces candle candidates.
+- [ ] Confirm stable candle candidate counts and source-coordinate geometry while adding controlled overlays.
+
+**No code changed. No application version or promotion.**
+ 
+---
+
 ## TEST-0036 — Controlled line-interference run: baseline image (0px overlay)
 
 **Date:** 2026-12-26  
