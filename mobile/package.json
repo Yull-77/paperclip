@@ -1,12 +1,12 @@
 {
   "name": "binary-intelligence-mobile",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
-    "test": "node --test src/analysis/screenshotObservation.test.js src/storage/screenshotStorageUtils.test.js src/storage/screenshotStorageCore.test.js src/storage/analysisHistoryStorageCore.test.js src/storage/screenshotBase64StorageCore.test.js src/analysis/screenshotVisionCore.test.js"
+    "test": "node --test src/analysis/screenshotObservation.test.js src/storage/screenshotStorageUtils.test.js src/storage/screenshotStorageCore.test.js src/storage/analysisHistoryStorageCore.test.js src/storage/screenshotBase64StorageCore.test.js src/analysis/screenshotVisionCore.test.js src/versionConsistency.test.js"
   },
   "dependencies": {
     "expo": "~58.0.0",
@@ -18,5 +18,5 @@
     "jpeg-js": "0.4.4",
     "base64-js": "1.5.1"
   },
-  "description": "Binary Intelligence v0.5.0 — unconfirmed chart-region geometry candidates from local screenshot pixels."
+  "description": "Binary Intelligence v0.5.1 — synchronized application version labels and metadata."
 }

@@ -1,14 +1,15 @@
-# Binary Intelligence mobile v0.4.9
+# Binary Intelligence mobile v0.5.1
 
-Expo SDK58 / React Native 0.88 / iPhone-first.
+Expo SDK 58 / React Native 0.88 / iPhone-first.
 
-Stage 3.1 pixel foundation uses ImageManipulator to create a separate <=1024px JPEG analysis copy, then jpeg-js + base64-js for pure-JS RGBA decoding. It measures luminance, contrast and edge activity and finds connected visual-detail candidate regions. Candidates are unconfirmed and confidence is null.
+Screenshot Vision currently contains two early recognition foundations:
+- Stage 3.1: bounded local JPEG decoding and pixel metrics (luminance, contrast and edge activity), plus unconfirmed visual-detail regions.
+- Stage 3.2: unconfirmed geometry proposals for large connected pixel-detail regions that may correspond to the chart plot area.
 
-Original screenshot persistence is unchanged. Analysis pixels remain transient and local. Chart/candle/OHLC/scale/label/indicator/instrument/timeframe recognition and trade signals are not implemented.
+Every proposed chart region remains `unconfirmed_candidate` / `candidate_only`; geometric ranking is not confidence. No candle bodies/wicks/direction, OHLC, price/time scales, grid, labels, visible indicators, instrument or timeframe are recognized. Both analytical engines remain disconnected and trade outputs remain disabled.
 
-Dependencies: expo-image-picker 58.0.10; expo-image-manipulator 58.0.16; AsyncStorage 2.2.0; jpeg-js 0.4.4; base64-js 1.5.1. Skia intentionally removed due to missing SDK58 Snack peer dependencies.
+v0.5.1 corrects the visible version badge/footer to match package and Expo metadata, sets iOS build 17, and adds a regression test for version synchronization. No screenshot-analysis or trading logic changed.
 
+Original screenshot persistence is carried forward from v0.4.7 and remains local. Analysis pixels are transient.
 
-## v0.5.0 — chart-region geometry candidates
-
-This candidate adds unconfirmed chart-region geometry proposals based on local pixel-detail components. Candidate score is a geometric ranking only, not recognition confidence. No chart, candle, OHLC, scale, label, indicator, symbol, or timeframe is confirmed; trade signals remain disabled.
+Dependencies: Expo SDK 58; expo-image-picker 58.0.10; expo-image-manipulator 58.0.16; AsyncStorage 2.2.0; jpeg-js 0.4.4; base64-js 1.5.1.
