@@ -69,3 +69,17 @@ Use a reduced local analysis copy and deterministic RGBA metrics. Connected regi
 ## DEC-0010 — Prefer pure-JS JPEG decoding over Skia for SDK58 Snack compatibility
 
 Adopted for v0.4.9 candidate pending verification. Avoid adding missing native peer dependencies speculatively; use ImageManipulator plus jpeg-js/base64-js. Revisit native decode only after compatibility and device performance evidence.
+
+## DEC-0011 — Expo Go is the primary manual verification route
+
+**Date:** 2026-12-26  
+**Status:** Adopted project testing policy
+
+For visual, interface, and runtime acceptance on the physical iPhone, Expo Go is the default primary manual verification route whenever the candidate is compatible with the native modules included in Expo Go. Each check must use the exact candidate version/source commit; an older Snack does not verify a newer candidate. Record the version, commit, Snack URL, device, steps, observations, and limitations in `journals/TESTING.md`.
+
+GitHub Actions hosted runners remain useful as supplemental automation, but runner allocation or service failures before workflow steps execute must not stop implementation or manual Expo Go checks. Such failures are infrastructure blockers, not evidence that application code failed.
+
+Expo Go does not replace unit/integration tests, static checks, dependency validation, or platform bundling/export. These checks remain separately tracked and must not be marked passed based on an Expo Go session. If a candidate requires native functionality unavailable in Expo Go, use an appropriate development build or standalone native build instead of removing the feature to fit Expo Go.
+
+A Snack save or preview alone is not physical-device verification. Use the `Device verified` status only after the stated flow has been exercised on a physical iPhone and the result recorded. Existing privacy rules for shareable Snack projects continue to apply.
+
