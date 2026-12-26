@@ -1,3 +1,30 @@
+## TEST-0035 — Controlled line-interference input set prepared (device execution pending)
+
+**Date:** 2026-12-26  
+**Target:** v0.5.6; source commit `c2f303d65710a40eeaa1dc1ef2871651f89886d4`.  
+**Test branch mirror:** `snackpreview056`, commit `3c4d8777745578b28f5f5c4d57a07052e44bddbc`; source app files were verified blob-identical to the candidate.
+
+### Source limitation
+The full original chart file `chart-1798276679633.jpg` (reported by the app as 1170 × 1217) was not present among the conversation uploads. The available evidence is an app screenshot containing a downsampled preview of that chart. A 404 × 419 crop was extracted from this preview for a **preliminary**, reduced-resolution controlled test. It must not be treated as a full-resolution validation set.
+
+### Prepared inputs
+All variants share the same 404 × 419 baseline pixels; only the specified overlay pixels differ:
+- `00_baseline_preview_crop.png`: no added overlay; SHA-256 `57e20b24fd182d7187af93f33d618db44f93d0fa3c00a78668dbe2651496dee8`.
+- `01_horizontal_1px.png`: 1 px magenta horizontal stroke; 389 changed pixels; SHA-256 `1c58c8dac27e3572ef8fb907f98bcd7728001ef26719bb234eccc12696055d06`.
+- `03_horizontal_3px.png`: 3 px magenta horizontal stroke; 1,167 changed pixels; SHA-256 `eacb6785765cdb8decdca1f5c6f19e1712a0644e33fc30e11a1501e04d4116c0`.
+- `04_horizontal_4px.png`: 4 px magenta horizontal stroke; 1,556 changed pixels; SHA-256 `cc1dfdbdcf106db24063974463a9bdb4836f20864f903485bc1bb90f729d5dd8`.
+- `05_diagonal_3px.png`: 3 px cyan diagonal stroke; 1,382 changed pixels; SHA-256 `5a5c1c1e9a15427038160d771811258011401fae4b70016d56c72280f4089624`.
+
+The generated inputs are attached in the conversation ZIP `Binary_Intelligence_v0.5.6_controlled_test_set.zip`; chart image data is not committed to the public GitHub repository.
+
+### Device run procedure
+Import each PNG sequentially into the exact v0.5.6 app. Record for every image: chart-region candidate count and boxes; candle-shape candidate count; first six candidate coordinates and total-height/body-height values; H/V straight-line candidate counts; analysis dimensions/grid; runtime/errors. The baseline and every overlay must be evaluated with the same app version and settings.
+
+### Status
+**Prepared; device execution pending.** No app source or version changed. This reduced-resolution preview test is preliminary only. Full-resolution controlled validation requires the original 1170 × 1217 chart file. Do not mark v0.5.6's line-interference correction accepted on the basis of prepared fixtures or candidate counts alone.
+ 
+---
+
 ## TEST-0034 — v0.5.6 iPhone runtime and real-image analysis smoke (partial pass)
 
 **Date:** 2026-12-26  
