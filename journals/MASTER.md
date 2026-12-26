@@ -1,3 +1,15 @@
+## Controlled line-interference test set — all five runs completed (2026-12-26)
+
+- Baseline, H1, H3, H4 and D3 were all opened and analyzed on the iPhone in v0.5.6 using the same 404 × 419 reduced preview crop.
+- All five runs returned 0 chart-region candidates, 0 candle-shape candidates and H=0/V=0 straight-line candidates.
+- Pixel metrics changed modestly with the overlays; D3 returned contrast 20/255, edge activity 3.2%, mean luminance 39.68/255, and one visual-detail candidate (full image only).
+- **Conclusion: the controlled preview set does not validate line-interference suppression or candle preservation.** The baseline itself did not detect any chart/candle candidates, creating a zero-detection floor. D3's visual-detail count dropping from 2 to 1 is not a confirmed recognition result.
+- All images are only 404 × 419; short side is below the app's 480 px review threshold. The original 1170 × 1217 chart was not available in the uploaded files.
+- Next required evidence: original/high-resolution chart and a baseline that returns measurable candle candidates, followed by identical controlled overlays and labelled geometry comparison. See TEST-0036 through TEST-0040.
+- No app code changed; no promotion.
+
+---
+
 ## Controlled test — H4 result received (2026-12-26)
 
 - H4 (4 px magenta horizontal stroke) ran at 404 × 419; contrast 20/255, edge activity 3.1%, mean luminance 38.85/255.
