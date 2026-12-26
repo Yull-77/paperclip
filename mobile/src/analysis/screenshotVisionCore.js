@@ -1,4 +1,4 @@
-const MAX_SAMPLE_SIDE = 256;
+const MAX_SAMPLE_SIDE = 512;
 const TILE_COLUMNS = 12;
 const TILE_ROWS = 12;
 const EDGE_THRESHOLD = 22;

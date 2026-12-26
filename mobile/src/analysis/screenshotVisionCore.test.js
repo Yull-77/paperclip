@@ -117,6 +117,14 @@ test("does not propose a full-frame textured image as a chart region",()=>{
  assert.equal(r.recognition.status,"not_implemented"); assert.equal(r.recognition.chartRegion,"not_confirmed");
  assert.equal(r.tradeSignals.status,"disabled");
 });
+
+test("uses a 512-side default sampling grid for tall analysis images",()=>{
+ const pixels=raster(473,1024,()=>[100,110,120]);
+ const r=analyzeScreenshotRaster({pixels,width:473,height:1024});
+ assert.equal(r.source.sampling.gridWidth,473);
+ assert.equal(r.source.sampling.gridHeight,512);
+ assert.equal(r.source.sampling.sampledPixelCount,473*512);
+});
 test("caps the analysis sampling grid",()=>{
  const r=analyzeScreenshotRaster({pixels:raster(540,360,()=>[100,110,120]),width:540,height:360,maxSampleSide:9999});
  assert.ok(r.source.sampling.gridWidth<=512&&r.source.sampling.gridHeight<=512);

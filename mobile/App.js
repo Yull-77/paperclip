@@ -175,7 +175,7 @@ export default function App() {
             </Text>
           </View>
           <View style={styles.versionBadge}>
-            <Text style={styles.versionText}>v0.5.3</Text>
+            <Text style={styles.versionText}>v0.5.4</Text>
           </View>
         </View>
 
@@ -298,6 +298,10 @@ export default function App() {
                   <Text style={styles.visionMetricLabel}>Копия для анализа</Text>
                   <Text style={styles.visionMetricValue}>{visionAnalysis.source.analysisWidth} × {visionAnalysis.source.analysisHeight} px</Text>
                 </View>
+                <View style={styles.visionMetricRow}>
+                  <Text style={styles.visionMetricLabel}>Сетка пиксельного анализа</Text>
+                  <Text style={styles.visionMetricValue}>{visionAnalysis.source.sampling.gridWidth} × {visionAnalysis.source.sampling.gridHeight}</Text>
+                </View>
                 <Text style={styles.visionSubheading}>Кандидаты области графика: {visionAnalysis.chartRegionCandidates.regions.length}</Text>
                 {visionAnalysis.chartRegionCandidates.regions.length ? (
                   visionAnalysis.chartRegionCandidates.regions.map(region => (
@@ -406,7 +410,7 @@ export default function App() {
         </View>
 
         <Text style={styles.footer}>
-          Binary Intelligence · v0.5.3 · 26.12.2026
+          Binary Intelligence · v0.5.4 · 26.12.2026
         </Text>
       </ScrollView>
     </SafeAreaView>
