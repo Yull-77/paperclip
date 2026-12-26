@@ -15,8 +15,8 @@ Candidate branch: candidate/v0.6.2-on-device-ocr-and-label-mapping
 - Added immutable source snapshot.
 
 ## Checks
-- Source assertions and test cases added: 8.
-- Repository Node test suite: pending.
+- Pure-JavaScript OCR report tests: **8/8 passed** in isolated Node.js v22.16.0. The executed helper and test files match the committed Git blob SHA-1 values.
+- Full repository Node test suite (`npm test`): pending.
 - Expo prebuild / iOS export: pending.
 - Native iOS development build: pending.
 - Expo Go fallback runtime: pending.

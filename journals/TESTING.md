@@ -21,10 +21,17 @@ Base commit: 0bb3bb8c3314b165f30c2b4608b9c0df3b532f18
 - [ ] Manually labelled real-chart text sample; OCR precision/recall and category classification accuracy.
 
 ### Known verification limits
-- No test command was executed as part of this commit preparation; test assertions are added but not yet passed.
+- At initial candidate commit creation, the test file had not yet been executed. A subsequent isolated Node run is recorded below.
 - Upstream expo-ocr-kit documentation explicitly excludes Expo Go and requires a development build. Actual app build compatibility with repository SDK 58 remains to be verified.
 - The selected API returns text and bounding boxes but no confidence score. The adapter deliberately sets confidence=null.
 - No accuracy claim is made for screenshot text, price/time axes, instrument, timeframe or indicator labels.
+
+### Follow-up execution — 2026-12-27
+
+- Executed: `node --test screenshotTextRecognition.test.js` in isolated Node.js v22.16.0.
+- Result: **8/8 passed**.
+- The temporary test harness files were verified against the exact Git blob SHA-1 values for the committed source: helper `a29098039bd295eb8977f705047433017da33b82`; tests `bc196cf72a60922d3386eca83a703bd542331634`.
+- This confirms the pure JavaScript OCR result/coordinate/classification adapter only. It does not test the native OCR package, Expo bundling, the complete repository test suite, or iPhone behavior.
 
 ---
 
