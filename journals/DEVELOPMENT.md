@@ -1,3 +1,12 @@
+## 2026-12-26 — Governance: Expo Snack link is the default iPhone test route
+
+- Added an explicit project rule to `agents.md`: prepare and publish a Snack for the exact candidate version/commit and send its direct URL to the user.
+- The user opens the supplied Snack link directly in Expo Go on the iPhone. A computer, Git clone, Node.js installation, terminal commands or local Expo server are not prerequisites for the normal manual test workflow.
+- Snack publication, opening in Expo Go, user-exercised device testing and accepted device verification are separate states and must be recorded honestly.
+- Never use an older Snack URL to represent a newer candidate. If Snack publication is blocked, report and investigate that blocker rather than silently shifting the burden to the user's computer.
+- Snack privacy rules remain: only application source/configuration; never upload chart screenshots, credentials, account data or secrets.
+- Documentation-only governance update. No application code/version, analytics logic or release branch changed; no promotion to `main`.
+
 ## 2026-12-26 — v0.5.6 Screenshot Vision core test-file execution and CI runner block
 
 - Loaded the exact v0.5.6 Screenshot Vision core and its 16-test `screenshotVisionCore.test.js` file from the GitHub candidate branch into an isolated JavaScript compatibility harness.
