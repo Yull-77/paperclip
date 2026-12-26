@@ -196,7 +196,9 @@ function locateChartRegion(grid,sourceWidth,sourceHeight){
   const xSpan=cluster.x1-cluster.x0,ySpan=cluster.y1-cluster.y0;
   const uniqueCenters=new Set(cluster.items.map(v=>Math.round((v.x0+v.x1)/2))).size;
   const mixedColor=cluster.red>0&&cluster.green>0;
-  if(cluster.items.length<4||uniqueCenters<4||xSpan<minXSpan||ySpan<minYSpan||(!mixedColor&&cluster.items.length<8))return null;
+  const neutralSupported=cluster.neutral>=3&&cluster.items.length>=4;
+  const enoughFeatureFamilies=mixedColor||neutralSupported||cluster.items.length>=8;
+  if(cluster.items.length<4||uniqueCenters<4||xSpan<minXSpan||ySpan<minYSpan||!enoughFeatureFamilies)return null;
   const margin=Math.max(4,Math.round(grid.gridHeight*.015));
   const y0=Math.max(0,cluster.y0-margin),y1=Math.min(grid.gridHeight,cluster.y1+margin);
   const countScore=Math.min(1,cluster.items.length/12),xScore=Math.min(1,xSpan/(grid.gridWidth*.55));

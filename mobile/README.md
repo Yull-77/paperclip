@@ -1,11 +1,11 @@
-# Binary Intelligence mobile v0.6.5
+# Binary Intelligence mobile v0.6.6
 
 Expo SDK 58 / React Native 0.88 / iPhone-first.
 
-Super Vision Scanner now performs a chart-region proposal pass before its candlestick-geometry pass. It clusters narrow, elongated red/green or bright neutral vertical structures, rejects broad horizontal colored controls, and proposes a full-width chart band with source-image coordinates. Candle geometry is searched only inside that candidate band. If no chart band is found, no full-frame candle candidates are emitted.
+Carries forward the v0.6.5 chart-region-first Super Vision pipeline. The chart-band proposal accepts either mixed red/green structures, clusters of bright neutral structures (for white/hollow monochrome candles), or larger same-color clusters when they span enough independent x positions. Broad horizontal controls remain excluded.
 
-The chart-region proposal and all candle shapes remain unconfirmed candidates with null confidence. Geometric scores are not probabilities. This stage does not determine market direction, BUY/SELL, OHLC, scale values, or trade entries. The separate Screenshot Vision scan, OCR adapter and both future analytical engines retain their independent roles.
+Candle geometry runs only within a selected chart-region candidate. A missing chart candidate disables full-frame candle search. All chart and candle outputs remain unconfirmed candidates with null confidence; no market direction, OHLC, signal or entry decision is generated.
 
-Sampling retains the v0.6.4 aspect-preserving scale correction. Native OCR uses expo-ocr-kit 0.1.4 and still requires a development build; Expo Go reports native_module_unavailable and continues local pixel/geometric processing.
+This version also updates scanner tests so the monochrome candle fixtures must produce a non-empty region and candle candidate set; tests can no longer pass vacuously on empty arrays.
 
-Dependencies remain unchanged from v0.6.4.
+Native OCR remains expo-ocr-kit 0.1.4 and is unavailable in Expo Go; use a development build for native OCR.

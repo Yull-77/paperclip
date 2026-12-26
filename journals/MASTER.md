@@ -1,3 +1,13 @@
+## Super Vision Scanner v0.6.6 — neutral candle-band compatibility candidate (2026-12-27)
+
+- Candidate branch: candidate/v0.6.6-chart-region-monochrome-compat; baseline: candidate/v0.6.5-chart-region-localization at 86d115d1aea78b8b5bc58aea6106502923db0441.
+- Allows a chart-region candidate from at least three bright-neutral vertical components with four or more total vertical features, while preserving distinct-X and band-size gates. Mixed red/green and larger same-color clusters remain supported. Wide horizontal buttons are still rejected.
+- Fixes the stale scanner processing-mode assertion and requires the monochrome fixture to produce four candles, eliminating the prior vacuous pass.
+- v0.6.5 initial test run: 70 passed, 2 failed; both causes are recorded in TEST-0047. v0.6.6 full CI result pending.
+- Immutable snapshot: versions/v0.6.6/. Candidate only; v0.6.5, v0.6.4, main and approved working version unchanged.
+
+---
+
 ## Super Vision Scanner v0.6.5 — chart-region localization candidate (2026-12-27)
 
 - Candidate branch: candidate/v0.6.5-chart-region-localization; baseline: candidate/v0.6.4-aspect-preserving-sampling at 1bdce8fa6d4d2b7972b205af06c7b8b06e179362.

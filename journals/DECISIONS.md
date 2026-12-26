@@ -113,3 +113,10 @@ Date: 2026-12-27
 Status: Adopted for v0.6.5 candidate; real-image validation pending
 
 The full screenshot remains available to the perception map, but candle-geometry search must be scoped to a proposed chart band. The proposal uses clusters of narrow, elongated vertical chromatic or bright-neutral structures; wide horizontal controls do not qualify as vertical features. The proposal and resulting candle shapes remain unconfirmed until checked against labelled real screenshots. If the chart band cannot be proposed, do not run candle detection across the entire UI. This prevents the interface from being silently treated as market structure.
+
+## DEC-0016 — Permit neutral candle clusters in chart-band localization
+
+Date: 2026-12-27
+Status: Adopted for v0.6.6 candidate; full CI and real-image validation pending
+
+Chart-region proposals may be supported by either mixed red/green vertical components, a group with at least three bright-neutral vertical components and at least four total structures, or a larger same-color group. Do not weaken minimum unique-X coverage, horizontal span, vertical span, or narrow-vertical shape constraints. This supports white/hollow candles without treating wide trading controls as candles.

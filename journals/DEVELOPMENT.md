@@ -1,3 +1,13 @@
+## 2026-12-27 — v0.6.6 mixed-color and monochrome chart-band compatibility
+
+- Baseline: candidate/v0.6.5-chart-region-localization at 86d115d1aea78b8b5bc58aea6106502923db0441.
+- CI for v0.6.5 reported 70/72 passing tests. The two failures were: (1) a legacy test expected the previous processingMode string; (2) the chart fixture had three neutral candles and one green candle, while the initial feature-family gate required either both red and green or eight features.
+- Added a narrow exception for a cluster with at least three bright-neutral vertical components and four or more total components. The distinct-X, horizontal-span, vertical-span and component geometry gates remain unchanged. Large same-color clusters still require eight structures.
+- Updated processingMode test expectation and made the monochrome candle test assert a non-empty chart region and exactly four candidates rather than relying on an empty-array every() pass.
+- App version 0.6.6; iOS build 29. v0.6.5 remains immutable and its CI failure is retained in the test log.
+
+---
+
 ## 2026-12-27 — v0.6.5 chart-region localization before candle geometry
 
 - Baseline: candidate/v0.6.4-aspect-preserving-sampling at 1bdce8fa6d4d2b7972b205af06c7b8b06e179362.

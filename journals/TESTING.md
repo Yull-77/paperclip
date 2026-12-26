@@ -1,3 +1,26 @@
+## TEST-0048 — v0.6.6 mixed-color / neutral chart-region regression
+
+Date: 2026-12-27
+Branch: candidate/v0.6.6-chart-region-monochrome-compat
+Base commit: 86d115d1aea78b8b5bc58aea6106502923db0441
+
+### Changes under test
+- [ ] Red/green vertical feature clusters remain eligible.
+- [ ] Three or more bright-neutral vertical candle structures can support a chart band when at least four vertical features are present.
+- [ ] Wide horizontal controls remain excluded by component width/aspect and region-span requirements.
+- [ ] Monochrome fixture must return a chart-region candidate and exactly four candle candidates.
+- [ ] Full mobile test suite and Expo SDK 58 iOS JavaScript export.
+- [ ] Candidate-specific Snack/device checks and real screenshot boundary validation.
+
+### v0.6.5 prior CI result (preserved)
+Workflow: 52007634284. Result: **70 passed / 2 failed**.
+1. scans chromatic regions across the whole frame — expected the superseded processingMode string; scanner output used the new chart-region-first name.
+2. detects four monochrome and colored filled/hollow candlestick geometries — did not propose a chart region because the four-feature fixture contained three neutral candles and only one green component. The initial feature-family gate was too strict for mixed neutral/chromatic candles.
+
+The iOS export was skipped because the test step failed. This run is not recorded as passed.
+
+---
+
 ## TEST-0047 — v0.6.5 chart-region localization and scoped candle scan
 
 Date: 2026-12-27

@@ -1,3 +1,15 @@
+## v0.6.6 — 2026-12-27 — Mixed-color and monochrome chart-band compatibility
+
+Status: separate candidate; not promoted to main.
+
+- Base: v0.6.5 at 86d115d1aea78b8b5bc58aea6106502923db0441.
+- Relaxes only the feature-family gate for a proposed chart band: mixed red/green clusters remain accepted; groups with at least three bright-neutral vertical components are now also accepted; large same-color clusters still require at least eight structures.
+- Retains the minimum count, distinct-X, horizontal-span and vertical-span requirements, plus the width/height filter that excludes broad horizontal controls.
+- Fixes the stale processing-mode expectation in the test suite and makes the monochrome geometry test non-vacuous by requiring four candle candidates.
+- App/package version 0.6.6; iOS build 29. v0.6.5 remains a preserved candidate with its original test result.
+- Full test suite, Expo export, Snack/device retest and real screenshot accuracy remain pending.
+- Adds immutable versions/v0.6.6/ snapshot. v0.6.5, v0.6.4 and main remain unchanged.
+
 ## v0.6.5 — 2026-12-27 — Chart-region localization before candle geometry
 
 Status: separate candidate; not promoted to main.

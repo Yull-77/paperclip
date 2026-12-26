@@ -10,7 +10,7 @@ test("validates raster dimensions, type and exact RGBA length",()=>{
 test("scans chromatic regions across the whole frame",()=>{
  const p=raster(128,96,(x,y)=>x>=96&&x<=116&&y>=7&&y<=24?[238,52,62]:x>=12&&x<=32&&y>=62&&y<=80?[36,210,145]:[14,18,26]);
  const r=scanScreenshotScene({pixels:p,width:128,height:96,sourceWidth:512,sourceHeight:384});
- assert.equal(r.processingMode,"full_frame_multiscale_visual_scan");assert.equal(r.source.sampling.fullFrameSpatialCoverage,true);
+ assert.equal(r.processingMode,"full_frame_then_chart_region_scoped_geometry");assert.equal(r.source.sampling.fullFrameSpatialCoverage,true);
  assert.ok(r.colorComponents.count>=2);assert.ok(r.colorComponents.candidates.some(v=>v.coordinates.normalized.x>.7&&v.coordinates.normalized.y<.3));
  assert.ok(r.colorComponents.candidates.every(v=>v.status==="candidate_only"&&v.confidence===null));
 });
@@ -141,6 +141,8 @@ test("detects four monochrome and colored filled/hollow candlestick geometries a
 });
 test("separates candle body and upper/lower wick coordinates",()=>{
  const r=scanScreenshotScene({pixels:candlestickFixture(),width:220,height:128});
+ assert.equal(r.chartRegionCandidates.status,"candidate_region_found");
+ assert.equal(r.candleCandidates.count,4,"expected the four fixture candles inside the chart-region candidate");
  assert.ok(r.candleCandidates.candidates.every(v=>v.geometry.upperWickSamples>0&&v.geometry.lowerWickSamples>0));
  for(const c of r.candleCandidates.candidates){
   assert.ok(c.coordinates.body.sourcePixels.width>0);
