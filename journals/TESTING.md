@@ -1,3 +1,44 @@
+## TEST-0040 — Controlled line-interference run: diagonal 3 px overlay (D3)
+
+**Date:** 2026-12-26  
+**Variant:** `05_diagonal_3px.png` — cyan diagonal line, 3 px.  
+**Device evidence:** user-provided iPhone screenshots IMG_0514.png–IMG_0517.png.  
+**App:** Binary Intelligence v0.5.6; iOS build 22; Expo SDK 58.
+
+### Observed app output
+- [x] Image loaded: 404 × 419 px; JPEG; 123.1 KB.
+- [x] Pixel analysis completed.
+- [x] Analysis raster and sampling grid: 404 × 419.
+- [x] Contrast P90–P10: 20/255.
+- [x] Edge activity: 3.2%.
+- [x] Mean luminance: 39.68/255.
+- [x] Chart-region candidates: 0.
+- [x] Straight-line candidates: H=0, V=0.
+- [x] Candle-shape candidates: 0.
+- [x] Visual-detail candidates: 1; only the full image region X=0, Y=0, 404 × 419 px remained.
+- [x] Low-resolution review flag remains visible (short side below 480 px).
+
+### Comparison against the baseline and horizontal overlays
+- Contrast: baseline/H1/H3/H4 = 19/19/19/20; D3 = 20.
+- Edge activity: baseline 2.9%; H1 3.1%; H3 3.1%; H4 3.1%; D3 3.2%.
+- Mean luminance: baseline 38.57; H1 38.64; H3 38.78; H4 38.85; D3 39.68.
+- Chart-region candidates: 0 in all five variants.
+- Straight-line candidates: H=0/V=0 in all five variants.
+- Candle-shape candidates: 0 in all five variants.
+- Visual-detail candidates: baseline/H1/H3/H4 = 2; D3 = 1 (full-image region only).
+
+### Assessment
+**D3 executed; suppression effect not established.** The cyan diagonal stroke is visible in the input screenshot, but the application reports no straight-line candidate and zero candle-shape candidates. The baseline also returned zero chart-region and zero candle-shape candidates, so no variant demonstrates preservation of candle candidates. The reduction from two visual-detail regions to one is an unclassified geometry change, not proof that the diagonal line was correctly isolated or removed.
+
+The image remains below the app's 480 px short-side review threshold. These measurements characterize the tested downsampled preview, not recognition accuracy on the original chart.
+
+### Controlled preview test set conclusion
+All five variants (baseline, H1, H3, H4, D3) completed analysis on the iPhone. All five returned zero chart-region and zero candle-shape candidates; all five reported H=0/V=0 straight-line candidates. This set does not validate the v0.5.6 line-interference correction because the baseline has no positive candle detections to preserve. A full-resolution, positive-detection baseline and labelled candle coordinates are required.
+
+**No code changed. No application version or promotion.**
+ 
+---
+
 ## TEST-0039 — Controlled line-interference run: horizontal 4 px overlay (H4)
 
 **Date:** 2026-12-26  
