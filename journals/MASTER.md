@@ -1,3 +1,11 @@
+## v0.5.6 Snack publication status — 2026-12-26
+
+- Exact source set fetched from the candidate branch: six code files; SDK 58 and dependencies identified.
+- Direct SDK save remains blocked by DNS resolution to `api.expo.dev`.
+- The documented inline `files` query was assembled, but its 121,698-character URL exceeds Cloudflare's documented 32 KB URI ceiling; no working draft/persistent Snack URL was created.
+- The first successful v0.3.2 publication is journaled as `Snack.saveAsync({ ignoreUser: true })`; earlier conversational attribution to inline `files` was incorrect.
+- v0.5.6 remains unlaunched in Expo Go and not device-verified; no Runner, no app-code changes and no promotion.
+
 # Binary Intelligence — master journal
 
 Last updated: 2026-12-26
