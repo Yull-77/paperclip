@@ -1,6 +1,6 @@
 {
   "name": "binary-intelligence-mobile",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "private": true,
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
@@ -18,5 +18,5 @@
     "jpeg-js": "0.4.4",
     "base64-js": "1.5.1"
   },
-  "description": "Binary Intelligence v0.5.2 — unconfirmed horizontal and vertical visual-line candidates from local screenshot pixels."
+  "description": "Binary Intelligence v0.5.3 — refined unconfirmed horizontal and vertical line candidates with response-band trimming."
 }

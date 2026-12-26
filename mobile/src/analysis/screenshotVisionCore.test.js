@@ -90,6 +90,7 @@ test("proposes thin horizontal and vertical contrast lines without classifying t
  assert.equal(lines.status,"line_candidates_found");
  assert.ok(lines.horizontalCount>0,"expected horizontal line candidates");
  assert.ok(lines.verticalCount>0,"expected vertical line candidates");
+ assert.ok(lines.lines.some(line=>line.thicknessSamples===2),"expected thin two-sample lines after response-band trimming");
  for(const line of lines.lines){
   assert.ok(["horizontal","vertical"].includes(line.orientation));
   assert.equal(line.classification,"unconfirmed_visual_line_candidate");
@@ -99,6 +100,8 @@ test("proposes thin horizontal and vertical contrast lines without classifying t
   const b=line.coordinates.sourcePixels;
   assert.ok(b.x>=0&&b.y>=0&&b.x+b.width<=1024&&b.y+b.height<=1024);
   assert.ok(line.supportRatio>=0.58&&line.supportRatio<=1);
+  assert.ok(line.thicknessSamples>=1&&line.thicknessSamples<=3);
+  assert.ok(line.responseBandSamples>=line.thicknessSamples);
  }
  assert.equal(r.recognition.gridLines,null);
  assert.equal(r.recognition.candleWicks,null);

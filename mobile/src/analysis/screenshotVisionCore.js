@@ -188,16 +188,21 @@ function buildVisualLineCandidates(grid, chartRegion, sourceWidth, sourceHeight)
     let run = [];
     const flush = () => {
       if (!run.length) return;
-      const thickness = run.length;
-      const supportRatio = run.reduce((sum,item)=>sum+item.supportRatio,0)/thickness;
-      const meanContrast = run.reduce((sum,item)=>sum+item.meanContrast,0)/thickness;
-      const start = run[0].axis, end = run[run.length-1].axis + 1;
-      if (thickness <= 3 && crossLength >= minimumLength) {
+      const responseBandSamples = run.length;
+      const supportRatio = run.reduce((sum,item)=>sum+item.supportRatio,0)/responseBandSamples;
+      const meanContrast = run.reduce((sum,item)=>sum+item.meanContrast,0)/responseBandSamples;
+      // Neighbor-contrast responses can extend one sample beyond a thin line at each edge.
+      // Trim that response band before applying the geometric thickness gate.
+      const trim = responseBandSamples >= 3 ? 1 : 0;
+      const start = run[0].axis + trim, end = run[run.length-1].axis + 1 - trim;
+      const thickness = end - start;
+      if (thickness >= 1 && thickness <= 3 && crossLength >= minimumLength) {
         const bounds = isHorizontal ? mapBounds(x0,start,x1,end) : mapBounds(start,y0,end,y1);
         runs.push({
           orientation,
           coordinates:bounds,
           thicknessSamples:thickness,
+          responseBandSamples,
           supportRatio:Number(supportRatio.toFixed(4)),
           meanContrast:Number(meanContrast.toFixed(2)),
           source:"local_adjacent_pixel_contrast",
