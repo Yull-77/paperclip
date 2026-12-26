@@ -1,3 +1,12 @@
+## 2026-12-26 — v0.5.6 inline Snack `files` URL rejected before handoff
+
+- Re-read Expo Snack URL-parameter documentation. `files` supports URL-encoded JSON with multiple inline `CODE` files and can create an unsaved editor draft; this does not itself create a persistent saved Snack ID.
+- Fetched the six exact v0.5.6 app source files from the candidate branch and assembled the documented URL format with SDK 58 and the exact app dependencies.
+- The resulting URL is 121,698 characters. `snack.expo.dev` is served behind Cloudflare; Cloudflare documents HTTP 414 rejection when a URI exceeds 32 KB. The oversized URL was therefore not sent or presented as a working link.
+- Correction to the earlier conversational explanation: the successful first publication recorded in TEST-0006 (v0.3.2) used `Snack.saveAsync({ ignoreUser: true })`; the journal does not establish that it used an inline `files` query. The inline method is documented by Expo but was not the recorded first publication method.
+- Direct Snack SDK publication remains blocked in this execution environment by DNS resolution failure to `api.expo.dev`. No GitHub Actions Runner was used.
+- No Snack ID or usable v0.5.6 URL was created. No app source, version snapshot, candidate code, or `main` branch changed. Candidate remains unpromoted.
+
 ## 2026-12-26 — v0.5.6 direct Snack publication attempt blocked by network access
 
 - Re-inspected the current v0.5.6 app entry, required module imports, app config and dependency manifest and prepared the exact six-file Snack source set.
