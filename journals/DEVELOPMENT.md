@@ -600,3 +600,13 @@ Verification at implementation:
 - The input triggered the short-side-below-480 px review warning. Full-resolution source remains needed.
 - Recorded in TEST-0036; no code changed.
 
+
+
+## 2026-12-26 — Controlled v0.5.6 H1 result received
+
+- User ran the 1 px magenta horizontal overlay variant on iPhone.
+- Analysis reported 0 chart regions, H=0/V=0 line candidates, 0 candle-shape candidates and 2 visual-detail regions.
+- Against baseline, edge activity moved from 2.9% to 3.1%; mean luminance from 38.57 to 38.64; candidate counts were unchanged.
+- The visible magenta line was not represented as a horizontal-line candidate. Since the baseline already returned no candle candidates, this result does not prove suppression or preservation.
+- Recorded in TEST-0037. H3/H4/D3 and a full-resolution positive baseline remain pending. No code changed.
+
