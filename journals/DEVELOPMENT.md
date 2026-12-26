@@ -644,3 +644,15 @@ Verification at implementation:
 - Recorded in TEST-0040 and summarized in MASTER. Full-resolution 1170 × 1217 source and a positive baseline detection remain required.
 - No application code, version or main branch changed.
 
+
+
+## 2026-12-26 — v0.5.6 full-resolution baseline result
+
+- User ran the source-resolution chart (1170 × 1217) on iPhone. The app created a 984 × 1024 analysis raster and 512 × 512 sampling grid.
+- Metrics: contrast 19/255, edge activity 2.6%, mean luminance 39.13/255.
+- The app reported 2 chart-region candidates, 25 candle-shape candidates, H=0/V=0 line candidates and 3 visual-detail candidates.
+- This provides a positive detection baseline and resolves the zero-candidate limitation of the prior 404 × 419 preview runs.
+- All 25 candle shapes remain unconfirmed. Some displayed full-shape boxes are unusually tall (243–376 px) and may merge multiple colored structures; do not infer correct candle recognition from the count.
+- Prepared a corrected full-resolution v2 overlay archive. Source line widths account for the app's 1170→984 downsampling. Due to a difference in displayed file size between the app-imported JPEG (474.7 KB) and chat-uploaded source (220,218 bytes), re-run the v2 baseline once before overlay tests.
+- See TEST-0041. No app code or version changed.
+
