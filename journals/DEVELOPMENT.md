@@ -610,3 +610,14 @@ Verification at implementation:
 - The visible magenta line was not represented as a horizontal-line candidate. Since the baseline already returned no candle candidates, this result does not prove suppression or preservation.
 - Recorded in TEST-0037. H3/H4/D3 and a full-resolution positive baseline remain pending. No code changed.
 
+
+
+## 2026-12-26 — Controlled v0.5.6 H3 result received
+
+- User ran the 3 px magenta horizontal overlay variant on iPhone.
+- Analysis reported 0 chart regions, H=0/V=0 line candidates, 0 candle-shape candidates and 2 visual-detail regions.
+- Metrics: contrast 19/255; edge activity 3.1%; mean luminance 38.78/255.
+- The second visual-detail region shifted/expanded to X=336,Y=139,68×140 versus X=336,Y=209,68×70 in baseline and H1. This is an unclassified detail region, not confirmed chart/candle evidence.
+- Because all prior variants had zero chart/candle candidates, suppression and candle preservation remain unproven. H4/D3 and a full-resolution positive baseline remain pending.
+- Recorded in TEST-0038. No code changed.
+
