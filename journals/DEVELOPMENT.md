@@ -632,3 +632,15 @@ Verification at implementation:
 - H4 matches the zero chart/candle candidate baseline; suppression and candle preservation remain unproven. D3 and a full-resolution positive baseline remain pending.
 - Recorded in TEST-0039. No code changed.
 
+
+
+
+## 2026-12-26 — Controlled v0.5.6 D3 result and five-run series conclusion
+
+- User ran the 3 px cyan diagonal overlay variant on iPhone.
+- Analysis reported contrast 20/255, edge activity 3.2%, mean luminance 39.68/255, zero chart-region candidates, H=0/V=0 line candidates, zero candle-shape candidates and one visual-detail region (the full image only).
+- All five controlled variants completed, but all five returned zero candle-shape and chart-region candidates. The baseline's zero-detection floor prevents a meaningful conclusion about candle preservation or line suppression.
+- The D3 visual-detail count fell from two to one; this is an unclassified geometry observation, not evidence of correct diagonal-line recognition.
+- Recorded in TEST-0040 and summarized in MASTER. Full-resolution 1170 × 1217 source and a positive baseline detection remain required.
+- No application code, version or main branch changed.
+
