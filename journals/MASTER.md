@@ -1,3 +1,13 @@
+## Super Vision Scanner v0.6.4 — aspect-preserving sampling candidate (2026-12-27)
+
+- Candidate branch: candidate/v0.6.4-aspect-preserving-sampling; baseline: candidate/v0.6.3-independent-ocr-pipeline at b8d81b151aff583f29f21c1d265db7353ab9d4b7.
+- Corrects independent width/height capping in both pixel/geometric scan pipelines. Portrait and landscape frames use one uniform scale factor while fitting the configured maximum side.
+- Regression tests added for 473 × 1024 and 1024 × 473 frames in both scanners.
+- App/package version: 0.6.4; iOS build 27. Test execution, Expo export, Snack and physical iPhone retest remain pending.
+- Immutable snapshot: versions/v0.6.4/. Candidate only; v0.6.3, main and approved working version unchanged.
+
+---
+
 ## Super Vision Scanner v0.6.3 — independent OCR pipeline candidate (2026-12-27)
 
 - Candidate branch: candidate/v0.6.3-independent-ocr-pipeline; baseline: candidate/v0.6.2-on-device-ocr-and-label-mapping at 07424bbe646925e3498baa0eec9edec93c839b6c.

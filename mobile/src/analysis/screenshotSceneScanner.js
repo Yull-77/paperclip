@@ -18,7 +18,8 @@ function colorLabel(r,g,b){
  if(r>=g*1.12&&b>=g*1.12)return 5;if(r>=b*1.12&&g>=b*1.12)return 6;return 7;
 }
 function sample(input,maxSide){
- const w=Math.min(input.width,maxSide),h=Math.min(input.height,maxSide),n=w*h;
+ const scale=Math.min(1,maxSide/Math.max(input.width,input.height));
+ const w=Math.max(1,Math.round(input.width*scale)),h=Math.max(1,Math.round(input.height*scale)),n=w*h;
  const r=new Uint8Array(n),g=new Uint8Array(n),b=new Uint8Array(n),gray=new Uint8Array(n),labels=new Uint8Array(n);
  let sum=0,squares=0,colorCount=0;
  for(let y=0;y<h;y++){const sy=Math.min(input.height-1,Math.floor((y+.5)*input.height/h));
@@ -29,7 +30,7 @@ function sample(input,maxSide){
   }
  }
  const mean=sum/n,sd=Math.sqrt(Math.max(0,squares/n-mean*mean));
- return{gridWidth:w,gridHeight:h,count:n,red:r,green:g,blue:b,gray,colorLabels:labels,mean,standardDeviation:sd,chromaticDensity:colorCount/n};
+ return{gridWidth:w,gridHeight:h,count:n,scale,red:r,green:g,blue:b,gray,colorLabels:labels,mean,standardDeviation:sd,chromaticDensity:colorCount/n};
 }
 function bounds(x0,y0,x1,y1,grid,sw,sh){
  const nx=x0/grid.gridWidth,ny=y0/grid.gridHeight,nr=x1/grid.gridWidth,nb=y1/grid.gridHeight;
@@ -240,8 +241,8 @@ function scanScreenshotScene(input){
  if(grid.count<4096)flags.push("small_analysis_sample");
  return{schemaVersion:"0.3.0",scanner:"Super Vision Scanner",scannerVersion:"0.2.0",processingMode:"full_frame_multiscale_visual_scan",
   source:{analysisWidth:input.width,analysisHeight:input.height,sourceWidth:sw,sourceHeight:sh,
-   sampling:{method:"uniform_full_frame_center_sampling",gridWidth:grid.gridWidth,gridHeight:grid.gridHeight,sampledPixelCount:grid.count,
-    sampledFractionOfAnalysisRaster:+(grid.count/(input.width*input.height)).toFixed(4),fullFrameSpatialCoverage:true}},
+   sampling:{method:"aspect_preserving_uniform_full_frame_center_sampling",gridWidth:grid.gridWidth,gridHeight:grid.gridHeight,sampledPixelCount:grid.count,
+    scale:+grid.scale.toFixed(6),sampledFractionOfAnalysisRaster:+(grid.count/(input.width*input.height)).toFixed(4),fullFrameSpatialCoverage:true}},
   imageQuality:{status:flags.length?"review_flags_present":"visual_measurements_collected",flags,
    metrics:{meanLuminance:+grid.mean.toFixed(2),luminanceStandardDeviation:+grid.standardDeviation.toFixed(2),chromaticPixelDensity:+grid.chromaticDensity.toFixed(4)},
    confidence:null,note:"Измерения по всей площади выборки; это не оценка правильности распознавания объектов."},

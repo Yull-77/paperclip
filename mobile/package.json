@@ -1,6 +1,6 @@
 {
   "name": "binary-intelligence-mobile",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "private": true,
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
@@ -19,5 +19,5 @@
     "base64-js": "1.5.1",
     "expo-ocr-kit": "0.1.4"
   },
-  "description": "Binary Intelligence v0.6.3 — independent visual scan and background on-device OCR."
+  "description": "Binary Intelligence v0.6.4 — aspect-preserving screenshot sampling."
 }

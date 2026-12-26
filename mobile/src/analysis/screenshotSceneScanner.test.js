@@ -32,10 +32,22 @@ test("keeps OCR and semantic recognition unavailable and excludes trade outputs"
 test("is deterministic and distinguishes sample density from full-frame coverage",()=>{
  const p=raster(256,192,x=>x%20<4?[40,210,150]:[22,22,22]),args={pixels:p,width:256,height:192,sourceWidth:1024,sourceHeight:768,maxSampleSide:64};
  const a=scanScreenshotScene(args),b=scanScreenshotScene(args);assert.deepEqual(a,b);
- assert.equal(a.source.sampling.sampledFractionOfAnalysisRaster,.0833);assert.equal(a.source.sampling.fullFrameSpatialCoverage,true);
+ assert.equal(a.source.sampling.gridWidth,64);assert.equal(a.source.sampling.gridHeight,48);
+ assert.equal(a.source.sampling.sampledFractionOfAnalysisRaster,.0625);assert.equal(a.source.sampling.fullFrameSpatialCoverage,true);
+ assert.equal(a.source.sampling.scale,.25);
  assert.equal(a.semanticRecognition.instrument,null);
 });
 
+test("preserves portrait and landscape frame geometry when applying the sample-side limit",()=>{
+ for(const [width,height,maxSampleSide,expectedWidth,expectedHeight] of [[473,1024,128,59,128],[1024,473,128,128,59]]){
+  const r=scanScreenshotScene({pixels:raster(width,height,()=>[42,50,58]),width,height,maxSampleSide});
+  const sampling=r.source.sampling;
+  assert.equal(sampling.gridWidth,expectedWidth);assert.equal(sampling.gridHeight,expectedHeight);
+  assert.equal(sampling.method,"aspect_preserving_uniform_full_frame_center_sampling");
+  assert.equal(sampling.scale,.125);
+  assert.ok(Math.abs((sampling.gridWidth/sampling.gridHeight)/(width/height)-1)<0.01);
+ }
+});
 
 function candlestickFixture(){
  const items=[

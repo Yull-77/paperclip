@@ -1,3 +1,14 @@
+## 2026-12-27 — v0.6.4 aspect-preserving sampling correction
+
+- Baseline: candidate/v0.6.3-independent-ocr-pipeline at b8d81b151aff583f29f21c1d265db7353ab9d4b7.
+- Fixed both Screenshot Vision and Super Vision Scanner sampling grids. Previously width and height were capped independently, so a 473 × 1024 portrait analysis raster became 473 × 512 and was geometrically compressed.
+- New scale is min(1, maxSide / max(width, height)); both sampled dimensions are derived from that same scale and bounded to at least one pixel.
+- For 473 × 1024 at maxSide 512 the grid is 237 × 512; the corresponding landscape case is 512 × 237. Source-coordinate mapping remains normalized to the original frame.
+- Added regression coverage for portrait and landscape sampling in both scanners. Updated app version to 0.6.4 and iOS build to 27.
+- Full repository Node test suite, Expo export, Snack and physical-device retest have not yet run. Candidate is not promoted.
+
+---
+
 ## 2026-12-27 — v0.6.3 independent visual scan and background OCR
 
 - Baseline: candidate/v0.6.2-on-device-ocr-and-label-mapping at 07424bbe646925e3498baa0eec9edec93c839b6c.

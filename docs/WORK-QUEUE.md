@@ -24,6 +24,8 @@ Prioritization: blockers first, then prerequisites, then dependent capabilities.
 | W-017 | P1 | Validate v0.5.6 candle-shape candidates under horizontal/diagonal indicator overlays and on real labelled chart/non-chart screenshots | Implemented; focused synthetic smoke passed; repository tests, Snack, device checks and precision/recall measurement pending | W-016 |
 | W-012 | P0 | Re-run v0.5.0/v0.5.1 automated validation when GitHub assigns a runner | BLOCKED — jobs failed before runner assignment; no code commands executed | GitHub Actions runner availability |
 
+| W-020 | P1 | Correct aspect-ratio distortion in Screenshot Vision and Super Vision sampling grids | Implemented in v0.6.4 candidate; regression tests added but execution and device validation pending | W-004 |
+
 ## Queue rules
 
 - A P0 blocker is handled before feature expansion.

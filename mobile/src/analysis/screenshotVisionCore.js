@@ -17,8 +17,9 @@ function percentile(histogram, total, p) {
   return 255;
 }
 function makeGrid(pixels, width, height, maxSide) {
-  const gridWidth = Math.min(width, maxSide);
-  const gridHeight = Math.min(height, maxSide);
+  const samplingScale = Math.min(1, maxSide / Math.max(width, height));
+  const gridWidth = Math.max(1, Math.round(width * samplingScale));
+  const gridHeight = Math.max(1, Math.round(height * samplingScale));
   const values = new Uint8Array(gridWidth * gridHeight);
   const red = new Uint8Array(gridWidth * gridHeight);
   const green = new Uint8Array(gridWidth * gridHeight);
@@ -50,7 +51,7 @@ function makeGrid(pixels, width, height, maxSide) {
     if (x + 1 < gridWidth) { comparisons++; if (Math.abs(v - values[y * gridWidth + x + 1]) >= EDGE_THRESHOLD) edges++; }
     if (y + 1 < gridHeight) { comparisons++; if (Math.abs(v - values[(y + 1) * gridWidth + x]) >= EDGE_THRESHOLD) edges++; }
   }
-  return { values, red, green, blue, gridWidth, gridHeight, count, mean, sd, p10, p90, contrast: p90 - p10, edgeDensity: comparisons ? edges / comparisons : 0 };
+  return { values, red, green, blue, gridWidth, gridHeight, count, mean, sd, p10, p90, contrast: p90 - p10, edgeDensity: comparisons ? edges / comparisons : 0, samplingScale };
 }
 function tileActivity(grid) {
   const columns = Math.min(TILE_COLUMNS, grid.gridWidth);
@@ -385,7 +386,7 @@ function analyzeScreenshotRaster(input) {
       analysisHeight:input.height,
       sourceWidth,
       sourceHeight,
-      sampling:{method:"uniform_center_sample",gridWidth:grid.gridWidth,gridHeight:grid.gridHeight,sampledPixelCount:grid.count},
+      sampling:{method:"aspect_preserving_uniform_center_sample",gridWidth:grid.gridWidth,gridHeight:grid.gridHeight,sampledPixelCount:grid.count,scale:Number(grid.samplingScale.toFixed(6))},
     },
     imageQuality:{
       status:flags.length ? "manual_review_recommended" : "pixel_metrics_collected",

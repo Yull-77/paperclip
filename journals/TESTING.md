@@ -1,3 +1,23 @@
+## TEST-0046 — v0.6.4 aspect-preserving sampling regression
+
+Date: 2026-12-27
+Branch: candidate/v0.6.4-aspect-preserving-sampling
+Baseline commit: b8d81b151aff583f29f21c1d265db7353ab9d4b7
+
+### Added automated coverage
+- [ ] Execute Screenshot Vision portrait/landscape sampling test: 473 × 1024 → 237 × 512 and 1024 × 473 → 512 × 237 at maxSide 512.
+- [ ] Execute Super Vision Scanner portrait/landscape sampling test: 473 × 1024 → 59 × 128 and 1024 × 473 → 128 × 59 at maxSide 128.
+- [ ] Execute full mobile test suite.
+- [ ] Execute Expo SDK 58 bundling/export.
+- [ ] Open exact v0.6.4 Snack in Expo Go and repeat the screenshot scan.
+- [ ] Compare chart/candle candidate locations against a manually labelled source screenshot; record false positives and missed candles.
+- [ ] Verify native OCR separately in a development build (Expo Go does not contain the native OCR module).
+
+### Verification status
+Code and regression tests have been added. These tests have **not yet been executed** in this commit. No claim is made that chart-region or candle recognition has been solved. Physical iPhone verification and accuracy remain pending.
+
+---
+
 ## TEST-0045 — v0.6.3 independent visual scan and asynchronous OCR task
 
 Date: 2026-12-27

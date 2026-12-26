@@ -119,12 +119,18 @@ test("does not propose a full-frame textured image as a chart region",()=>{
  assert.equal(r.tradeSignals.status,"disabled");
 });
 
-test("uses a 512-side default sampling grid for tall analysis images",()=>{
- const pixels=raster(473,1024,()=>[100,110,120]);
- const r=analyzeScreenshotRaster({pixels,width:473,height:1024});
- assert.equal(r.source.sampling.gridWidth,473);
- assert.equal(r.source.sampling.gridHeight,512);
- assert.equal(r.source.sampling.sampledPixelCount,473*512);
+test("preserves aspect ratio when fitting tall and wide images inside the 512-side grid",()=>{
+ for(const [width,height,expectedWidth,expectedHeight] of [[473,1024,237,512],[1024,473,512,237]]){
+  const pixels=raster(width,height,()=>[100,110,120]);
+  const r=analyzeScreenshotRaster({pixels,width,height});
+  const sampling=r.source.sampling;
+  assert.equal(sampling.gridWidth,expectedWidth);
+  assert.equal(sampling.gridHeight,expectedHeight);
+  assert.equal(sampling.method,"aspect_preserving_uniform_center_sample");
+  assert.equal(sampling.scale,0.5);
+  assert.ok(Math.abs((sampling.gridWidth/sampling.gridHeight)/(width/height)-1)<0.005);
+  assert.equal(sampling.sampledPixelCount,expectedWidth*expectedHeight);
+ }
 });
 test("caps the analysis sampling grid",()=>{
  const r=analyzeScreenshotRaster({pixels:raster(540,360,()=>[100,110,120]),width:540,height:360,maxSampleSide:9999});

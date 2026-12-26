@@ -99,3 +99,10 @@ Date: 2026-12-27
 Status: Adopted for v0.6.3 candidate; UI/device verification pending
 
 The pixel/geometric visual map must not wait for OCR. A slow, failed or unavailable text-recognition backend must not suppress visual observations already computed. OCR has its own busy/result/error state. Each screenshot analysis has a request identity so late results from an earlier image cannot overwrite the current one. No trade interpretation is added to the scanner.
+
+## DEC-0014 — Preserve source-image aspect ratio in all sampling grids
+
+Date: 2026-12-27
+Status: Adopted for v0.6.4 candidate; automated/device checks pending
+
+Every screenshot-analysis grid must be derived from a single uniform scale factor based on the longest input side. Width and height must not be independently capped, because that alters candle proportions and distances. Source-coordinate mapping remains relative to the original raster. The maximum side remains a performance bound, not a semantic-resolution guarantee. This correction does not itself establish chart or candle recognition.

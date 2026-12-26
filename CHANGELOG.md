@@ -1,3 +1,16 @@
+## v0.6.4 — 2026-12-27 — Aspect-preserving screenshot sampling
+
+Status: separate candidate; not promoted to main.
+
+- Base: v0.6.3 at b8d81b151aff583f29f21c1d265db7353ab9d4b7.
+- Fixes sampling distortion in both Screenshot Vision and Super Vision Scanner. The previous implementation independently capped width and height, compressing tall images vertically.
+- Both scanners now fit the complete image inside the configured maximum side using one uniform scale factor and center-sample the resulting aspect-preserving grid.
+- A 473 × 1024 analysis image now samples as 237 × 512 (scale 0.5), rather than the distorted 473 × 512 grid. A 1024 × 473 image samples as 512 × 237.
+- Sampling reports expose the applied scale and identify the aspect-preserving method.
+- Adds portrait/landscape regression tests to both scanner suites and updates the app/package version to 0.6.4 (iOS build 27).
+- This corrects pixel geometry only. It does not yet confirm chart boundaries, candle identities, price/time scales, OCR or trading signals. Real-chart precision/recall and physical-device performance remain unverified.
+- Adds immutable versions/v0.6.4/ snapshot. v0.6.3 and main remain unchanged.
+
 ## v0.6.3 — 2026-12-27 — Independent visual scan and background OCR
 
 Status: separate candidate; not promoted to main.
