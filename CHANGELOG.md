@@ -1,3 +1,15 @@
+## v0.5.1 — 2026-12-26 — Version metadata synchronization correction
+
+Status: separate candidate; not promoted to `main`.
+
+- Base: v0.5.0 commit 690870df42ef810c357e0e00c6f367d1ddf9b01c.
+- Corrects the visible header version badge and footer from v0.4.9 to v0.5.1.
+- Synchronizes app/package version metadata to 0.5.1 and increments iOS build number to 17.
+- Adds a regression test asserting package/Expo version equality and both visible version labels.
+- Does not alter screenshot decoding, region geometry, persistence, engine boundaries or signal behavior.
+- v0.5.0 remains preserved unchanged; immutable snapshot: `versions/v0.5.1/`.
+- Automated tests, Expo iOS export, Snack publication and physical-device checks: pending.
+
 ## v0.5.0 — 2026-12-26 — Stage 3.2 chart-region geometry candidates
 
 - Base: v0.4.9 commit c631b4d27fe33fa66d76cc3f7fafb681b2473d6b; candidate branch only.

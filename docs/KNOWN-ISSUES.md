@@ -128,3 +128,13 @@ Mitigation in v0.4.9 replaces Skia with pure-JS JPEG decode. Automated and devic
 ## KI-002 — Chart-region geometry is candidate-only (v0.5.0)
 
 The pixel-detail geometry heuristic proposes large textured regions but has not been evaluated on a labelled set of real chart and non-chart screenshots. It must not be presented as confirmed chart recognition or used as engine input. Candidate ranking scores are not calibrated probabilities or confidence values. Physical iPhone and labelled-sample validation remain required.
+
+
+## KI-0010 — GitHub Actions runner allocation unavailable during v0.5.0 validation
+
+**Status:** Open / external CI infrastructure blocker  
+**Affected candidate:** v0.5.0 chart-region geometry proposals.
+
+Both mobile validation and Snack publication runs (51898075594 and 51898075651) completed as failures before a runner was assigned. GitHub's job records show `runner_id=0`, an empty `steps` array, and no downloadable job logs. Re-running the failed jobs produced the same result. No dependency installation, unit test, Expo export or Snack publication command ran.
+
+This evidence does not establish a source-code failure or success. Re-run the exact automated checks when a runner is available and record the actual step results. v0.5.1 includes a version synchronization regression test, but its CI remains pending until a runner executes it.

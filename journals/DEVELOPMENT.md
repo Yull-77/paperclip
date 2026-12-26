@@ -319,6 +319,23 @@ The v0.3.2 source snapshot and v0.3.0 persistent-storage candidate remain intact
 
 Append-only chronological record. New entries go at the top. If a past entry needs correction, add a dated correction; do not silently erase history.
 
+## 2026-12-26 — v0.5.1 version metadata synchronization correction
+
+**Branch:** `candidate/v0.5.1-version-sync-fix`  
+**Baseline:** `candidate/v0.5.0-chart-region-candidates` at 690870df42ef810c357e0e00c6f367d1ddf9b01c.
+
+Changes:
+- Updated the visible header version badge and footer from v0.4.9 to v0.5.1.
+- Synchronized package/app version metadata to 0.5.1 and incremented iOS build number to 17.
+- Added a Node.js regression test for package/Expo metadata and the two visible labels.
+- Updated mobile documentation, root README, changelog, master journal and immutable v0.5.1 snapshot.
+- Copied the exact source journal 5100 into this candidate branch for direct traceability.
+- No Screenshot Vision algorithm, storage behavior, analytical engine or signal logic changed.
+- v0.5.0 remains preserved; no promotion to main.
+
+Verification status at commit creation: automated tests, Expo export, Snack publication and physical-device checks pending. v0.5.0 CI attempts and reruns had `runner_id=0` and no steps; the commands did not run.
+
+
 ## 2026-12-25 — v0.3.2 Expo Go preview status fix
 
 **Branch:** `candidate/v0.3.2-expo-go-preview-fix`  

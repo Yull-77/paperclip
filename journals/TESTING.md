@@ -364,6 +364,21 @@ The IPA is intentionally unsigned in CI. No Apple credentials are stored in GitH
 
 Append-only test evidence. Include exact command, branch/commit, platform, environment, result, and limitations.
 
+## TEST-0021 — v0.5.1 version synchronization and CI state
+
+Branch: `candidate/v0.5.1-version-sync-fix`; base commit: `690870df42ef810c357e0e00c6f367d1ddf9b01c`.
+
+- [ ] Version synchronization regression test.
+- [ ] Full mobile unit suite.
+- [ ] Expo iOS export.
+- [ ] Snack dependency resolution/publication.
+- [ ] Physical iPhone launch and v0.5.1 label inspection.
+- [ ] Screenshot intake and Stage 2 persistence regression.
+- [ ] Local Screenshot Vision decode and geometry-candidate review.
+
+v0.5.0 CI evidence: mobile run 51898075594 (jobs 160454822304 / 160467919059) and Snack run 51898075651 (jobs 160454822361 / 160467926254). First attempts and reruns ended with `runner_id=0`, no runner name and empty steps. No npm install, unit test, Expo export or Snack preflight executed. This is a runner allocation blocker, not a failed test result.
+
+
 ## TEST-0006 — v0.3.2 automated validation and Snack publication
 
 **Date:** 2026-12-25  

@@ -8,7 +8,7 @@ Prioritization: blockers first, then prerequisites, then dependent capabilities.
 | W-001 | P0 | Resolve Snack/runtime module-resolution blocker without removing persistence | COMPLETE — v0.4.7 launches on physical iPhone without FileSystem; persistence preserved with AsyncStorage | v0.4.6 |
 | W-002 | P0 | Verify screenshot save, full restart restore, replace, and delete on physical iPhone | COMPLETE — all lifecycle tests passed on iPhone, including clear and confirmed absence after restart; 4.86 MB JPEG smoke test passed | W-001 |
 | W-003 | P1 | Inspect source and define the next app-code version scope | Completed for v0.4.0 scope | W-002 |
-| W-004 | P1 | Research screenshot recognition feasibility and define observation schema | IN PROGRESS — v0.5.0 adds unconfirmed chart-region geometry proposals; no labelled-set or device validation yet | W-002 |
+| W-004 | P1 | Research screenshot recognition feasibility and define observation schema | IN PROGRESS — v0.5.0 geometry proposals carried into v0.5.1; labelled-set and device validation still pending | W-002 |
 | W-005 | P1 | Catalogue required data inputs for each existing analytical engine | Not started | Source project access |
 | W-006 | P1 | Define market-data gap analysis and approved provider requirements | Not started | W-005 |
 | W-007 | P2 | Integrate Binary Indicator Lab through a separate adapter | Not started | W-005, W-006 |
@@ -16,6 +16,7 @@ Prioritization: blockers first, then prerequisites, then dependent capabilities.
 | W-009 | P3 | Specify and test shared decision layer | Not started | W-007, W-008 |
 | W-010 | P3 | Implement local analysis journal and diagnostics | Not started | W-004, W-007, W-008 |
 | W-011 | P4 | Complete release readiness and request user approval | Not started | W-001–W-010 |
+| W-012 | P0 | Re-run v0.5.0/v0.5.1 automated validation when GitHub assigns a runner | BLOCKED — jobs failed before runner assignment; no code commands executed | GitHub Actions runner availability |
 
 ## Queue rules
 

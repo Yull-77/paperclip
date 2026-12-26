@@ -37,3 +37,5 @@ Never edit a historical snapshot in place and never delete one. A correction or 
 - Base: v0.4.9 at c631b4d27fe33fa66d76cc3f7fafb681b2473d6b
 - Candidate-only geometry proposals; never treated as confirmed chart region or trade input.
 - Immutable source snapshot: `versions/v0.5.0/`
+
+- `versions/v0.5.1/` — corrects v0.5.0's stale visible version badge/footer, synchronizes Expo/package metadata to 0.5.1 (iOS build 17), and adds a version-parity regression test; automated/device checks pending.
