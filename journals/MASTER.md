@@ -1,3 +1,12 @@
+## Controlled test — baseline result received (2026-12-26)
+
+- Baseline preview crop (404 × 419): analysis completed; contrast 19/255, edge activity 2.9%, mean luminance 38.57/255.
+- Baseline returned 0 chart-region candidates and 0 candle-shape candidates, despite visible candle bars in the chart image; H=0/V=0. Two visual-detail regions were reported.
+- Since the baseline produces no candle candidates, candidate-retention comparison on the reduced image has a floor-effect limitation. Overlay runs remain useful for exploratory comparison only.
+- The input triggered the low-resolution flag (short side <480 px). Full-resolution 1170 × 1217 source remains required for meaningful validation. See TEST-0036.
+
+---
+
 ## Controlled v0.5.6 line-interference test preparation — 2026-12-26
 
 - Prepared one baseline and four overlay variants from the only currently available chart preview crop (404 × 419); the full original chart image 1170 × 1217 is not available in the uploaded files.
