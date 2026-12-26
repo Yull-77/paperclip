@@ -1,6 +1,6 @@
 # Work queue
 
-Last updated: 2026-12-26  
+Last updated: 2026-12-27  
 Prioritization: blockers first, then prerequisites, then dependent capabilities.
 
 | ID | Priority | Work item | Status | Depends on |
@@ -31,3 +31,5 @@ Prioritization: blockers first, then prerequisites, then dependent capabilities.
 - Each item must have acceptance criteria and a test record.
 - Reprioritization must be recorded in `journals/DECISIONS.md`.
 - Never reduce feature scope silently to make a test pass.
+
+| W-018 | P1 | Validate v0.6.2 local native OCR and candidate label mapping against real chart screenshots | Implemented in candidate; repository tests, Expo prebuild/native iOS build, development-build OCR runtime and labelled-set accuracy pending | W-004 |

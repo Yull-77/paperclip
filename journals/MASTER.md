@@ -1,3 +1,15 @@
+## Super Vision Scanner v0.6.2 — native OCR candidate status (2026-12-27)
+
+- Candidate branch: candidate/v0.6.2-on-device-ocr-and-label-mapping; baseline: candidate/v0.6.1-candlestick-geometry-recognition at 0bb3bb8c3314b165f30c2b4608b9c0df3b532f18.
+- Adds optional local OCR through expo-ocr-kit 0.1.4: Apple Vision on iOS, Google ML Kit on Android.
+- Text results carry source-image pixel bounds, normalized coordinates, provenance and unverified status.
+- Numeric edge labels, bottom time/date strings, timeframe patterns, symbol-like text and indicator labels are candidate classifications only.
+- Native OCR is not available in Expo Go. The app explicitly reports this and preserves the existing pixel/geometric scan; development-build OCR verification remains pending.
+- Automated tests, Expo export/prebuild, native iPhone build, real screenshot accuracy and device verification remain pending.
+- Immutable snapshot: versions/v0.6.2/. Candidate only; main and approved working version unchanged.
+
+---
+
 ## Super Vision Scanner v0.6.1 — candle geometry candidate status (2026-12-27)
 
 - Candidate branch: candidate/v0.6.1-candlestick-geometry-recognition; baseline: candidate/v0.6.0-super-vision-scanner-foundation at 99fa960f080d5b0d278e6d007c380c46876c4da8.

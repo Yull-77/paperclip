@@ -83,3 +83,11 @@ Expo Go does not replace unit/integration tests, static checks, dependency valid
 
 A Snack save or preview alone is not physical-device verification. Use the `Device verified` status only after the stated flow has been exercised on a physical iPhone and the result recorded. Existing privacy rules for shareable Snack projects continue to apply.
 
+
+
+## DEC-0012 — Keep screenshot OCR on-device behind an optional native adapter
+
+Date: 2026-12-27  
+Status: Adopted for v0.6.2 candidate; runtime verification pending
+
+Use a local native OCR engine rather than sending screenshots to a remote OCR service. The v0.6.2 candidate uses expo-ocr-kit 0.1.4 (Apple Vision on iOS; Google ML Kit on Android) behind an isolated adapter. OCR blocks retain source-image coordinates and provenance. Text, scale labels, instrument/timeframe names and indicator names remain unverified candidates until separately validated. Because the module is not supported by Expo Go, the app must explicitly fall back to the existing pixel/geometric scan there; actual OCR requires a development build. Do not remove native OCR merely to make a Snack preview appear complete.

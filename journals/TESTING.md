@@ -1,3 +1,33 @@
+## TEST-0044 — v0.6.2 native OCR adapter and candidate text mapping
+
+Date: 2026-12-27
+Branch: candidate/v0.6.2-on-device-ocr-and-label-mapping
+Base commit: 0bb3bb8c3314b165f30c2b4608b9c0df3b532f18
+
+### Added checks (execution pending)
+- [ ] Price-edge numeric OCR candidate.
+- [ ] Bottom time/date OCR candidate.
+- [ ] Timeframe-label candidate.
+- [ ] Indicator-label candidate.
+- [ ] Symbol-like/instrument-label candidate.
+- [ ] Source-pixel to normalized coordinate mapping.
+- [ ] Clipping of out-of-image OCR bounds.
+- [ ] Empty OCR result and explicit Expo Go native-module-unavailable status.
+- [ ] Full repository npm test.
+- [ ] Expo prebuild and iOS JavaScript/native dependency validation.
+- [ ] Native iOS development build and on-device Apple Vision OCR.
+- [ ] Expo Go fallback: pixel/geometric scan runs and OCR is explicitly unavailable.
+- [ ] Physical iPhone runtime, latency and memory.
+- [ ] Manually labelled real-chart text sample; OCR precision/recall and category classification accuracy.
+
+### Known verification limits
+- No test command was executed as part of this commit preparation; test assertions are added but not yet passed.
+- Upstream expo-ocr-kit documentation explicitly excludes Expo Go and requires a development build. Actual app build compatibility with repository SDK 58 remains to be verified.
+- The selected API returns text and bounding boxes but no confidence score. The adapter deliberately sets confidence=null.
+- No accuracy claim is made for screenshot text, price/time axes, instrument, timeframe or indicator labels.
+
+---
+
 ## TEST-0043 — v0.6.1 full-frame candle body and wick geometry
 
 Date: 2026-12-27

@@ -1,3 +1,17 @@
+## 2026-12-27 — v0.6.2 native OCR and text-label mapping
+
+- Baseline: candidate/v0.6.1-candlestick-geometry-recognition at 0bb3bb8c3314b165f30c2b4608b9c0df3b532f18.
+- Added isolated OCR report and runtime adapters; the existing Super Vision pixel scanner remains independent and full-frame.
+- Pinned expo-ocr-kit 0.1.4. Its iOS implementation uses Apple Vision; Android uses Google ML Kit. Both return local image-space text boxes.
+- OCR stays on-device. No screenshot is sent to a remote endpoint.
+- Added candidate token mapping for price-edge numbers, bottom time/date labels, timeframe-like strings, symbol-like text and common indicator labels.
+- Provider confidence is not exposed by this package API; confidence stays null. No text role is treated as confirmed.
+- Expo Go cannot load this native module. The adapter reports native_module_unavailable while pixel/geometric processing remains available. Actual OCR requires a development build.
+- Updated app version 0.6.2 and iOS build 25; added OCR report tests and immutable v0.6.2 snapshot.
+- Repository tests, Expo prebuild/export, native build, OCR runtime and physical iPhone checks are pending. No promotion.
+
+---
+
 ## 2026-12-27 — v0.6.1 full-frame candle geometry candidates
 
 - Baseline: candidate/v0.6.0-super-vision-scanner-foundation @ 99fa960f080d5b0d278e6d007c380c46876c4da8.

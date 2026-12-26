@@ -48,3 +48,5 @@ Never edit a historical snapshot in place and never delete one. A correction or 
 
 - `versions/v0.5.5/` — adds candidate-only RGB candle-shape geometry proposals; direction remains unknown and all automated/device/labelled-set validation is pending.
 - `versions/v0.5.6/` — corrects false negatives from long horizontal and thin diagonal colored overlays during candle-shape candidate detection; validation pending.
+
+- versions/v0.6.2/ — local native OCR through expo-ocr-kit 0.1.4; text blocks and candidate mappings for axes, instrument, timeframe and indicator labels; Expo Go fallback explicit; native/device validation pending.
