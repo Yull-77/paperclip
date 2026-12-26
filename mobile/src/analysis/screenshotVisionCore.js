@@ -129,6 +129,108 @@ function buildChartRegionCandidates(components, grid, sourceWidth, sourceHeight)
     note:"Геометрический кандидат; не подтверждён как область графика."
   }));
 }
+function buildVisualLineCandidates(grid, chartRegion, sourceWidth, sourceHeight) {
+  if (!chartRegion || !chartRegion.coordinates || !chartRegion.coordinates.normalized) {
+    return { status:"unavailable_no_chart_region_candidate", horizontalCount:0, verticalCount:0, lines:[], note:"Нет области-кандидата; поиск линий не выполнялся." };
+  }
+  const box = chartRegion.coordinates.normalized;
+  const x0 = Math.max(0, Math.min(grid.gridWidth - 1, Math.floor(box.x * grid.gridWidth)));
+  const y0 = Math.max(0, Math.min(grid.gridHeight - 1, Math.floor(box.y * grid.gridHeight)));
+  const x1 = Math.max(x0 + 1, Math.min(grid.gridWidth, Math.ceil((box.x + box.width) * grid.gridWidth)));
+  const y1 = Math.max(y0 + 1, Math.min(grid.gridHeight, Math.ceil((box.y + box.height) * grid.gridHeight)));
+  const regionWidth = x1 - x0;
+  const regionHeight = y1 - y0;
+  if (regionWidth < 12 || regionHeight < 12) {
+    return { status:"no_line_candidates", horizontalCount:0, verticalCount:0, lines:[], note:"Область слишком мала для поиска протяжённых линейных фрагментов." };
+  }
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const mapBounds = (left, top, right, bottom) => {
+    const nx = left / grid.gridWidth, ny = top / grid.gridHeight;
+    const nr = right / grid.gridWidth, nb = bottom / grid.gridHeight;
+    const sx = clamp(Math.floor(nx * sourceWidth), 0, sourceWidth - 1);
+    const sy = clamp(Math.floor(ny * sourceHeight), 0, sourceHeight - 1);
+    const sr = clamp(Math.ceil(nr * sourceWidth), sx + 1, sourceWidth);
+    const sb = clamp(Math.ceil(nb * sourceHeight), sy + 1, sourceHeight);
+    return {
+      normalized:{x:nx,y:ny,width:(right-left)/grid.gridWidth,height:(bottom-top)/grid.gridHeight},
+      sourcePixels:{x:sx,y:sy,width:sr-sx,height:sb-sy}
+    };
+  };
+
+  const collect = (orientation) => {
+    const isHorizontal = orientation === "horizontal";
+    const axisStart = isHorizontal ? y0 + 1 : x0 + 1;
+    const axisEnd = isHorizontal ? y1 - 1 : x1 - 1;
+    const crossStart = isHorizontal ? x0 + 1 : y0 + 1;
+    const crossEnd = isHorizontal ? x1 - 1 : y1 - 1;
+    const crossLength = crossEnd - crossStart;
+    const axisLength = axisEnd - axisStart;
+    const minimumLength = Math.max(8, Math.floor(crossLength * (isHorizontal ? 0.32 : 0.16)));
+    const active = [];
+
+    for (let axis = axisStart; axis < axisEnd; axis += 1) {
+      let supported = 0, contrastSum = 0, samples = 0;
+      for (let cross = crossStart; cross < crossEnd; cross += 1) {
+        const center = isHorizontal ? grid.values[axis * grid.gridWidth + cross] : grid.values[cross * grid.gridWidth + axis];
+        const before = isHorizontal ? grid.values[(axis - 1) * grid.gridWidth + cross] : grid.values[cross * grid.gridWidth + axis - 1];
+        const after = isHorizontal ? grid.values[(axis + 1) * grid.gridWidth + cross] : grid.values[cross * grid.gridWidth + axis + 1];
+        const contrast = Math.abs(center - ((before + after) / 2));
+        samples += 1;
+        if (contrast >= EDGE_THRESHOLD) { supported += 1; contrastSum += contrast; }
+      }
+      const supportRatio = samples ? supported / samples : 0;
+      const meanContrast = supported ? contrastSum / supported : 0;
+      active.push({axis, active:supportRatio >= 0.58 && meanContrast >= EDGE_THRESHOLD, supportRatio, meanContrast});
+    }
+
+    const runs = [];
+    let run = [];
+    const flush = () => {
+      if (!run.length) return;
+      const thickness = run.length;
+      const supportRatio = run.reduce((sum,item)=>sum+item.supportRatio,0)/thickness;
+      const meanContrast = run.reduce((sum,item)=>sum+item.meanContrast,0)/thickness;
+      const start = run[0].axis, end = run[run.length-1].axis + 1;
+      if (thickness <= 3 && crossLength >= minimumLength) {
+        const bounds = isHorizontal ? mapBounds(x0,start,x1,end) : mapBounds(start,y0,end,y1);
+        runs.push({
+          orientation,
+          coordinates:bounds,
+          thicknessSamples:thickness,
+          supportRatio:Number(supportRatio.toFixed(4)),
+          meanContrast:Number(meanContrast.toFixed(2)),
+          source:"local_adjacent_pixel_contrast",
+          classification:"unconfirmed_visual_line_candidate",
+          status:"candidate_only",
+          confidence:null,
+          note:"Контрастный линейный фрагмент; не подтверждён как сетка, ось или тень свечи."
+        });
+      }
+      run = [];
+    };
+    for (const item of active) {
+      if (item.active) run.push(item);
+      else flush();
+    }
+    flush();
+    return runs.sort((a,b)=>(b.supportRatio-a.supportRatio)||(b.meanContrast-a.meanContrast)).slice(0,8);
+  };
+
+  const horizontal = collect("horizontal");
+  const vertical = collect("vertical");
+  const lines = [...horizontal,...vertical].map((line,index)=>({
+    id:"visual-line-candidate-"+(index+1),
+    ...line
+  }));
+  return {
+    status:lines.length ? "line_candidates_found" : "no_line_candidates",
+    horizontalCount:horizontal.length,
+    verticalCount:vertical.length,
+    lines,
+    note:"Найдены только геометрические контрастные фрагменты. Они не классифицированы как линии сетки, оси или свечные тени."
+  };
+}
 function metric(value, unit) {
   return { value, unit, coordinates: null, confidence: null, source: "decoded_rgba_pixels", status: "measured" };
 }
@@ -140,6 +242,7 @@ function analyzeScreenshotRaster(input) {
   const grid = makeGrid(input.pixels,input.width,input.height,maxSide);
   const components = componentsOfActiveTiles(tileActivity(grid));
   const chartRegions = buildChartRegionCandidates(components,grid,sourceWidth,sourceHeight);
+  const lineCandidates = buildVisualLineCandidates(grid,chartRegions[0],sourceWidth,sourceHeight);
   const regions = components.slice(0,5).map((c,i) => {
     const normalized = {x:c.x0/grid.gridWidth,y:c.y0/grid.gridHeight,width:c.width/grid.gridWidth,height:c.height/grid.gridHeight};
     return {
@@ -200,6 +303,7 @@ function analyzeScreenshotRaster(input) {
       classification:"unconfirmed",regions:chartRegions,
       note:"Геометрический поиск крупных областей детализации. Ни одна область не подтверждена как график.",
     },
+    lineCandidates,
     recognition:{
       status:"not_implemented",chartRegion:"not_confirmed",candles:null,candleBodies:null,candleWicks:null,
       priceScale:null,timeScale:null,gridLines:null,labels:null,visibleIndicators:null,

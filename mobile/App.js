@@ -175,7 +175,7 @@ export default function App() {
             </Text>
           </View>
           <View style={styles.versionBadge}>
-            <Text style={styles.versionText}>v0.5.1</Text>
+            <Text style={styles.versionText}>v0.5.2</Text>
           </View>
         </View>
 
@@ -316,6 +316,22 @@ export default function App() {
                   <Text style={styles.visionDisclaimer}>Геометрический кандидат не найден. Это не доказывает, что графика на изображении нет.</Text>
                 )}
                 <Text style={styles.visionDisclaimer}>Кандидаты построены по геометрии пиксельной детализации. Ни один участок не подтверждён как график.</Text>
+                <Text style={styles.visionSubheading}>Кандидаты прямых линий: H {visionAnalysis.lineCandidates.horizontalCount} · V {visionAnalysis.lineCandidates.verticalCount}</Text>
+                {visionAnalysis.lineCandidates.lines.slice(0,4).map(line => (
+                  <View key={line.id} style={styles.visionRegion}>
+                    <Text style={styles.visionRegionTitle}>{line.orientation === "horizontal" ? "ГОРИЗОНТАЛЬНЫЙ" : "ВЕРТИКАЛЬНЫЙ"} · НЕ ПОДТВЕРЖДЕНО</Text>
+                    <Text style={styles.visionRegionText}>
+                      X {line.coordinates.sourcePixels.x}, Y {line.coordinates.sourcePixels.y}
+                      {" · "} {line.coordinates.sourcePixels.width} × {line.coordinates.sourcePixels.height} px
+                    </Text>
+                    <Text style={styles.visionRegionText}>
+                      Поддержка {Math.round(line.supportRatio * 100)}% · контраст {line.meanContrast}
+                    </Text>
+                  </View>
+                ))}
+                <Text style={styles.visionDisclaimer}>
+                  Это контрастные геометрические фрагменты, а не подтверждённые линии сетки, оси или тени свечей.
+                </Text>
                 <Text style={styles.visionSubheading}>Кандидаты областей детализации: {visionAnalysis.regionCandidates.regions.length}</Text>
                 {visionAnalysis.regionCandidates.regions.slice(0,3).map(region => (
                   <View key={region.id} style={styles.visionRegion}>
@@ -390,7 +406,7 @@ export default function App() {
         </View>
 
         <Text style={styles.footer}>
-          Binary Intelligence · v0.5.1 · 26.12.2026
+          Binary Intelligence · v0.5.2 · 26.12.2026
         </Text>
       </ScrollView>
     </SafeAreaView>

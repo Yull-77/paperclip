@@ -74,10 +74,43 @@ test("proposes chart-region geometry without confirming recognition",()=>{
  assert.ok(candidate.coordinates.sourcePixels.y+candidate.coordinates.sourcePixels.height<=1024);
  assert.equal(r.recognition.chartRegion,"not_confirmed"); assert.equal(r.tradeSignals.status,"disabled");
 });
+
+test("proposes thin horizontal and vertical contrast lines without classifying them",()=>{
+ const pixels=raster(256,256,(x,y)=>{
+  if(x>=32&&x<224&&y>=24&&y<232){
+   const gridLine=(x%24<2)||(y%24<2);
+   const v=gridLine?238:42;
+   return[v,v,v];
+  }
+  return[8,8,8];
+ });
+ const r=analyzeScreenshotRaster({pixels,width:256,height:256,sourceWidth:1024,sourceHeight:1024});
+ const lines=r.lineCandidates;
+ assert.equal(r.chartRegionCandidates.status,"candidate_regions_found");
+ assert.equal(lines.status,"line_candidates_found");
+ assert.ok(lines.horizontalCount>0,"expected horizontal line candidates");
+ assert.ok(lines.verticalCount>0,"expected vertical line candidates");
+ for(const line of lines.lines){
+  assert.ok(["horizontal","vertical"].includes(line.orientation));
+  assert.equal(line.classification,"unconfirmed_visual_line_candidate");
+  assert.equal(line.status,"candidate_only");
+  assert.equal(line.confidence,null);
+  assert.equal(line.source,"local_adjacent_pixel_contrast");
+  const b=line.coordinates.sourcePixels;
+  assert.ok(b.x>=0&&b.y>=0&&b.x+b.width<=1024&&b.y+b.height<=1024);
+  assert.ok(line.supportRatio>=0.58&&line.supportRatio<=1);
+ }
+ assert.equal(r.recognition.gridLines,null);
+ assert.equal(r.recognition.candleWicks,null);
+ assert.equal(r.recognition.candles,null);
+ assert.equal(r.tradeSignals.status,"disabled");
+});
+
 test("does not propose a full-frame textured image as a chart region",()=>{
  const pixels=raster(240,160,(x,y)=>((x%7<2)||(y%9<2))?[240,240,240]:[10,10,10]);
  const r=analyzeScreenshotRaster({pixels,width:240,height:160});
  assert.equal(r.chartRegionCandidates.status,"no_candidate_found"); assert.deepEqual(r.chartRegionCandidates.regions,[]);
+ assert.equal(r.lineCandidates.status,"unavailable_no_chart_region_candidate"); assert.deepEqual(r.lineCandidates.lines,[]);
  assert.equal(r.recognition.status,"not_implemented"); assert.equal(r.recognition.chartRegion,"not_confirmed");
  assert.equal(r.tradeSignals.status,"disabled");
 });
