@@ -579,3 +579,14 @@ Verification at implementation:
 - Local-save success was displayed, but full restart persistence, replacement and deletion on this candidate remain pending.
 - No application code, version, or `main` branch changed. See TEST-0034.
 
+
+
+## 2026-12-26 — v0.5.6 controlled line-interference test inputs prepared
+
+- Created a baseline crop and four controlled overlay variants from the chart preview visible in the user's app screenshot.
+- Variants include 1 px, 3 px and 4 px horizontal colored strokes and a 3 px diagonal colored stroke.
+- Verified each image is 404 × 419 and computed changed-pixel counts and SHA-256 checksums. All variants differ from the baseline only at the intended overlay pixels.
+- The original 1170 × 1217 screenshot file was not available; this set is explicitly preliminary and reduced-resolution.
+- No app code, package, version snapshot or main branch changed. Test images were not committed to the public repository.
+- Device execution remains pending; see TEST-0035.
+
