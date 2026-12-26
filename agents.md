@@ -1,6 +1,6 @@
 # agents.md — Binary Intelligence project rules
 
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 Applies to: the entire repository and every contributor/AI agent working in it.
 
 ## 1. Source of truth and current baseline
@@ -70,6 +70,17 @@ Do not bundle unrelated improvements into one change. Do not claim completion wh
 - Keep Snack experiments separate from application source. A Snack link is shareable/public to anyone who obtains it; never place secrets, private keys, credentials, or confidential user data into a Snack.
 - For persistence work, test the actual platform filesystem behavior. Helper unit tests alone do not prove device persistence.
 - Do not remove a feature merely to bypass a build error. First determine the real cause and preserve the intended acceptance criteria.
+
+### Expo Go as the primary manual/device verification route
+
+- For visual, interface, and runtime checks on the user's physical iPhone, use **Expo Go as the default primary manual verification route** whenever the candidate's dependencies and native modules are supported by the installed Expo Go runtime.
+- Test the **exact candidate version and source commit**. A Snack created from an older version does not verify the current candidate. Record the exact version, commit, Snack URL, device, steps, observations, and limitations in `journals/TESTING.md`.
+- A successful Snack save or preview is not physical-device verification. Use **Device verified** only after the stated flow has actually been exercised on a physical iPhone and the evidence/result has been recorded.
+- GitHub Actions hosted runners are **supplemental automation, not a blocker to continuing development or performing manual Expo Go checks**. When a workflow fails before runner allocation or before any step executes (for example, `runner_id=0`, empty runner name, and no steps), record it as an infrastructure/runner blocker, not as an application-code failure. Continue with feasible Expo Go, local, and other independent checks.
+- Expo Go does **not** replace unit tests, integration tests, static checks, dependency validation, or Expo platform bundling/export. Run those checks when the environment permits, and record each result separately as passed, pending, or blocked. Never infer an automated-test or export pass from a successful Expo Go session.
+- If a candidate requires native code or a native module unavailable in Expo Go, do not remove or weaken the feature merely to make it run there. Use an appropriate Expo development build or standalone native build for that verification route.
+- All privacy and security rules remain in force: do not put secrets, credentials, confidential user data, or private chart screenshots into a shareable Snack.
+
 
 ## 7. Verification vocabulary
 
