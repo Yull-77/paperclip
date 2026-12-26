@@ -1,3 +1,17 @@
+## v0.6.0 — 2026-12-27 — Super Vision Scanner full-frame foundation
+
+Status: separate candidate; not promoted to main.
+
+- Base: v0.5.6 at 142f2a463abff7eaa802ad5efa1300983c860331.
+- Adds a separate local visual-perception module scanning the entire image field, not only a proposed chart crop.
+- Builds spatial tile maps at 16, 32 and 64 analysis pixels; records luminance variation, edge density, chromatic density and source-image coordinates.
+- Adds chromatic connected-component candidates, full-frame horizontal/vertical contrast candidates, text-like high-detail regions and geometric relationships between candidate bounds.
+- Adds a dedicated Super Vision Scanner panel in the app. Existing Screenshot Vision diagnostics remain separate.
+- Every detected shape remains an unconfirmed candidate with null confidence. No candle, indicator or text identity is fabricated.
+- OCR, semantic candle/wick/axis/indicator recognition and instrument/timeframe extraction remain unimplemented. Trading analysis is explicitly outside scanner scope.
+- Adds six deterministic synthetic Node test cases. Scanner source passed 5/5 isolated V8 synthetic checks; repository Node test suite, Expo export, Snack publication and physical iPhone verification remain pending.
+- Adds immutable versions/v0.6.0/ source snapshot and verification record. Existing versions and main remain unchanged.
+
 ## v0.5.6 — 2026-12-26 — Candle candidate line-interference correction
 
 Status: separate candidate; not promoted to `main`.

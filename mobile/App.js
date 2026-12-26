@@ -14,6 +14,7 @@ import * as ImagePicker from "expo-image-picker";
 
 import { buildScreenshotObservation, formatFileSize } from "./src/analysis/screenshotObservation";
 import { analyzeScreenshotRaster } from "./src/analysis/screenshotVisionCore";
+import { scanScreenshotScene } from "./src/analysis/screenshotSceneScanner";
 import { createScreenshotRaster } from "./src/analysis/screenshotVisionRuntime";
 import {
   loadSavedScreenshot,
@@ -29,31 +30,39 @@ export default function App() {
     "Скриншот будет сохранён локально на этом устройстве."
   );
   const [visionAnalysis, setVisionAnalysis] = useState(null);
-  const [visionStatus, setVisionStatus] = useState("Пиксельная оценка ещё не выполнялась.");
+  const [sceneScan, setSceneScan] = useState(null);
+  const [visionStatus, setVisionStatus] = useState("Полный визуальный скан ещё не выполнялся.");
   const [isVisionBusy, setIsVisionBusy] = useState(false);
 
   const runVisionAnalysis = async (asset, shouldCommit = () => true) => {
     if (!asset || typeof asset.uri !== "string" || !asset.uri) {
       setVisionStatus("Нет изображения для пиксельной оценки.");
       setVisionAnalysis(null);
+      setSceneScan(null);
       return;
     }
     setIsVisionBusy(true);
-    setVisionStatus("Создаём уменьшенную копию и измеряем визуальные характеристики...");
+    setVisionStatus("Сканируем всю площадь изображения на нескольких масштабах...");
     try {
       const raster = await createScreenshotRaster(asset.uri);
       const report = analyzeScreenshotRaster({
         pixels:raster.pixels,width:raster.width,height:raster.height,
         sourceWidth:asset.width,sourceHeight:asset.height,
       });
+      const fullSceneReport = scanScreenshotScene({
+        pixels:raster.pixels,width:raster.width,height:raster.height,
+        sourceWidth:asset.width,sourceHeight:asset.height,
+      });
       if (shouldCommit()) {
         setVisionAnalysis(report);
-        setVisionStatus("Пиксельная оценка завершена. Кандидаты форм свечей остаются неподтверждёнными; линейные наложения учитываются отдельно.");
+        setSceneScan(fullSceneReport);
+        setVisionStatus("Полный визуальный скан завершён. OCR и семантические объекты пока не заявляются.");
       }
     } catch (error) {
       if (shouldCommit()) {
         setVisionAnalysis(null);
-        setVisionStatus("Не удалось измерить пиксели изображения. Повтори проверку; исходный скриншот не изменён.");
+        setSceneScan(null);
+        setVisionStatus("Не удалось выполнить визуальный скан. Повтори проверку; исходный скриншот не изменён.");
       }
     } finally {
       if (shouldCommit()) setIsVisionBusy(false);
@@ -142,7 +151,8 @@ export default function App() {
       setChartImage(null);
       setScreenshotObservation(null);
       setVisionAnalysis(null);
-      setVisionStatus("Пиксельная оценка ожидает новый скриншот.");
+      setSceneScan(null);
+      setVisionStatus("Визуальный скан ожидает новый скриншот.");
       setPersistenceStatus(
         result.dataCleared
           ? "Скриншот удалён из приложения и локального хранилища."
@@ -175,7 +185,7 @@ export default function App() {
             </Text>
           </View>
           <View style={styles.versionBadge}>
-            <Text style={styles.versionText}>v0.5.6</Text>
+            <Text style={styles.versionText}>v0.6.0</Text>
           </View>
         </View>
 
@@ -383,9 +393,38 @@ export default function App() {
             )}
             {!isVisionBusy ? (
               <Pressable onPress={() => runVisionAnalysis(chartImage)} style={styles.visionRetryButton} accessibilityRole="button">
-                <Text style={styles.visionRetryText}>Повторить пиксельную оценку</Text>
+                <Text style={styles.visionRetryText}>Повторить визуальное сканирование</Text>
               </Pressable>
             ) : null}
+          </View>
+        ) : null}
+
+        {chartImage && sceneScan ? (
+          <View style={styles.visionCard}>
+            <Text style={styles.visionTitle}>Super Vision Scanner — полная карта изображения</Text>
+            <Text style={styles.visionStatus}>ПРОСКАНИРОВАНА ВСЯ ПЛОЩАДЬ КАДРА</Text>
+            <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Пространственный охват</Text><Text style={styles.visionMetricValue}>100% кадра · выборочная сетка</Text></View>
+            <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Образцы / сетка</Text><Text style={styles.visionMetricValue}>{sceneScan.source.sampling.sampledPixelCount} · {sceneScan.source.sampling.gridWidth} × {sceneScan.source.sampling.gridHeight}</Text></View>
+            <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Цветовые компоненты</Text><Text style={styles.visionMetricValue}>{sceneScan.colorComponents.count}</Text></View>
+            <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Линейные фрагменты</Text><Text style={styles.visionMetricValue}>H {sceneScan.lineCandidates.horizontalCount} · V {sceneScan.lineCandidates.verticalCount}</Text></View>
+            <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Текстоподобные области</Text><Text style={styles.visionMetricValue}>{sceneScan.textLikeRegions.count}</Text></View>
+            <Text style={styles.visionSubheading}>Многоуровневая карта</Text>
+            {sceneScan.multiScaleMaps.map(level => (
+              <View key={level.tileSize} style={styles.visionRegion}>
+                <Text style={styles.visionRegionTitle}>МАСШТАБ {level.tileSize} PX</Text>
+                <Text style={styles.visionRegionText}>{level.columns} × {level.rows} плиток · активных {level.tiles.filter(tile => tile.active).length} · всего {level.tileCount}</Text>
+              </View>
+            ))}
+            <Text style={styles.visionSubheading}>Крупные цветовые компоненты</Text>
+            {sceneScan.colorComponents.candidates.slice(0, 5).map(item => (
+              <View key={item.id} style={styles.visionRegion}>
+                <Text style={styles.visionRegionTitle}>{item.colorFamily.toUpperCase()} · {item.shapeHint}</Text>
+                <Text style={styles.visionRegionText}>X {item.coordinates.sourcePixels.x}, Y {item.coordinates.sourcePixels.y} · {item.coordinates.sourcePixels.width} × {item.coordinates.sourcePixels.height} px · {item.pixelCount} образцов</Text>
+                <Text style={styles.visionRegionText}>RGB {item.meanColor.red}, {item.meanColor.green}, {item.meanColor.blue} · НЕ ПОДТВЕРЖДЕНО</Text>
+              </View>
+            ))}
+            <Text style={styles.visionDisclaimer}>OCR пока не реализован: текст и цифры не прочитаны. Семантическое распознавание свечей, теней, шкал и индикаторов ещё не подключено. Все найденные формы остаются кандидатами.</Text>
+            <Text style={styles.visionDisclaimer}>Сканер не определяет направление рынка, не создаёт BUY/SELL и не выбирает вход. Это самостоятельный модуль восприятия изображения.</Text>
           </View>
         ) : null}
 
@@ -436,7 +475,7 @@ export default function App() {
         </View>
 
         <Text style={styles.footer}>
-          Binary Intelligence · v0.5.6 · 26.12.2026
+          Binary Intelligence · v0.6.0 · 26.12.2026
         </Text>
       </ScrollView>
     </SafeAreaView>

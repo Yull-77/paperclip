@@ -1,3 +1,15 @@
+## 2026-12-27 — v0.6.0 Super Vision Scanner foundation
+
+- Baseline: candidate/v0.5.6-candle-line-interference-fix at 142f2a463abff7eaa802ad5efa1300983c860331; no change to main.
+- Created a separate candidate focused only on visual perception. It does not make market or trade decisions and does not connect either analytical engine.
+- Added a full-frame local scan over a uniform sampling grid (maximum side 512), plus tile maps at 16/32/64 analysis pixels.
+- Added chromatic connected components, whole-frame line fragments, text-like high-detail groups and spatial relationships. Candidate coordinates map back to the original screenshot.
+- Added a dedicated scanner card to the app and kept the existing pixel diagnostic report intact.
+- OCR and semantic recognition of candles, wicks, price/time scales, indicator identities, instrument and timeframe remain explicitly pending; no readable text is invented.
+- Synthetic checks executed against exact scanner source in an isolated V8 harness: 5/5 passed. This is not a repository Node test run.
+- Repository Node tests, Expo export, Snack publication and physical iPhone test remain pending.
+- Added immutable versions/v0.6.0/ snapshot. Candidate only; no promotion or working-version switch.
+
 ## 2026-12-26 — v0.5.6 inline Snack `files` URL rejected before handoff
 
 - Re-read Expo Snack URL-parameter documentation. `files` supports URL-encoded JSON with multiple inline `CODE` files and can create an unsaved editor draft; this does not itself create a persistent saved Snack ID.

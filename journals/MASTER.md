@@ -1,3 +1,15 @@
+## Super Vision Scanner v0.6.0 — candidate status (2026-12-27)
+
+- Candidate branch: candidate/v0.6.0-super-vision-scanner-foundation; baseline: candidate/v0.5.6-candle-line-interference-fix at 142f2a463abff7eaa802ad5efa1300983c860331.
+- Purpose: independent visual perception only. No market interpretation, trade direction, signals or entry selection inside the scanner.
+- Implemented foundation: full-frame uniform scan; 16/32/64 tile pyramid; chromatic connected-component candidates; horizontal/vertical line fragments; text-like region candidates; geometric relationships; source-coordinate mapping.
+- App displays scan coverage, sample grid, candidate counts, scale activity and top chromatic components.
+- OCR and semantic recognition of candles, wicks, axes, indicators, labels, instrument and timeframe: not implemented.
+- Synthetic V8 checks: 5/5 passed. Repository Node suite, Expo export, Snack and physical iPhone verification: pending.
+- Immutable snapshot: versions/v0.6.0/. Candidate only; main and approved working version unchanged.
+
+---
+
 ## Full-resolution baseline result — 2026-12-26
 
 - User's iPhone run of the 1170 × 1217 chart completed at 984 × 1024 analysis resolution and 512 × 512 sampling grid.

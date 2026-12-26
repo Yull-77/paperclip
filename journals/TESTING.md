@@ -1,3 +1,30 @@
+## TEST-0042 — v0.6.0 Super Vision Scanner synthetic source checks
+
+Date: 2026-12-27
+Branch: candidate/v0.6.0-super-vision-scanner-foundation
+Base commit: 142f2a463abff7eaa802ad5efa1300983c860331
+
+Exact scanner source executed in an isolated JavaScript V8 harness against synthetic RGBA images.
+
+- [x] Full-frame color segmentation and normalized/source coordinate mapping.
+- [x] Multi-scale tile pyramid at 16/32/64 px.
+- [x] Horizontal and vertical contrast fragments across the full frame.
+- [x] OCR and semantic-recognition fields remain explicitly unavailable; trade analysis remains outside scanner scope.
+- [x] Deterministic report and sampling-fraction accounting.
+
+Result: 5/5 synthetic checks passed.
+
+Not run / pending:
+- [ ] Repository Node test suite (npm test).
+- [ ] Expo iOS export and bundling.
+- [ ] Snack publication for this exact commit.
+- [ ] Physical iPhone / Expo Go runtime and performance.
+- [ ] Labelled real-chart validation and measured precision/recall.
+
+These synthetic checks do not establish recognition accuracy on real chart screenshots. No user-device verification is claimed.
+
+---
+
 ## TEST-0041 — Full-resolution positive baseline on iPhone (1170 × 1217)
 
 **Date:** 2026-12-26  
