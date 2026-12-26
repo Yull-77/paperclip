@@ -1,3 +1,27 @@
+## TEST-0032 — v0.5.6 direct Expo Snack publication attempt (blocked before save)
+
+**Date:** 2026-12-26  
+**Branch:** `candidate/v0.5.6-candle-line-interference-fix`  
+**Candidate source:** current v0.5.6 application source on the branch; app/package 0.5.6; iOS build 22; Expo SDK 58.
+
+### Preparation review
+- [x] Re-read the exact candidate `App.js` and its imports.
+- [x] Identified the six required Snack source files: App.js, screenshotObservation.js, screenshotVisionCore.js, screenshotVisionRuntime.js, screenshotStorage.js and screenshotBase64StorageCore.js.
+- [x] Inspected package manifest and recorded the five required non-runtime dependencies and versions.
+- [x] Checked current official Expo Snack documentation for multi-file projects and persistent Snack saving.
+
+### Publication result — BLOCKED
+- [x] Attempted to reach the Expo publishing API from the available execution environment.
+- [x] Environment result: DNS failure, `Could not resolve host: api.expo.dev`.
+- [ ] Snack SDK `saveAsync()` completed.
+- [ ] Snack ID / direct URL returned.
+- [ ] v0.5.6 opened in Expo Go on physical iPhone.
+- [ ] User-exercised device check and acceptance recorded.
+
+**Boundary:** A Snack URL with editor query parameters is not treated as an equivalent substitute for a persistent, published, version-specific Snack link; it was not sent as a purported Expo Go handoff. GitHub Actions Runner was not used. No older Snack URL was reused.
+
+**Status:** v0.5.6 source is prepared for Snack, but publication is blocked by unavailable outbound Expo connectivity in this session. Physical-device verification remains pending. No app code/version or `main` change.
+
 ## TEST-0031 — v0.5.6 Snack publication retry (failed before steps; device test not available)
 
 **Date:** 2026-12-26  
