@@ -319,6 +319,24 @@ The v0.3.2 source snapshot and v0.3.0 persistent-storage candidate remain intact
 
 Append-only chronological record. New entries go at the top. If a past entry needs correction, add a dated correction; do not silently erase history.
 
+## 2026-12-26 — v0.5.2 Stage 3.3 visual line primitive candidates
+
+**Branch:** `candidate/v0.5.2-line-primitive-candidates`  
+**Baseline:** `candidate/v0.5.1-version-sync-fix` at a9c587daa3ee3a1fb0ba5ec95045db43721abf33.
+
+Changes:
+- Added local row/column contrast support scans inside the first unconfirmed chart-region geometry proposal.
+- Merged adjacent active rows/columns into thin candidate runs and filtered by thickness and relative run length.
+- Mapped candidate bounds into normalized and original source-image pixel coordinates.
+- Exposed horizontal/vertical counts and a short list of coordinates in the app UI.
+- Added synthetic tests for horizontal/vertical line proposals and a no-chart-region negative case.
+- Kept all candidates unconfirmed with null confidence. No grid, axis, wick, body or other market-object classification was introduced.
+- No analytical engine, signal, storage or remote image-transfer behavior changed.
+- Added immutable `versions/v0.5.2/` snapshot with all 20 mobile source files and CI/documentation records.
+
+Validation at commit creation: automated tests, Expo export, Snack publication, physical iPhone review and labelled real-image evaluation pending. GitHub runner scheduling failures in the preceding v0.5.0/v0.5.1 attempts did not execute the test commands.
+
+
 ## 2026-12-26 — v0.5.1 version metadata synchronization correction
 
 **Branch:** `candidate/v0.5.1-version-sync-fix`  

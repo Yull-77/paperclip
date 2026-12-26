@@ -138,3 +138,15 @@ The pixel-detail geometry heuristic proposes large textured regions but has not 
 Both mobile validation and Snack publication runs (51898075594 and 51898075651) completed as failures before a runner was assigned. GitHub's job records show `runner_id=0`, an empty `steps` array, and no downloadable job logs. Re-running the failed jobs produced the same result. No dependency installation, unit test, Expo export or Snack publication command ran.
 
 This evidence does not establish a source-code failure or success. Re-run the exact automated checks when a runner is available and record the actual step results. v0.5.1 includes a version synchronization regression test, but its CI remains pending until a runner executes it.
+
+
+## KI-0011 — Visual line candidates are not classified market structures
+
+**Status:** In progress / research validation pending  
+**Candidate:** v0.5.2 line primitive candidates.
+
+The current detector scans contrast support along rows and columns inside the first chart-region geometry proposal. Thin long runs may correspond to chart gridlines, separators, image edges, candle shadows or UI elements. The detector does not distinguish these classes.
+
+Every output is explicitly `unconfirmed_visual_line_candidate`, `candidate_only`, with confidence null. It must not be used as a confirmed input to Market Understanding or either trading engine.
+
+**Acceptance:** Run automated synthetic tests; inspect physical iPhone output; assemble manually labelled chart and non-chart screenshots; measure detection coverage and false-candidate rate; only then design separately validated grid/axis/wick/body classification.

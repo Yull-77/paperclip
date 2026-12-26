@@ -1,3 +1,15 @@
+## v0.5.2 — 2026-12-26 — Stage 3.3 foundation: visual line primitive candidates
+
+Status: separate candidate; not promoted to `main`.
+
+- Base: v0.5.1 at a9c587daa3ee3a1fb0ba5ec95045db43721abf33.
+- Adds local contrast-support scans for long, thin horizontal and vertical fragments inside the top chart-region geometry proposal.
+- Emits orientation, normalized coordinates, original screenshot pixel bounds, support ratio and mean contrast.
+- Every line remains `unconfirmed_visual_line_candidate`, `candidate_only`, `confidence: null`.
+- No classification as grid, axis, candle wick/body or market structure; no candle/OHLC/scale/label/indicator/instrument/timeframe recognition.
+- Adds synthetic line tests, no-chart-region negative test and version consistency coverage.
+- Automated tests, iOS export, Snack and physical-device/labelled-set validation: pending.
+
 ## v0.5.1 — 2026-12-26 — Version metadata synchronization correction
 
 Status: separate candidate; not promoted to `main`.

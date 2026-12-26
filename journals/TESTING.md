@@ -364,6 +364,22 @@ The IPA is intentionally unsigned in CI. No Apple credentials are stored in GitH
 
 Append-only test evidence. Include exact command, branch/commit, platform, environment, result, and limitations.
 
+## TEST-0022 — v0.5.2 visual line primitive candidates
+
+Branch: `candidate/v0.5.2-line-primitive-candidates`; base commit: `a9c587daa3ee3a1fb0ba5ec95045db43721abf33`.
+
+Implemented checks, pending execution:
+- Synthetic horizontal and vertical contrast-line candidates.
+- Candidate status, null confidence, source pixel bounds and orientation assertions.
+- Negative case when there is no chart-region geometry proposal.
+- Recognition fields for grid lines and candle wicks remain null; trade signals remain disabled.
+- Full mobile unit suite and Expo iOS export.
+- Snack dependency resolution/publication.
+- Physical iPhone line candidate review, Stage 2 persistence regression and labelled chart/non-chart sample review.
+
+Prior runner state: v0.5.0 mobile and Snack jobs and their reruns returned runner_id=0 with empty steps. v0.5.1 mobile validation and its rerun likewise had no assigned runner. Those records are not source-code test results. Actual v0.5.2 command results will be added only after steps execute.
+
+
 ## TEST-0021 — v0.5.1 version synchronization and CI state
 
 Branch: `candidate/v0.5.1-version-sync-fix`; base commit: `690870df42ef810c357e0e00c6f367d1ddf9b01c`.

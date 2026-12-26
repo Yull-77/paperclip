@@ -39,3 +39,5 @@ Never edit a historical snapshot in place and never delete one. A correction or 
 - Immutable source snapshot: `versions/v0.5.0/`
 
 - `versions/v0.5.1/` — corrects v0.5.0's stale visible version badge/footer, synchronizes Expo/package metadata to 0.5.1 (iOS build 17), and adds a version-parity regression test; automated/device checks pending.
+
+- `versions/v0.5.2/` — adds unconfirmed horizontal/vertical visual-line primitive candidates inside the first chart-region geometry proposal; synthetic tests added, CI/device/labelled-sample validation pending.
