@@ -114,6 +114,7 @@ test("does not propose a full-frame textured image as a chart region",()=>{
  const r=analyzeScreenshotRaster({pixels,width:240,height:160});
  assert.equal(r.chartRegionCandidates.status,"no_candidate_found"); assert.deepEqual(r.chartRegionCandidates.regions,[]);
  assert.equal(r.lineCandidates.status,"unavailable_no_chart_region_candidate"); assert.deepEqual(r.lineCandidates.lines,[]);
+ assert.equal(r.candleShapeCandidates.status,"unavailable_no_chart_region_candidate"); assert.equal(r.candleShapeCandidates.count,0);
  assert.equal(r.recognition.status,"not_implemented"); assert.equal(r.recognition.chartRegion,"not_confirmed");
  assert.equal(r.tradeSignals.status,"disabled");
 });
@@ -129,4 +130,43 @@ test("caps the analysis sampling grid",()=>{
  const r=analyzeScreenshotRaster({pixels:raster(540,360,()=>[100,110,120]),width:540,height:360,maxSampleSide:9999});
  assert.ok(r.source.sampling.gridWidth<=512&&r.source.sampling.gridHeight<=512);
  assert.equal(r.source.sampling.sampledPixelCount,r.source.sampling.gridWidth*r.source.sampling.gridHeight);
+});
+
+
+test("proposes colored candle-like body and wick geometry without inferring direction",()=>{
+ const candles=[
+  {x:52,top:68,bodyTop:78,bodyBottom:106,bottom:120,color:[35,210,150]},
+  {x:87,top:88,bodyTop:96,bodyBottom:124,bottom:138,color:[235,76,76]},
+  {x:122,top:62,bodyTop:73,bodyBottom:99,bottom:110,color:[35,210,150]},
+  {x:157,top:108,bodyTop:116,bodyBottom:145,bottom:158,color:[235,76,76]}
+ ];
+ const pixels=raster(256,256,(x,y)=>{
+  if(x<32||x>=224||y<24||y>=232)return[8,8,8];
+  const grid=(x%24<2)||(y%24<2),base=grid?150:42;
+  for(const c of candles){const center=c.x+2;if(x===center&&y>=c.top&&y<c.bottom)return c.color;if(x>=c.x&&x<c.x+5&&y>=c.bodyTop&&y<c.bodyBottom)return c.color;}
+  return[base,base,base];
+ });
+ const r=analyzeScreenshotRaster({pixels,width:256,height:256,sourceWidth:1024,sourceHeight:1024}),found=r.candleShapeCandidates;
+ assert.equal(r.chartRegionCandidates.status,"candidate_regions_found");
+ assert.ok(found.count>=4,"expected four candle-like geometry candidates");
+ for(const c of found.candidates){
+  assert.equal(c.classification,"unconfirmed_candle_shape_candidate");assert.equal(c.status,"candidate_only");
+  assert.equal(c.confidence,null);assert.equal(c.direction,null);assert.equal(c.directionStatus,"unknown");
+  assert.ok(c.geometry.bodyWidthSamples>=2&&c.geometry.bodyHeightSamples>=2);
+  assert.ok(c.coordinates.full.sourcePixels.width>0&&c.coordinates.body.sourcePixels.height>0);
+  assert.match(c.bodyColor.hex,/^#[0-9a-f]{6}$/);
+ }
+ assert.equal(r.recognition.candles,null);assert.equal(r.recognition.candleBodies,null);assert.equal(r.recognition.candleWicks,null);
+ assert.equal(r.tradeSignals.status,"disabled");assert.equal(r.tradeSignals.buy,null);assert.equal(r.tradeSignals.sell,null);
+});
+
+test("does not turn monochrome grid lines into candle-shape candidates",()=>{
+ const pixels=raster(256,256,(x,y)=>{
+  if(x>=32&&x<224&&y>=24&&y<232){const v=(x%24<2||y%24<2)?235:42;return[v,v,v];}
+  return[8,8,8];
+ });
+ const r=analyzeScreenshotRaster({pixels,width:256,height:256});
+ assert.equal(r.chartRegionCandidates.status,"candidate_regions_found");
+ assert.equal(r.candleShapeCandidates.status,"no_candle_shape_candidates");
+ assert.equal(r.candleShapeCandidates.count,0);assert.equal(r.tradeSignals.status,"disabled");
 });

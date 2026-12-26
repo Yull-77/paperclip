@@ -20,6 +20,7 @@ Prioritization: blockers first, then prerequisites, then dependent capabilities.
 | W-013 | P1 | Validate line primitives against manually labelled chart/non-chart screenshots | Not started — candidate geometry only; false-candidate rate unknown | W-004 |
 | W-014 | P1 | Execute v0.5.3 synthetic regression suite and inspect response-band measurements | Pending — runner allocation blocker | W-012 |
 | W-015 | P1 | Compare high-resolution sampling and visual-line candidates against labelled chart/non-chart screenshots | Not started — physical iPhone and labelled-set validation required | W-004 |
+| W-016 | P1 | Validate v0.5.5 RGB candle-shape geometry candidates against labelled real chart/non-chart screenshots and Expo Go | Implemented, not verified — synthetic tests added; automated execution, exact Snack, device checks, and precision/recall measurement pending | W-015 |
 | W-012 | P0 | Re-run v0.5.0/v0.5.1 automated validation when GitHub assigns a runner | BLOCKED — jobs failed before runner assignment; no code commands executed | GitHub Actions runner availability |
 
 ## Queue rules

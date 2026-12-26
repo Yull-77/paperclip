@@ -48,7 +48,7 @@ export default function App() {
       });
       if (shouldCommit()) {
         setVisionAnalysis(report);
-        setVisionStatus("Пиксельная оценка завершена. Геометрические кандидаты области графика требуют проверки и не подтверждены.");
+        setVisionStatus("Пиксельная оценка завершена. Кандидаты области графика, линий и форм свечей не подтверждены.");
       }
     } catch (error) {
       if (shouldCommit()) {
@@ -175,7 +175,7 @@ export default function App() {
             </Text>
           </View>
           <View style={styles.versionBadge}>
-            <Text style={styles.versionText}>v0.5.4</Text>
+            <Text style={styles.versionText}>v0.5.5</Text>
           </View>
         </View>
 
@@ -336,6 +336,32 @@ export default function App() {
                 <Text style={styles.visionDisclaimer}>
                   Это контрастные геометрические фрагменты, а не подтверждённые линии сетки, оси или тени свечей.
                 </Text>
+
+                <Text style={styles.visionSubheading}>Кандидаты форм свечей: {visionAnalysis.candleShapeCandidates.count}</Text>
+                {visionAnalysis.candleShapeCandidates.candidates.length ? (
+                  visionAnalysis.candleShapeCandidates.candidates.slice(0,6).map(candidate => (
+                    <View key={candidate.id} style={styles.visionRegion}>
+                      <Text style={styles.visionRegionTitle}>{candidate.id} · НЕ ПОДТВЕРЖДЕНО</Text>
+                      <Text style={styles.visionRegionText}>
+                        Общая форма: X {candidate.coordinates.full.sourcePixels.x}, Y {candidate.coordinates.full.sourcePixels.y}
+                        {" · "} {candidate.coordinates.full.sourcePixels.width} × {candidate.coordinates.full.sourcePixels.height} px
+                      </Text>
+                      <Text style={styles.visionRegionText}>
+                        Тело: X {candidate.coordinates.body.sourcePixels.x}, Y {candidate.coordinates.body.sourcePixels.y}
+                        {" · "} {candidate.coordinates.body.sourcePixels.width} × {candidate.coordinates.body.sourcePixels.height} px
+                      </Text>
+                      <Text style={styles.visionRegionText}>
+                        Цвет {candidate.bodyColor.hex} · верхний выступ {candidate.geometry.upperExtensionSamples} · нижний {candidate.geometry.lowerExtensionSamples}
+                      </Text>
+                      <Text style={styles.visionRegionText}>Направление: НЕ ОПРЕДЕЛЕНО</Text>
+                    </View>
+                  ))
+                ) : (
+                  <Text style={styles.visionDisclaimer}>Цветные формы с подходящей геометрией не обнаружены. Это не доказывает отсутствие свечей.</Text>
+                )}
+                <Text style={styles.visionDisclaimer}>
+                  Это только кандидаты по RGB-цвету и геометрии. Монохромные/полые свечи могут не обнаруживаться; цвет не определяет BUY/SELL или направление. Ни один кандидат не подтверждён как настоящая свеча.
+                </Text>
                 <Text style={styles.visionSubheading}>Кандидаты областей детализации: {visionAnalysis.regionCandidates.regions.length}</Text>
                 {visionAnalysis.regionCandidates.regions.slice(0,3).map(region => (
                   <View key={region.id} style={styles.visionRegion}>
@@ -410,7 +436,7 @@ export default function App() {
         </View>
 
         <Text style={styles.footer}>
-          Binary Intelligence · v0.5.4 · 26.12.2026
+          Binary Intelligence · v0.5.5 · 26.12.2026
         </Text>
       </ScrollView>
     </SafeAreaView>

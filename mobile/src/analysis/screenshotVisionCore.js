@@ -20,6 +20,9 @@ function makeGrid(pixels, width, height, maxSide) {
   const gridWidth = Math.min(width, maxSide);
   const gridHeight = Math.min(height, maxSide);
   const values = new Uint8Array(gridWidth * gridHeight);
+  const red = new Uint8Array(gridWidth * gridHeight);
+  const green = new Uint8Array(gridWidth * gridHeight);
+  const blue = new Uint8Array(gridWidth * gridHeight);
   const histogram = new Uint32Array(256);
   let sum = 0, squares = 0;
   for (let gy = 0; gy < gridHeight; gy += 1) {
@@ -27,8 +30,12 @@ function makeGrid(pixels, width, height, maxSide) {
     for (let gx = 0; gx < gridWidth; gx += 1) {
       const sx = Math.min(width - 1, Math.floor((gx + 0.5) * width / gridWidth));
       const o = (sy * width + sx) * 4;
-      const lum = Math.max(0, Math.min(255, Math.round(0.2126 * pixels[o] + 0.7152 * pixels[o+1] + 0.0722 * pixels[o+2])));
-      values[gy * gridWidth + gx] = lum;
+      const sampleIndex = gy * gridWidth + gx;
+      red[sampleIndex] = pixels[o];
+      green[sampleIndex] = pixels[o + 1];
+      blue[sampleIndex] = pixels[o + 2];
+      const lum = Math.max(0, Math.min(255, Math.round(0.2126 * red[sampleIndex] + 0.7152 * green[sampleIndex] + 0.0722 * blue[sampleIndex])));
+      values[sampleIndex] = lum;
       histogram[lum] += 1; sum += lum; squares += lum * lum;
     }
   }
@@ -43,7 +50,7 @@ function makeGrid(pixels, width, height, maxSide) {
     if (x + 1 < gridWidth) { comparisons++; if (Math.abs(v - values[y * gridWidth + x + 1]) >= EDGE_THRESHOLD) edges++; }
     if (y + 1 < gridHeight) { comparisons++; if (Math.abs(v - values[(y + 1) * gridWidth + x]) >= EDGE_THRESHOLD) edges++; }
   }
-  return { values, gridWidth, gridHeight, count, mean, sd, p10, p90, contrast: p90 - p10, edgeDensity: comparisons ? edges / comparisons : 0 };
+  return { values, red, green, blue, gridWidth, gridHeight, count, mean, sd, p10, p90, contrast: p90 - p10, edgeDensity: comparisons ? edges / comparisons : 0 };
 }
 function tileActivity(grid) {
   const columns = Math.min(TILE_COLUMNS, grid.gridWidth);
@@ -236,6 +243,70 @@ function buildVisualLineCandidates(grid, chartRegion, sourceWidth, sourceHeight)
     note:"Найдены только геометрические контрастные фрагменты. Они не классифицированы как линии сетки, оси или свечные тени."
   };
 }
+
+function buildCandleShapeCandidates(grid, chartRegion, sourceWidth, sourceHeight) {
+  const unavailable=(status,note)=>({status,count:0,candidates:[],method:"local_rgb_chromatic_shape_geometry",note});
+  if(!chartRegion||!chartRegion.coordinates||!chartRegion.coordinates.normalized)return unavailable("unavailable_no_chart_region_candidate","Нет области-кандидата; формы свечей не искались.");
+  if(!grid.red||!grid.green||!grid.blue)return unavailable("unavailable_rgb_samples_missing","RGB-данные отсутствуют; геометрия свечей не оценивалась.");
+  const box=chartRegion.coordinates.normalized,clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+  const x0=clamp(Math.floor(box.x*grid.gridWidth),0,grid.gridWidth-1),y0=clamp(Math.floor(box.y*grid.gridHeight),0,grid.gridHeight-1);
+  const x1=clamp(Math.ceil((box.x+box.width)*grid.gridWidth),x0+1,grid.gridWidth),y1=clamp(Math.ceil((box.y+box.height)*grid.gridHeight),y0+1,grid.gridHeight);
+  const regionWidth=x1-x0,regionHeight=y1-y0;
+  if(regionWidth<24||regionHeight<24)return unavailable("no_candle_shape_candidates","Область-кандидат слишком мала для геометрического поиска свечных форм.");
+  const chromaThreshold=32,colored=new Uint8Array(grid.gridWidth*grid.gridHeight);
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+    const i=y*grid.gridWidth+x,r=grid.red[i],g=grid.green[i],b=grid.blue[i],hi=Math.max(r,g,b),lo=Math.min(r,g,b);
+    if(hi>=48&&lo<=240&&hi-lo>=chromaThreshold)colored[i]=1;
+  }
+  const maxBodyWidth=Math.max(4,Math.floor(regionWidth*0.04)),candidates=[];
+  const hasColor=(x)=>{for(let y=y0;y<y1;y++)if(colored[y*grid.gridWidth+x])return true;return false;};
+  const mapBounds=(left,top,right,bottom)=>{
+    const nx=left/grid.gridWidth,ny=top/grid.gridHeight,nr=right/grid.gridWidth,nb=bottom/grid.gridHeight;
+    const sx=clamp(Math.floor(nx*sourceWidth),0,sourceWidth-1),sy=clamp(Math.floor(ny*sourceHeight),0,sourceHeight-1);
+    const sr=clamp(Math.ceil(nr*sourceWidth),sx+1,sourceWidth),sb=clamp(Math.ceil(nb*sourceHeight),sy+1,sourceHeight);
+    return{normalized:{x:nx,y:ny,width:(right-left)/grid.gridWidth,height:(bottom-top)/grid.gridHeight},sourcePixels:{x:sx,y:sy,width:sr-sx,height:sb-sy}};
+  };
+  let x=x0;
+  while(x<x1){
+    if(!hasColor(x)){x++;continue;}
+    const runStart=x;while(x<x1&&hasColor(x))x++;
+    const runEnd=x,bodyWidth=runEnd-runStart;if(bodyWidth<2||bodyWidth>maxBodyWidth)continue;
+    const rowCounts=new Uint16Array(regionHeight);let minY=y1,maxY=y0;
+    for(let cx=runStart;cx<runEnd;cx++)for(let cy=y0;cy<y1;cy++){
+      if(!colored[cy*grid.gridWidth+cx])continue;rowCounts[cy-y0]++;if(cy<minY)minY=cy;if(cy>maxY)maxY=cy;
+    }
+    if(minY>=y1||maxY<minY)continue;
+    const fullHeight=maxY+1-minY;if(fullHeight<4||fullHeight>Math.max(24,Math.floor(regionHeight*0.75)))continue;
+    const threshold=Math.max(2,Math.ceil(bodyWidth*0.55));let bestStart=-1,bestEnd=-1,current=-1;
+    for(let cy=minY;cy<=maxY+1;cy++){
+      const active=cy<=maxY&&rowCounts[cy-y0]>=threshold;
+      if(active&&current<0)current=cy;
+      if(!active&&current>=0){const end=cy;if(bestStart<0||end-current>bestEnd-bestStart){bestStart=current;bestEnd=end;}current=-1;}
+    }
+    if(bestStart<0||bestEnd-bestStart<2)continue;
+    const bodyHeight=bestEnd-bestStart;if(bodyHeight>Math.floor(regionHeight*0.65))continue;
+    let rs=0,gs=0,bs=0,n=0;
+    for(let cy=bestStart;cy<bestEnd;cy++)for(let cx=runStart;cx<runEnd;cx++){
+      const i=cy*grid.gridWidth+cx;if(!colored[i])continue;rs+=grid.red[i];gs+=grid.green[i];bs+=grid.blue[i];n++;
+    }
+    if(!n)continue;
+    const rgb={red:Math.round(rs/n),green:Math.round(gs/n),blue:Math.round(bs/n)};
+    const hex="#"+[rgb.red,rgb.green,rgb.blue].map(v=>v.toString(16).padStart(2,"0")).join("");
+    const full=mapBounds(runStart,minY,runEnd,maxY+1),body=mapBounds(runStart,bestStart,runEnd,bestEnd);
+    candidates.push({id:"candle-shape-candidate-"+String(candidates.length+1).padStart(2,"0"),value:"possible_candle_body_and_wick_shape",
+      classification:"unconfirmed_candle_shape_candidate",status:"candidate_only",confidence:null,direction:null,directionStatus:"unknown",
+      coordinates:{full,body},bodyColor:{rgb,hex,source:"sampled_body_pixels"},
+      geometry:{bodyWidthSamples:bodyWidth,bodyHeightSamples:bodyHeight,upperExtensionSamples:bestStart-minY,lowerExtensionSamples:maxY+1-bestEnd,totalHeightSamples:fullHeight},
+      source:"local_rgb_chromatic_shape_geometry",note:"Цветная узкая форма с расширенным телом и возможными верхним/нижним выступами. Не подтверждена как свеча; направление неизвестно."});
+    if(candidates.length>=40)break;
+  }
+  return{status:candidates.length?"unconfirmed_candle_shape_candidates":"no_candle_shape_candidates",count:candidates.length,candidates,
+    method:"local_rgb_chromatic_shape_geometry",
+    evidence:{chromaThreshold,minimumBodyWidthSamples:2,maximumBodyWidthSamples:maxBodyWidth,minimumBodyHeightSamples:2,bodyRowCoverageRatio:0.55},
+    limits:["monochrome_or_hollow_candles_may_not_be_detected","color_palette_does_not_establish_bullish_or_bearish_direction","chart_region_is_still_an_unconfirmed_geometry_candidate"],
+    note:"Это кандидаты геометрии цветных форм, а не подтверждённые свечи. Цвет не трактуется как направление; confidence и direction остаются null."};
+}
+
 function metric(value, unit) {
   return { value, unit, coordinates: null, confidence: null, source: "decoded_rgba_pixels", status: "measured" };
 }
@@ -248,6 +319,7 @@ function analyzeScreenshotRaster(input) {
   const components = componentsOfActiveTiles(tileActivity(grid));
   const chartRegions = buildChartRegionCandidates(components,grid,sourceWidth,sourceHeight);
   const lineCandidates = buildVisualLineCandidates(grid,chartRegions[0],sourceWidth,sourceHeight);
+  const candleShapeCandidates = buildCandleShapeCandidates(grid,chartRegions[0],sourceWidth,sourceHeight);
   const regions = components.slice(0,5).map((c,i) => {
     const normalized = {x:c.x0/grid.gridWidth,y:c.y0/grid.gridHeight,width:c.width/grid.gridWidth,height:c.height/grid.gridHeight};
     return {
@@ -309,6 +381,7 @@ function analyzeScreenshotRaster(input) {
       note:"Геометрический поиск крупных областей детализации. Ни одна область не подтверждена как график.",
     },
     lineCandidates,
+    candleShapeCandidates,
     recognition:{
       status:"not_implemented",chartRegion:"not_confirmed",candles:null,candleBodies:null,candleWicks:null,
       priceScale:null,timeScale:null,gridLines:null,labels:null,visibleIndicators:null,

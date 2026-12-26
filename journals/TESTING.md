@@ -1,3 +1,32 @@
+## TEST-0027 — v0.5.5 RGB candle-shape candidates (validation pending)
+
+**Date:** 2026-12-26  
+**Branch:** `candidate/v0.5.5-candle-shape-candidates`  
+**Baseline:** v0.5.4 at 2e42f0929fdf38cd8ed5db3074ad6a6615333780.  
+**App/package:** 0.5.5; iOS build 21; Expo SDK 58.
+
+### Added synthetic coverage
+- [ ] Colored candle-like body with upper/lower extensions produces candidate-only geometry.
+- [ ] Candidate body and full-shape bounds map into original-image pixels.
+- [ ] Direction and recognition confidence remain null.
+- [ ] Monochrome grid/line image does not produce color-based candle candidates.
+- [ ] No chart-region candidate produces no candle-shape candidates.
+- [ ] BUY/SELL fields remain disabled and both analytical engines remain disconnected.
+
+### Automated and Expo checks
+- [ ] Run the new Screenshot Vision synthetic tests.
+- [ ] Run the full mobile unit suite.
+- [ ] Run Expo dependency validation and iOS export.
+- [ ] Publish the exact v0.5.5 source to a new Snack; do not reuse a previous-version Snack.
+- [ ] Open that exact v0.5.5 Snack in Expo Go on the physical iPhone.
+- [ ] Inspect multiple real chart screenshots with different candle colors and zoom levels.
+- [ ] Inspect a non-chart image and a monochrome/hollow-candle chart.
+- [ ] Compare detections with manual labels; measure missed candles and false candidates.
+- [ ] Check runtime latency, memory behavior, screenshot persistence regression, and visible candidate coordinate alignment.
+- [ ] Confirm no direction, OHLC, chart axes, labels, indicators, instrument/timeframe, or trading instructions are inferred.
+
+**Status:** Implemented, not verified. No repository test command or physical-device run is claimed in this record. GitHub runner allocation is a separate infrastructure constraint; an Expo Go session will not replace automated test/export checks.
+
 ## TEST-0020 — v0.5.0 Stage 3.2 chart-region geometry candidate proposals
 
 Branch: candidate/v0.5.0-chart-region-candidates; baseline: c631b4d27fe33fa66d76cc3f7fafb681b2473d6b.

@@ -1,3 +1,29 @@
+## 2026-12-26 — v0.5.5 Stage 3.4 first increment: RGB candle-shape candidates
+
+**Branch:** `candidate/v0.5.5-candle-shape-candidates`  
+**Baseline:** v0.5.4 at 2e42f0929fdf38cd8ed5db3074ad6a6615333780.  
+**Scope:** first candidate-only geometry pass toward Stage 3 candle body/wick recognition in journal 5100.
+
+Implementation:
+- Preserve the existing 512-side sampling grid, grayscale luminance metrics, chart-region geometry proposals, and horizontal/vertical visual-line proposals.
+- Extend the sampled grid with RGB channels from the same bounded local raster.
+- Inside only the highest-ranked unconfirmed chart-region geometry proposal, find narrow colored column groups and identify the longest multi-row run whose horizontal pixel support is wider than adjacent extensions.
+- Emit full-form/body coordinates mapped to original screenshot pixels, sampled body color, upper/lower extension lengths, source provenance, null confidence, null direction, and candidate-only status.
+- Add visible output for a maximum of six candidate forms. Explicitly state that direction is unknown and monochrome/hollow candle styles may not be detected.
+- Bump app/package version to 0.5.5 and iOS build to 21. Preserve previous version snapshots.
+
+Excluded:
+- No confirmation that the chart-region candidate is a chart.
+- No confirmed candle classification, bullish/bearish direction, OHLC, axis/scale/label/indicator/instrument/timeframe recognition.
+- No engine integration, signal generation, BUY/SELL/WAIT changes, network transfer, or screenshot upload.
+
+Validation at commit creation:
+- Synthetic tests added for colored candle-like shapes, monochrome grid rejection, and absent chart-region behavior; repository test execution pending.
+- Full mobile tests and Expo iOS export pending.
+- Snack publication and exact v0.5.5 Expo Go URL pending.
+- Physical iPhone runtime/performance and labelled real-chart/non-chart accuracy pending.
+- Candidate remains unpromoted; `main` unchanged.
+
 ## 2026-12-26 — v0.4.9 Stage 3.1 decoder correction
 
 Base: v0.4.8 at 92a86c27a1caa9d4b079d3db4e164892895a7a42. New branch: candidate/v0.4.9-purejs-jpeg-pixel-decoder.

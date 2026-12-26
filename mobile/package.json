@@ -1,6 +1,6 @@
 {
   "name": "binary-intelligence-mobile",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "private": true,
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
@@ -18,5 +18,5 @@
     "jpeg-js": "0.4.4",
     "base64-js": "1.5.1"
   },
-  "description": "Binary Intelligence v0.5.4 — higher-resolution 512-side default pixel analysis grid."
+  "description": "Binary Intelligence v0.5.5 — unconfirmed RGB candle-shape geometry candidates."
 }
