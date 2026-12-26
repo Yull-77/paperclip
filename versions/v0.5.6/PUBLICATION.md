@@ -1,3 +1,13 @@
+## Inline Snack URL method reviewed — 2026-12-26
+
+- Retrieved all six v0.5.6 source files from the exact candidate branch and assembled the official `files` query format with SDK 58 and exact dependencies.
+- Generated URL length: 121,698 characters.
+- Snack's domain is behind Cloudflare; Cloudflare documents a 32 KB URI ceiling (414 beyond that). The oversized request was not sent. No Snack draft or persistent ID was created.
+- Expo documents `files` for multi-file inline Snacks, but this URL is too large for this endpoint. The earlier successful v0.3.2 publication was recorded as `Snack.saveAsync({ ignoreUser: true })`, not inline query publication.
+- `Snack.saveAsync` is still blocked by the current environment's DNS failure for `api.expo.dev`.
+
+**Status:** no v0.5.6 Snack URL. No old Snack URL reused. No app source or version changed; no Runner; no promotion.
+
 # v0.5.6 publication record
 
 Status: PENDING.
