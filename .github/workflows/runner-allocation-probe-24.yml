@@ -1,0 +1,24 @@
+name: GitHub Actions hosted-runner probe Ubuntu 24.04
+
+on:
+  push:
+    branches:
+      - diagnostic/actions-runner-probe
+    paths:
+      - .github/workflows/runner-allocation-probe-24.yml
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  probe:
+    name: Minimal runner allocation probe Ubuntu 24.04
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Confirm hosted runner allocation
+        run: |
+          echo "RUNNER_ALLOCATION_PROBE=started"
+          echo "RUNNER_NAME=$RUNNER_NAME"
+          echo "RUNNER_OS=$RUNNER_OS"
+          echo "RUNNER_TEMP=$RUNNER_TEMP"
