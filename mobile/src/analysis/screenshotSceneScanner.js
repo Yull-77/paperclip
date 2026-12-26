@@ -148,14 +148,86 @@ function spatialRelations(items){
   if(out.length>=160)return out;
  }return out;
 }
-function rowEdgeRuns(grid,threshold,minWidth,maxWidth){
- const runs=[],w=grid.gridWidth,h=grid.gridHeight;
- for(let y=1;y<h;y++){
+function verticalFeatureComponents(grid){
+ const w=grid.gridWidth,h=grid.gridHeight,n=grid.count,seen=new Uint8Array(n),queue=new Int32Array(n),out=[];
+ const minHeight=Math.max(6,Math.ceil(h*.012)),maxWidth=Math.max(3,Math.ceil(w*.13)),minPixels=Math.max(4,Math.ceil(minHeight*.45));
+ const familyAt=i=>{
+  const label=grid.colorLabels[i];
+  if(label===1)return 1;if(label===2)return 2;
+  const hi=Math.max(grid.red[i],grid.green[i],grid.blue[i]),lo=Math.min(grid.red[i],grid.green[i],grid.blue[i]);
+  return grid.gray[i]>=155&&hi-lo<=42?3:0;
+ };
+ for(let start=0;start<n;start++){
+  const family=familyAt(start);if(!family||seen[start])continue;
+  let head=0,tail=0,minX=w,minY=h,maxX=-1,maxY=-1;
+  queue[tail++]=start;seen[start]=1;
+  while(head<tail){
+   const i=queue[head++],x=i%w,y=Math.floor(i/w);
+   minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+    if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;
+    if(nx<0||ny<0||nx>=w||ny>=h)continue;
+    const ni=ny*w+nx;if(seen[ni]||familyAt(ni)!==family)continue;
+    seen[ni]=1;queue[tail++]=ni;
+   }
+  }
+  const width=maxX+1-minX,height=maxY+1-minY;
+  if(tail<minPixels||height<minHeight||width>maxWidth||height/Math.max(1,width)<1.15)continue;
+  out.push({family:family===1?"red":family===2?"green":"neutral",x0:minX,y0:minY,x1:maxX+1,y1:maxY+1,width,height,pixelCount:tail});
+ }
+ return out;
+}
+function locateChartRegion(grid,sourceWidth,sourceHeight){
+ const strokes=verticalFeatureComponents(grid).sort((a,b)=>a.y0-b.y0||a.x0-b.x0);
+ const maxVerticalGap=Math.max(8,Math.ceil(grid.gridHeight*.06)),clusters=[];
+ for(const stroke of strokes){
+  let cluster=clusters[clusters.length-1];
+  if(!cluster||stroke.y0>cluster.y1+maxVerticalGap){
+   cluster={items:[],x0:stroke.x0,x1:stroke.x1,y0:stroke.y0,y1:stroke.y1,red:0,green:0,neutral:0};
+   clusters.push(cluster);
+  }
+  cluster.items.push(stroke);cluster.x0=Math.min(cluster.x0,stroke.x0);cluster.x1=Math.max(cluster.x1,stroke.x1);
+  cluster.y0=Math.min(cluster.y0,stroke.y0);cluster.y1=Math.max(cluster.y1,stroke.y1);
+  if(stroke.family==="red")cluster.red++;else if(stroke.family==="green")cluster.green++;else cluster.neutral++;
+ }
+ const minXSpan=Math.max(12,grid.gridWidth*.22),minYSpan=Math.max(12,grid.gridHeight*.16);
+ let candidateIndex=0;
+ const candidates=clusters.map(cluster=>{
+  const xSpan=cluster.x1-cluster.x0,ySpan=cluster.y1-cluster.y0;
+  const uniqueCenters=new Set(cluster.items.map(v=>Math.round((v.x0+v.x1)/2))).size;
+  const mixedColor=cluster.red>0&&cluster.green>0;
+  if(cluster.items.length<4||uniqueCenters<4||xSpan<minXSpan||ySpan<minYSpan||(!mixedColor&&cluster.items.length<8))return null;
+  const margin=Math.max(4,Math.round(grid.gridHeight*.015));
+  const y0=Math.max(0,cluster.y0-margin),y1=Math.min(grid.gridHeight,cluster.y1+margin);
+  const countScore=Math.min(1,cluster.items.length/12),xScore=Math.min(1,xSpan/(grid.gridWidth*.55));
+  const yScore=Math.min(1,ySpan/(grid.gridHeight*.4)),colorScore=mixedColor?1:.65;
+  const score=+(countScore*.25+xScore*.25+yScore*.25+colorScore*.15+Math.min(1,uniqueCenters/12)*.1).toFixed(4);
+  const region={x0:0,y0,x1:grid.gridWidth,y1};
+  return{
+   id:"chart-region-candidate-"+(++candidateIndex),value:"possible_chart_plot_area",classification:"unconfirmed_chart_region_candidate",
+   status:"candidate_only",confidence:null,geometricScore:score,scoreMeaning:"geometric_evidence_not_probability",
+   coordinates:bounds(region.x0,region.y0,region.x1,region.y1,grid,sourceWidth,sourceHeight),sampleBounds:region,
+   evidence:{verticalFeatureCount:cluster.items.length,distinctXCenters:uniqueCenters,redComponents:cluster.red,greenComponents:cluster.green,
+    neutralComponents:cluster.neutral,horizontalSpanSamples:xSpan,verticalSpanSamples:ySpan,
+    horizontalCoverage:+(xSpan/grid.gridWidth).toFixed(3),verticalCoverage:+(ySpan/grid.gridHeight).toFixed(3)},
+   source:"clustered_narrow_vertical_chromatic_or_neutral_strokes",
+   note:"Кандидат области графика найден по группе узких вертикальных цветовых/контрастных структур. Семантическое подтверждение требует отдельной проверки."
+  };
+ }).filter(Boolean).sort((a,b)=>b.geometricScore-a.geometricScore);
+ return{status:candidates.length?"candidate_region_found":"no_chart_region_candidate_found",count:candidates.length,
+  selected:candidates[0]||null,candidates:candidates.slice(0,3),
+  detection:{verticalFeatureCount:strokes.length,clusterCount:clusters.length,minimumComponents:4,
+   searchMethod:"clustered_vertical_features_with_horizontal_ui_rejection",confidence:null}};
+}
+
+function rowEdgeRuns(grid,threshold,minWidth,maxWidth,region){
+ const runs=[],w=grid.gridWidth,h=grid.gridHeight,x0=region?region.x0:0,x1=region?region.x1:w,y0=Math.max(1,region?region.y0:1),y1=Math.min(h,region?region.y1:h);
+ for(let y=y0;y<y1;y++){
   const segments=[];let start=-1;
   const flush=end=>{if(start>=0){segments.push({y,x0:start,x1:end,width:end-start});start=-1;}};
-  for(let x=0;x<w;x++){const i=y*w+x,a=i-w,gd=Math.abs(grid.gray[i]-grid.gray[a]),cd=(Math.abs(grid.red[i]-grid.red[a])+Math.abs(grid.green[i]-grid.green[a])+Math.abs(grid.blue[i]-grid.blue[a]))/3;
+  for(let x=x0;x<x1;x++){const i=y*w+x,a=i-w,gd=Math.abs(grid.gray[i]-grid.gray[a]),cd=(Math.abs(grid.red[i]-grid.red[a])+Math.abs(grid.green[i]-grid.green[a])+Math.abs(grid.blue[i]-grid.blue[a]))/3;
    const edge=Math.max(gd,cd)>=threshold;if(edge&&start<0)start=x;if(!edge&&start>=0)flush(x);}
-  flush(w);const merged=[];
+  flush(x1);const merged=[];
   for(const segment of segments){const last=merged[merged.length-1];if(last&&segment.x0-last.x1<=2){last.x1=segment.x1;last.width=last.x1-last.x0;}else merged.push({...segment});}
   for(const run of merged)if(run.width>=minWidth&&run.width<=maxWidth)runs.push(run);
  }return runs;
@@ -174,12 +246,16 @@ function rectIoU(a,b){
  const intersection=Math.max(0,r-l)*Math.max(0,bt-t),union=(a.x1-a.x0)*(a.y1-a.y0)+(b.x1-b.x0)*(b.y1-b.y0)-intersection;
  return union>0?intersection/union:0;
 }
-function detectCandlestickGeometry(grid,sourceWidth,sourceHeight){
- const minWidth=2,maxWidth=Math.max(5,Math.min(24,Math.ceil(grid.gridWidth*.06))),maxHeight=Math.max(12,Math.min(80,Math.ceil(grid.gridHeight*.22)));
- const runs=rowEdgeRuns(grid,17,minWidth,maxWidth),byY=new Map(),raw=[];
+function detectCandlestickGeometry(grid,sourceWidth,sourceHeight,region){
+ if(!region)return{status:"unavailable_no_chart_region_candidate",count:0,candidates:[],method:"chart_region_first_geometry",searchScope:"not_run_without_chart_region",
+  limits:["chart_region_not_located","no_candle_candidates_emitted_from_full_frame"],note:"Поиск свечей не выполнялся: область графика не была локализована."};
+ const regionWidth=region.x1-region.x0,regionHeight=region.y1-region.y0;
+
+ const minWidth=2,maxWidth=Math.max(5,Math.min(24,Math.ceil(regionWidth*.06))),maxHeight=Math.max(12,Math.min(80,Math.ceil(regionHeight*.45)));
+ const runs=rowEdgeRuns(grid,17,minWidth,maxWidth,region),byY=new Map(),raw=[];
  for(const run of runs){if(!byY.has(run.y))byY.set(run.y,[]);byY.get(run.y).push(run);}
  for(const top of runs)for(let height=3;height<=maxHeight;height++){
-  const bottomY=top.y+height,bottomRuns=byY.get(bottomY);if(!bottomRuns)continue;
+  const bottomY=top.y+height;if(bottomY>region.y1)continue;const bottomRuns=byY.get(bottomY);if(!bottomRuns)continue;
   let lo=0,hi=bottomRuns.length;while(lo<hi){const mid=(lo+hi)>>1;if(bottomRuns[mid].x1<top.x0-2)lo=mid+1;else hi=mid;}
   for(let k=lo;k<bottomRuns.length&&bottomRuns[k].x0<=top.x1+2;k++){
    const bottom=bottomRuns[k],overlap=Math.max(0,Math.min(top.x1,bottom.x1)-Math.max(top.x0,bottom.x0)),minRun=Math.min(top.width,bottom.width);
@@ -199,7 +275,7 @@ function detectCandlestickGeometry(grid,sourceWidth,sourceHeight){
    const fill=interiorN?interiorDiff/interiorN:0,appearance=interiorN<2?"unresolved":fill>=.55?"filled":fill<=.22?"hollow_or_outline":"mixed_or_unresolved";
    const bodyColor=bodyN?{red:Math.round(bodyR/bodyN),green:Math.round(bodyG/bodyN),blue:Math.round(bodyB/bodyN)}:null;
    const interiorColor=interiorN?{red:Math.round(interiorR/interiorN),green:Math.round(interiorG/interiorN),blue:Math.round(interiorB/interiorN)}:null;
-   const upper=detectWickExtension(grid,x0,x1,top.y,"upper",Math.min(80,top.y),14),lower=detectWickExtension(grid,x0,x1,bottomY,"lower",Math.min(80,grid.gridHeight-bottomY),14);
+   const upper=detectWickExtension(grid,x0,x1,top.y,"upper",Math.min(80,top.y-region.y0),14),lower=detectWickExtension(grid,x0,x1,bottomY,"lower",Math.min(80,region.y1-bottomY),14);
    const topY=top.y-upper,lowerY=Math.min(grid.gridHeight,bottomY+lower),centerX=Math.floor((x0+x1-1)/2);
    const full=bounds(x0,topY,x1,lowerY,grid,sourceWidth,sourceHeight),body=bounds(x0,top.y,x1,bottomY,grid,sourceWidth,sourceHeight);
    const upperBounds=upper?bounds(centerX,topY,centerX+1,top.y,grid,sourceWidth,sourceHeight):null,lowerBounds=lower?bounds(centerX,bottomY,centerX+1,lowerY,grid,sourceWidth,sourceHeight):null;
@@ -223,7 +299,7 @@ function detectCandlestickGeometry(grid,sourceWidth,sourceHeight){
   coordinates:c.coordinates,geometry:{...c.geometryEvidence,centerXSourcePixels:body.x+body.width/2,centerYSourcePixels:body.y+body.height/2},
   source:c.source,note:c.note};});
  return{status:candidates.length?"unconfirmed_candlestick_candidates_found":"no_candlestick_candidates_found",count:candidates.length,candidates,
-  method:"full_frame_rectangular_body_and_wick_geometry",searchScope:"entire_image",
+  method:"rectangular_body_and_wick_geometry_inside_chart_region_candidate",searchScope:"chart_region_candidate",regionSampleBounds:region,
   limits:["candidates_are_not_confirmed_candles","visual_direction_is_not_inferred","no_ohlc_or_price_values_are_claimed",
    "monochrome_and_hollow_body_support_is_geometry_based_and_requires_real_image_validation"],
   note:"Объекты найдены по геометрии всего изображения. Это кандидаты тел свечей и возможных теней, а не подтверждённая семантика."};
@@ -234,12 +310,14 @@ function scanScreenshotScene(input){
  const sw=positiveInt(input.sourceWidth)?input.sourceWidth:input.width,sh=positiveInt(input.sourceHeight)?input.sourceHeight:input.height;
  const maxSide=positiveInt(input.maxSampleSide)?Math.min(input.maxSampleSide,DEFAULT_MAX_SAMPLE_SIDE):DEFAULT_MAX_SAMPLE_SIDE;
  const grid=sample(input,maxSide),maps=tileMaps(grid,sw,sh),colors=colorComponents(grid,sw,sh),lines=lineCandidates(grid,sw,sh);
- const textRegions=textLikeRegions(maps[0],grid,sw,sh),candles=detectCandlestickGeometry(grid,sw,sh),relations=spatialRelations(colors.candidates.slice(0,36).concat(lines.candidates.slice(0,12),textRegions.slice(0,12),candles.candidates.slice(0,24).map(c=>({id:c.id,coordinates:c.coordinates.body})))),flags=[];
+ const chartRegionCandidates=locateChartRegion(grid,sw,sh),selectedChartRegion=chartRegionCandidates.selected;
+ const chartSampleBounds=selectedChartRegion?selectedChartRegion.sampleBounds:null;
+ const textRegions=textLikeRegions(maps[0],grid,sw,sh),candles=detectCandlestickGeometry(grid,sw,sh,chartSampleBounds),relations=spatialRelations(colors.candidates.slice(0,36).concat(lines.candidates.slice(0,12),textRegions.slice(0,12),candles.candidates.slice(0,24).map(c=>({id:c.id,coordinates:c.coordinates.body})))),flags=[];
  if(Math.min(sw,sh)<480)flags.push("low_source_resolution_review");
  if(grid.standardDeviation<8)flags.push("very_low_luminance_variation");
  if(grid.chromaticDensity<.002)flags.push("few_chromatic_pixels_in_sample");
  if(grid.count<4096)flags.push("small_analysis_sample");
- return{schemaVersion:"0.3.0",scanner:"Super Vision Scanner",scannerVersion:"0.2.0",processingMode:"full_frame_multiscale_visual_scan",
+ return{schemaVersion:"0.4.0",scanner:"Super Vision Scanner",scannerVersion:"0.3.0",processingMode:"full_frame_then_chart_region_scoped_geometry",
   source:{analysisWidth:input.width,analysisHeight:input.height,sourceWidth:sw,sourceHeight:sh,
    sampling:{method:"aspect_preserving_uniform_full_frame_center_sampling",gridWidth:grid.gridWidth,gridHeight:grid.gridHeight,sampledPixelCount:grid.count,
     scale:+grid.scale.toFixed(6),sampledFractionOfAnalysisRaster:+(grid.count/(input.width*input.height)).toFixed(4),fullFrameSpatialCoverage:true}},
@@ -250,11 +328,12 @@ function scanScreenshotScene(input){
   colorComponents:{status:colors.totalDetected?"unconfirmed_components_found":"no_chromatic_components_found",count:colors.totalDetected,
    returnedCount:colors.candidates.length,recordsTruncated:colors.recordsTruncated,candidates:colors.candidates},
   lineCandidates:lines,
+  chartRegionCandidates,
   candleCandidates:candles,
   textLikeRegions:{status:textRegions.length?"unconfirmed_regions_found":"no_text_like_regions_found",count:textRegions.length,
    candidates:textRegions,ocrStatus:"not_implemented",recognizedText:null},
   spatialRelations:{status:"geometric_candidate_relations_only",count:relations.length,relations},
-  semanticRecognition:{status:"partial_unconfirmed_geometry",chartRegion:null,candles:candles.candidates,candleBodies:null,candleWicks:null,
+  semanticRecognition:{status:"partial_unconfirmed_geometry",chartRegion:selectedChartRegion,candles:candles.candidates,candleBodies:null,candleWicks:null,
    priceScale:null,timeScale:null,indicatorIdentity:null,instrument:null,timeframe:null},
   ocr:{status:"not_implemented",recognizedText:null,textRegions:textRegions.map(x=>x.id)},
   tradingAnalysis:{status:"outside_scanner_scope",signals:null,direction:null,entryDecision:null}};

@@ -1,3 +1,14 @@
+## Super Vision Scanner v0.6.5 — chart-region localization candidate (2026-12-27)
+
+- Candidate branch: candidate/v0.6.5-chart-region-localization; baseline: candidate/v0.6.4-aspect-preserving-sampling at 1bdce8fa6d4d2b7972b205af06c7b8b06e179362.
+- Adds a chart-band proposal stage using clustered narrow vertical chromatic/bright-neutral structures and rejects broad horizontal UI controls from the feature set.
+- Candle geometry is evaluated only inside the proposed chart band. If no region is found, candle search does not run over the full screenshot.
+- Region and candle results remain candidate-only; no direction, OHLC, signals or entry decisions are produced.
+- Synthetic coverage includes a chart with header and bottom trade buttons, a buttons-only negative case, and monochrome/colored candle geometry. Full suite/device accuracy remain pending.
+- Immutable snapshot: versions/v0.6.5/. Candidate only; v0.6.4, main and approved working version unchanged.
+
+---
+
 ## Super Vision Scanner v0.6.4 — aspect-preserving sampling candidate (2026-12-27)
 
 - Candidate branch: candidate/v0.6.4-aspect-preserving-sampling; baseline: candidate/v0.6.3-independent-ocr-pipeline at b8d81b151aff583f29f21c1d265db7353ab9d4b7.

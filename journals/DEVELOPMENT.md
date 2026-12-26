@@ -1,3 +1,15 @@
+## 2026-12-27 — v0.6.5 chart-region localization before candle geometry
+
+- Baseline: candidate/v0.6.4-aspect-preserving-sampling at 1bdce8fa6d4d2b7972b205af06c7b8b06e179362.
+- Added vertical feature extraction for narrow, elongated red/green and bright neutral components. Horizontal UI blocks are excluded by width/height geometry.
+- Groups features by vertical proximity and requires distinct horizontal positions plus minimum horizontal and vertical coverage before proposing a full-width chart band.
+- Maps the proposed band to source-image pixel coordinates. The region remains an unconfirmed candidate with null confidence and geometric evidence only.
+- Restricts candlestick body/wick geometry to the selected band. When no band is found, it returns an explicit unavailable status and emits no whole-screen candle candidates.
+- Adds synthetic Pocket-Option-like positive/negative fixtures; app version 0.6.5, iOS build 28.
+- Automated suite, Expo export, Snack publication/import verification and physical iPhone retest are tracked separately. Candidate only.
+
+---
+
 ## 2026-12-27 — v0.6.4 aspect-preserving sampling correction
 
 - Baseline: candidate/v0.6.3-independent-ocr-pipeline at b8d81b151aff583f29f21c1d265db7353ab9d4b7.

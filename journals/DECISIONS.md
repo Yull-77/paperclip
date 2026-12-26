@@ -106,3 +106,10 @@ Date: 2026-12-27
 Status: Adopted for v0.6.4 candidate; automated/device checks pending
 
 Every screenshot-analysis grid must be derived from a single uniform scale factor based on the longest input side. Width and height must not be independently capped, because that alters candle proportions and distances. Source-coordinate mapping remains relative to the original raster. The maximum side remains a performance bound, not a semantic-resolution guarantee. This correction does not itself establish chart or candle recognition.
+
+## DEC-0015 — Localize a chart band before producing candle-geometry candidates
+
+Date: 2026-12-27
+Status: Adopted for v0.6.5 candidate; real-image validation pending
+
+The full screenshot remains available to the perception map, but candle-geometry search must be scoped to a proposed chart band. The proposal uses clusters of narrow, elongated vertical chromatic or bright-neutral structures; wide horizontal controls do not qualify as vertical features. The proposal and resulting candle shapes remain unconfirmed until checked against labelled real screenshots. If the chart band cannot be proposed, do not run candle detection across the entire UI. This prevents the interface from being silently treated as market structure.

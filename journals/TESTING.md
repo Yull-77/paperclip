@@ -1,3 +1,24 @@
+## TEST-0047 — v0.6.5 chart-region localization and scoped candle scan
+
+Date: 2026-12-27
+Branch: candidate/v0.6.5-chart-region-localization
+Base commit: 1bdce8fa6d4d2b7972b205af06c7b8b06e179362
+
+### Added test coverage
+- [ ] Positive synthetic screenshot: chart candles in a central band, colored header detail and broad green/red trade buttons below. Expect a chart-region candidate between the header and trade panel.
+- [ ] Candle geometry candidates must all fall inside the selected chart band.
+- [ ] Buttons-only negative screenshot must not create a chart region or candle candidates.
+- [ ] Existing filled, hollow and colored candle fixtures must first localize a chart band, then find candle candidates within it.
+- [ ] Existing full mobile test suite.
+- [ ] Expo SDK 58 iOS JavaScript export.
+- [ ] Candidate-specific Snack editor import/publication state and physical iPhone retest.
+- [ ] Compare selected source-image rectangle with manually inspected chart boundaries on several real screenshots; measure false-positive and missed-region rates.
+
+### Verification status
+Regression tests have been added; execution is pending. A chart-region candidate is not semantic confirmation. No real-screenshot precision/recall or device-verification claim is made.
+
+---
+
 ## TEST-0046 — v0.6.4 aspect-preserving sampling regression
 
 Date: 2026-12-27

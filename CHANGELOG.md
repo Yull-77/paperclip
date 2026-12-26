@@ -1,3 +1,17 @@
+## v0.6.5 — 2026-12-27 — Chart-region localization before candle geometry
+
+Status: separate candidate; not promoted to main.
+
+- Base: v0.6.4 at 1bdce8fa6d4d2b7972b205af06c7b8b06e179362.
+- Adds a chart-region proposal stage to Super Vision Scanner. It groups narrow, elongated red/green and bright-neutral vertical pixel structures across the image, requiring multiple distinct x positions and meaningful horizontal/vertical coverage.
+- Broad horizontal colored controls are not eligible vertical features. The detected candidate is a full-width vertical band, mapped back to original screenshot pixels.
+- The candlestick-geometry pass now runs only inside that candidate band. If no chart band is found, full-frame candle search is skipped rather than returning UI controls as candle candidates.
+- Supports both chromatic candles and bright neutral / hollow candle shapes at the visual-feature stage. Candidate region and candles remain unconfirmed, with null confidence; geometric score is not probability.
+- Adds a synthetic Pocket-Option-like frame test with header details and wide green/red trading buttons, a no-chart/buttons-only negative test, and chart-region assertions for existing monochrome candle fixtures.
+- App/package version 0.6.5; iOS build 28. Existing v0.6.4 aspect-preserving sampling retained.
+- Actual precision/recall on user screenshots, Snack publication/opening, Expo Go retest and physical iPhone performance remain unverified until separately recorded.
+- Adds immutable versions/v0.6.5/ snapshot. v0.6.4, earlier snapshots and main remain unchanged.
+
 ## v0.6.4 — 2026-12-27 — Aspect-preserving screenshot sampling
 
 Status: separate candidate; not promoted to main.

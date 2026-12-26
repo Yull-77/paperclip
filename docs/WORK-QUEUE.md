@@ -26,6 +26,8 @@ Prioritization: blockers first, then prerequisites, then dependent capabilities.
 
 | W-020 | P1 | Correct aspect-ratio distortion in Screenshot Vision and Super Vision sampling grids | Implemented in v0.6.4 candidate; regression tests added but execution and device validation pending | W-004 |
 
+| W-021 | P1 | Localize chart band before candle-geometry search; keep UI controls outside the candle pass | Implemented in v0.6.5 candidate; automated execution and real-image/device validation pending | W-013 |
+
 ## Queue rules
 
 - A P0 blocker is handled before feature expansion.

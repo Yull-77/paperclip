@@ -234,7 +234,7 @@ export default function App() {
             </Text>
           </View>
           <View style={styles.versionBadge}>
-            <Text style={styles.versionText}>v0.6.4</Text>
+            <Text style={styles.versionText}>v0.6.5</Text>
           </View>
         </View>
 
@@ -455,7 +455,18 @@ export default function App() {
             <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Пространственный охват</Text><Text style={styles.visionMetricValue}>100% кадра · выборочная сетка</Text></View>
             <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Образцы / сетка</Text><Text style={styles.visionMetricValue}>{sceneScan.source.sampling.sampledPixelCount} · {sceneScan.source.sampling.gridWidth} × {sceneScan.source.sampling.gridHeight}</Text></View>
             <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Цветовые компоненты</Text><Text style={styles.visionMetricValue}>{sceneScan.colorComponents.count}</Text></View>
-            <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Кандидаты геометрии свечей</Text><Text style={styles.visionMetricValue}>{sceneScan.candleCandidates.count}</Text></View>
+             <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Кандидат области графика</Text><Text style={styles.visionMetricValue}>{sceneScan.chartRegionCandidates.count}</Text></View>
+             {sceneScan.chartRegionCandidates.selected ? (
+               <View style={styles.visionRegion}>
+                 <Text style={styles.visionRegionTitle}>ОБЛАСТЬ ГРАФИКА · НЕ ПОДТВЕРЖДЕНА</Text>
+                 <Text style={styles.visionRegionText}>X {sceneScan.chartRegionCandidates.selected.coordinates.sourcePixels.x}, Y {sceneScan.chartRegionCandidates.selected.coordinates.sourcePixels.y} · {sceneScan.chartRegionCandidates.selected.coordinates.sourcePixels.width} × {sceneScan.chartRegionCandidates.selected.coordinates.sourcePixels.height} px</Text>
+                 <Text style={styles.visionRegionText}>Вертикальных структур {sceneScan.chartRegionCandidates.selected.evidence.verticalFeatureCount} · красных {sceneScan.chartRegionCandidates.selected.evidence.redComponents} · зелёных {sceneScan.chartRegionCandidates.selected.evidence.greenComponents}</Text>
+                 <Text style={styles.visionRegionText}>Геометрический балл {sceneScan.chartRegionCandidates.selected.geometricScore} · не вероятность</Text>
+               </View>
+             ) : (
+               <Text style={styles.visionDisclaimer}>Область графика не локализована. Поиск свечей по всему экрану не выполняется, чтобы не принимать элементы интерфейса за свечи.</Text>
+             )}
+            <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Кандидаты геометрии свечей внутри области</Text><Text style={styles.visionMetricValue}>{sceneScan.candleCandidates.count}</Text></View>
             <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Линейные фрагменты</Text><Text style={styles.visionMetricValue}>H {sceneScan.lineCandidates.horizontalCount} · V {sceneScan.lineCandidates.verticalCount}</Text></View>
             <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Текстоподобные области</Text><Text style={styles.visionMetricValue}>{sceneScan.textLikeRegions.count}</Text></View>
             <Text style={styles.visionSubheading}>Многоуровневая карта</Text>
@@ -575,7 +586,7 @@ export default function App() {
         </View>
 
         <Text style={styles.footer}>
-          Binary Intelligence · v0.6.4 · 26.12.2026
+          Binary Intelligence · v0.6.5 · 26.12.2026
         </Text>
       </ScrollView>
     </SafeAreaView>
