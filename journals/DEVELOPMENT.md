@@ -621,3 +621,14 @@ Verification at implementation:
 - Because all prior variants had zero chart/candle candidates, suppression and candle preservation remain unproven. H4/D3 and a full-resolution positive baseline remain pending.
 - Recorded in TEST-0038. No code changed.
 
+
+
+## 2026-12-26 — Controlled v0.5.6 H4 result received
+
+- User ran the 4 px magenta horizontal overlay variant on iPhone.
+- Analysis reported 0 chart regions, H=0/V=0 line candidates, 0 candle-shape candidates and 2 visual-detail regions.
+- Metrics: contrast 20/255; edge activity 3.1%; mean luminance 38.85/255.
+- The second detail region remained X=336,Y=139,68×140. It is unclassified and does not confirm a chart/candle object.
+- H4 matches the zero chart/candle candidate baseline; suppression and candle preservation remain unproven. D3 and a full-resolution positive baseline remain pending.
+- Recorded in TEST-0039. No code changed.
+
