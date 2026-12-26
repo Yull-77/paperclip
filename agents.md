@@ -74,6 +74,17 @@ Do not bundle unrelated improvements into one change. Do not claim completion wh
 ### Expo Go as the primary manual/device verification route
 ### Expo Snack link as the default iPhone launch workflow
 
+### Mandatory rule: test the app through a direct Expo Snack link in Expo Go
+
+- The agreed and required workflow for manual app verification is: prepare the exact candidate in **Expo Snack**, publish it, send the user its **direct Snack URL**, and have the user tap that link on the iPhone so the app opens in **Expo Go**.
+- **Do not use GitHub Actions Runner to publish the Snack, launch the app, or conduct/replace the user's manual iPhone verification.** Do not wait for a Runner, rerun a Runner job, or troubleshoot Runner allocation as a prerequisite for this normal test flow.
+- The user must not be asked to use a computer, terminal, local Expo server, Git, or Node.js for this normal check.
+- The direct Snack URL must belong to the exact candidate version and source commit being tested. Never substitute an older Snack link.
+- Record these as separate states: Snack published and URL obtained; link opened in Expo Go; user tested the candidate on iPhone; device verification accepted and recorded.
+- If direct Snack publication cannot be completed with the available publishing capability, report that exact blocker. **Do not switch to a Runner-based workflow or shift computer-based setup to the user.**
+- Other automated checks, when separately available, may be reported independently; they do not replace the direct Snack → Expo Go manual test.
+
+
 - For the user's normal iPhone testing workflow, prepare and publish the exact candidate application source as an **Expo Snack**, then send the user the direct Snack URL. The user opens that link on the iPhone in **Expo Go**.
 - This is the default workflow; **do not require the user to have a computer, install Git/Node.js, run terminal commands, clone the repository, or start a local Expo server** to perform an ordinary candidate preview or manual check.
 - The agent is responsible for preparing the candidate-specific Snack from the intended branch and commit, including the required app source files and compatible dependency configuration. Do not send a link to a different version as a substitute.
