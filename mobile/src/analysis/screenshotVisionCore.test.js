@@ -125,6 +125,39 @@ test("uses a 512-side default sampling grid for tall analysis images",()=>{
  assert.equal(r.source.sampling.gridHeight,512);
  assert.equal(r.source.sampling.sampledPixelCount,473*512);
 });
+
+test("preserves chart-region and line candidates on a 473x512 high-resolution portrait grid",()=>{
+ const pixels=raster(473,512,(x,y)=>{
+  if(x>=24&&x<449&&y>=40&&y<472){
+   const detail=((Math.floor(x/3)+Math.floor(y/4))%2)===0;
+   const grid=(x%40<2)||(y%45<2);
+   const v=grid?230:(detail?210:36);
+   return[v,v,v];
+  }
+  return[18,18,18];
+ });
+ const r=analyzeScreenshotRaster({pixels,width:473,height:512,sourceWidth:946,sourceHeight:1024});
+ assert.equal(r.source.sampling.gridWidth,473);
+ assert.equal(r.source.sampling.gridHeight,512);
+ assert.equal(r.chartRegionCandidates.status,"candidate_regions_found");
+ assert.ok(r.chartRegionCandidates.regions.length>0);
+ assert.equal(r.lineCandidates.status,"line_candidates_found");
+ assert.ok(r.lineCandidates.horizontalCount>0);
+ assert.ok(r.lineCandidates.verticalCount>0);
+ for(const line of r.lineCandidates.lines){
+  assert.equal(line.classification,"unconfirmed_visual_line_candidate");
+  assert.equal(line.status,"candidate_only");
+  assert.equal(line.confidence,null);
+  const bounds=line.coordinates.sourcePixels;
+  assert.ok(bounds.x>=0&&bounds.y>=0&&bounds.x+bounds.width<=946&&bounds.y+bounds.height<=1024);
+ }
+ assert.equal(r.recognition.candles,null);
+ assert.equal(r.recognition.candleBodies,null);
+ assert.equal(r.recognition.candleWicks,null);
+ assert.equal(r.recognition.gridLines,null);
+ assert.equal(r.tradeSignals.status,"disabled");
+});
+
 test("caps the analysis sampling grid",()=>{
  const r=analyzeScreenshotRaster({pixels:raster(540,360,()=>[100,110,120]),width:540,height:360,maxSampleSide:9999});
  assert.ok(r.source.sampling.gridWidth<=512&&r.source.sampling.gridHeight<=512);

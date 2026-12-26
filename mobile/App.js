@@ -175,7 +175,7 @@ export default function App() {
             </Text>
           </View>
           <View style={styles.versionBadge}>
-            <Text style={styles.versionText}>v0.5.4</Text>
+            <Text style={styles.versionText}>v0.5.5</Text>
           </View>
         </View>
 
@@ -410,7 +410,7 @@ export default function App() {
         </View>
 
         <Text style={styles.footer}>
-          Binary Intelligence · v0.5.4 · 26.12.2026
+          Binary Intelligence · v0.5.5 · 26.12.2026
         </Text>
       </ScrollView>
     </SafeAreaView>
