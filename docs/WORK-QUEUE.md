@@ -8,7 +8,7 @@ Prioritization: blockers first, then prerequisites, then dependent capabilities.
 | W-001 | P0 | Resolve Snack/runtime module-resolution blocker without removing persistence | COMPLETE — v0.4.7 launches on physical iPhone without FileSystem; persistence preserved with AsyncStorage | v0.4.6 |
 | W-002 | P0 | Verify screenshot save, full restart restore, replace, and delete on physical iPhone | COMPLETE — all lifecycle tests passed on iPhone, including clear and confirmed absence after restart; 4.86 MB JPEG smoke test passed | W-001 |
 | W-003 | P1 | Inspect source and define the next app-code version scope | Completed for v0.4.0 scope | W-002 |
-| W-004 | P1 | Research screenshot recognition feasibility and define observation schema | IN PROGRESS — v0.4.9 uses bounded local JPEG decoding and unconfirmed pixel-detail candidates; full chart recognition not implemented | W-002 |
+| W-004 | P1 | Research screenshot recognition feasibility and define observation schema | IN PROGRESS — v0.5.0 adds unconfirmed chart-region geometry proposals; no labelled-set or device validation yet | W-002 |
 | W-005 | P1 | Catalogue required data inputs for each existing analytical engine | Not started | Source project access |
 | W-006 | P1 | Define market-data gap analysis and approved provider requirements | Not started | W-005 |
 | W-007 | P2 | Integrate Binary Indicator Lab through a separate adapter | Not started | W-005, W-006 |

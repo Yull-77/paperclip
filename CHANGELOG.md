@@ -1,3 +1,12 @@
+## v0.5.0 — 2026-12-26 — Stage 3.2 chart-region geometry candidates
+
+- Base: v0.4.9 commit c631b4d27fe33fa66d76cc3f7fafb681b2473d6b; candidate branch only.
+- Adds geometry-based proposals for large connected pixel-detail regions that may correspond to the chart plot area.
+- Candidate output includes normalized and original-image pixel coordinates, geometric evidence and a ranking score.
+- Every proposal remains `unconfirmed_candidate` / `candidate_only`; confidence remains null. Geometric score is not a probability or recognition confidence.
+- No confirmed chart classification, candle/body/wick recognition, OHLC extraction, axes, labels, indicators, symbol/timeframe recognition or trade signals.
+- Automated checks, labelled screenshot evaluation and physical iPhone validation remain pending.
+
 ## v0.4.9 — 2026-12-26 — Stage 3.1 pure-JS decoder correction
 
 - Base v0.4.8 commit 92a86c27a1caa9d4b079d3db4e164892895a7a42.

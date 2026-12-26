@@ -59,3 +59,8 @@ Every application code change receives a new version and a separate immutable sn
 ## Important limitations
 
 The app currently imports and displays a screenshot; it does not yet recognize candles or levels and does not run either analytical engine. It must not fabricate market data or trading signals.
+
+
+## Current development candidate: v0.5.0
+
+The next Screenshot Vision increment proposes unconfirmed chart-region geometry candidates using local pixel details. These are not confirmed chart recognition and are not market data. No candle/OHLC recognition or trade signals are enabled. See `versions/v0.5.0/VERIFICATION.md`.

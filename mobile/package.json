@@ -1,6 +1,6 @@
 {
   "name": "binary-intelligence-mobile",
-  "version": "0.4.9",
+  "version": "0.5.0",
   "private": true,
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
@@ -18,5 +18,5 @@
     "jpeg-js": "0.4.4",
     "base64-js": "1.5.1"
   },
-  "description": "Binary Intelligence v0.4.9 — bounded local pixel metrics with pure JavaScript JPEG decoding."
+  "description": "Binary Intelligence v0.5.0 — unconfirmed chart-region geometry candidates from local screenshot pixels."
 }

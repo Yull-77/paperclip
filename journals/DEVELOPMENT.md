@@ -350,3 +350,22 @@ Changes:
 
 The original v0.3.0 persistent-storage source and snapshot were not modified or deleted. This preview is not promoted to main and does not resolve KI-0001.
 
+
+
+## 2026-12-26 — v0.5.0 Stage 3.2 chart-region geometry proposals
+
+**Branch:** candidate/v0.5.0-chart-region-candidates  
+**Baseline:** v0.4.9 at c631b4d27fe33fa66d76cc3f7fafb681b2473d6b.
+
+Implementation increment:
+- Reuses v0.4.9's bounded local JPEG raster and connected pixel-detail components.
+- Adds broad geometric gates using region size, aspect ratio, component coverage and local activity.
+- Maps candidate bounds into original screenshot pixel coordinates.
+- Exposes up to three ranked candidates in the app.
+- Keeps all candidates unconfirmed, candidate_only and confidence=null; geometricScore is not recognition confidence.
+- No chart classification, candle recognition, OHLC extraction, axis/label/indicator reading, symbol/timeframe identification or trading signals.
+
+Verification at implementation:
+- Automated suite and Expo iOS export: pending.
+- Previous v0.4.9 Actions runs failed before runner allocation (runner_id=0; no steps/logs), so no test command result is available.
+- Physical iPhone and labelled-sample validation: pending.

@@ -1,3 +1,19 @@
+## TEST-0020 — v0.5.0 Stage 3.2 chart-region geometry candidate proposals
+
+Branch: candidate/v0.5.0-chart-region-candidates; baseline: c631b4d27fe33fa66d76cc3f7fafb681b2473d6b.
+
+- [ ] Pure vision-core tests, including synthetic chart-like region and full-frame-noise rejection.
+- [ ] Full mobile unit suite.
+- [ ] Expo iOS export.
+- [ ] Snack dependency resolution/publication.
+- [ ] Physical iPhone JPEG decode and candidate coordinate inspection against the original screenshot.
+- [ ] Labelled real chart and non-chart screenshots; measure proposal coverage and false-candidate rate.
+- [ ] Stage 2 screenshot save/restore/replace/clear regression.
+- [ ] Confirm all chart candidates remain unconfirmed and no trade signals are exposed.
+
+Prior v0.4.9 validation attempts: GitHub run 51896373474 and 51896373385 both terminated before job runner assignment (runner_id=0; no runner name, no workflow steps, no downloadable logs). This does not establish that npm tests or Expo export failed; those commands did not run. Re-run was accepted by GitHub but runner allocation failed again. Code/build status remains unverified.
+
+Physical-device validation: NOT STARTED for v0.5.0.
 ## TEST-0019 — v0.4.9 Stage 3.1 decoder correction
 
 Branch: candidate/v0.4.9-purejs-jpeg-pixel-decoder; base: 92a86c27a1caa9d4b079d3db4e164892895a7a42.

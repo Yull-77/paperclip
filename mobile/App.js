@@ -48,7 +48,7 @@ export default function App() {
       });
       if (shouldCommit()) {
         setVisionAnalysis(report);
-        setVisionStatus("Пиксельная оценка завершена. Области детализации пока не подтверждены как график.");
+        setVisionStatus("Пиксельная оценка завершена. Геометрические кандидаты области графика требуют проверки и не подтверждены.");
       }
     } catch (error) {
       if (shouldCommit()) {
@@ -298,6 +298,24 @@ export default function App() {
                   <Text style={styles.visionMetricLabel}>Копия для анализа</Text>
                   <Text style={styles.visionMetricValue}>{visionAnalysis.source.analysisWidth} × {visionAnalysis.source.analysisHeight} px</Text>
                 </View>
+                <Text style={styles.visionSubheading}>Кандидаты области графика: {visionAnalysis.chartRegionCandidates.regions.length}</Text>
+                {visionAnalysis.chartRegionCandidates.regions.length ? (
+                  visionAnalysis.chartRegionCandidates.regions.map(region => (
+                    <View key={region.id} style={styles.visionRegion}>
+                      <Text style={styles.visionRegionTitle}>{region.id} · НЕ ПОДТВЕРЖДЕНО</Text>
+                      <Text style={styles.visionRegionText}>
+                        X {region.coordinates.sourcePixels.x}, Y {region.coordinates.sourcePixels.y}
+                        {" · "} {region.coordinates.sourcePixels.width} × {region.coordinates.sourcePixels.height} px
+                      </Text>
+                      <Text style={styles.visionRegionText}>
+                        Геометрическая оценка {region.geometricScore.toFixed(3)} · не вероятность распознавания
+                      </Text>
+                    </View>
+                  ))
+                ) : (
+                  <Text style={styles.visionDisclaimer}>Геометрический кандидат не найден. Это не доказывает, что графика на изображении нет.</Text>
+                )}
+                <Text style={styles.visionDisclaimer}>Кандидаты построены по геометрии пиксельной детализации. Ни один участок не подтверждён как график.</Text>
                 <Text style={styles.visionSubheading}>Кандидаты областей детализации: {visionAnalysis.regionCandidates.regions.length}</Text>
                 {visionAnalysis.regionCandidates.regions.slice(0,3).map(region => (
                   <View key={region.id} style={styles.visionRegion}>
@@ -309,7 +327,7 @@ export default function App() {
                   </View>
                 ))}
                 <Text style={styles.visionDisclaimer}>
-                  Это измерения пикселей и поиск участков с визуальной детализацией. Они не распознают график, свечи, OHLC, шкалы, подписи или индикаторы.
+                  Эти показатели не распознают свечи, OHLC, шкалы, подписи или индикаторы. Все кандидаты области графика остаются неподтверждёнными.
                 </Text>
               </>
             ) : (

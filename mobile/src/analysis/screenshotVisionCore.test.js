@@ -59,6 +59,28 @@ test("maps resized analysis coordinates back to the original image frame",()=>{
  assert.ok(b.y <= 300 && b.y + b.height >= 120);
  assert.ok(b.width > 0 && b.height > 0);
 });
+test("proposes chart-region geometry without confirming recognition",()=>{
+ const pixels=raster(256,256,(x,y)=>{
+  if(x>=32&&x<224&&y>=24&&y<232){const g=(x%24<2)||(y%24<2),c=(x%29>=7&&x%29<=10&&y%37<18),v=g||c?235:42;return[v,v,v];}
+  return[8,8,8];
+ });
+ const r=analyzeScreenshotRaster({pixels,width:256,height:256,sourceWidth:1024,sourceHeight:1024}), candidate=r.chartRegionCandidates.regions[0];
+ assert.equal(r.chartRegionCandidates.status,"candidate_regions_found");
+ assert.ok(candidate); assert.equal(candidate.value,"possible_chart_plot_area");
+ assert.equal(candidate.classification,"unconfirmed_candidate"); assert.equal(candidate.status,"candidate_only");
+ assert.equal(candidate.confidence,null); assert.ok(candidate.geometricScore>0&&candidate.geometricScore<=1);
+ assert.ok(candidate.coordinates.sourcePixels.x>=0);
+ assert.ok(candidate.coordinates.sourcePixels.x+candidate.coordinates.sourcePixels.width<=1024);
+ assert.ok(candidate.coordinates.sourcePixels.y+candidate.coordinates.sourcePixels.height<=1024);
+ assert.equal(r.recognition.chartRegion,"not_confirmed"); assert.equal(r.tradeSignals.status,"disabled");
+});
+test("does not propose a full-frame textured image as a chart region",()=>{
+ const pixels=raster(240,160,(x,y)=>((x%7<2)||(y%9<2))?[240,240,240]:[10,10,10]);
+ const r=analyzeScreenshotRaster({pixels,width:240,height:160});
+ assert.equal(r.chartRegionCandidates.status,"no_candidate_found"); assert.deepEqual(r.chartRegionCandidates.regions,[]);
+ assert.equal(r.recognition.status,"not_implemented"); assert.equal(r.recognition.chartRegion,"not_confirmed");
+ assert.equal(r.tradeSignals.status,"disabled");
+});
 test("caps the analysis sampling grid",()=>{
  const r=analyzeScreenshotRaster({pixels:raster(540,360,()=>[100,110,120]),width:540,height:360,maxSampleSide:9999});
  assert.ok(r.source.sampling.gridWidth<=512&&r.source.sampling.gridHeight<=512);

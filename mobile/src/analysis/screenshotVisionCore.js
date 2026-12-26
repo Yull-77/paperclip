@@ -90,13 +90,44 @@ function componentsOfActiveTiles(tileGrid) {
     if (group.length < 3) continue;
     const b = group.reduce((a,t) => ({
       x0: Math.min(a.x0,t.x0), y0: Math.min(a.y0,t.y0),
-      x1: Math.max(a.x1,t.x1), y1: Math.max(a.y1,t.y1), score: a.score+t.score,
-    }), {x0:Infinity,y0:Infinity,x1:0,y1:0,score:0});
+      x1: Math.max(a.x1,t.x1), y1: Math.max(a.y1,t.y1),
+      tileX0: Math.min(a.tileX0,t.x), tileY0: Math.min(a.tileY0,t.y),
+      tileX1: Math.max(a.tileX1,t.x), tileY1: Math.max(a.tileY1,t.y),
+      score: a.score+t.score,
+    }), {x0:Infinity,y0:Infinity,x1:0,y1:0,tileX0:Infinity,tileY0:Infinity,tileX1:0,tileY1:0,score:0});
     const width = b.x1-b.x0, height = b.y1-b.y0;
     if (width < 2 || height < 2) continue;
-    result.push({...b,width,height,tileCount:group.length,activityScore:b.score/group.length});
+    result.push({...b,width,height,tileWidth:b.tileX1-b.tileX0+1,tileHeight:b.tileY1-b.tileY0+1,tileCount:group.length,activityScore:b.score/group.length});
   }
   return result.sort((a,b) => (b.width*b.height-a.width*a.height) || (b.activityScore-a.activityScore));
+}
+function clamp01(value) { return Math.max(0, Math.min(1, value)); }
+function buildChartRegionCandidates(components, grid, sourceWidth, sourceHeight) {
+  const gridArea=grid.gridWidth*grid.gridHeight;
+  const candidates=components.map(c=>{
+    const normalized={x:c.x0/grid.gridWidth,y:c.y0/grid.gridHeight,width:c.width/grid.gridWidth,height:c.height/grid.gridHeight};
+    const aspectRatio=c.width/c.height, areaFraction=c.width*c.height/gridArea;
+    const widthFraction=normalized.width, heightFraction=normalized.height;
+    const tileBoundsArea=c.tileWidth*c.tileHeight, tileCoverage=tileBoundsArea?c.tileCount/tileBoundsArea:0;
+    // Broad geometry gates only; this does not recognize a chart.
+    const eligible=c.tileCount>=4&&widthFraction>=0.4&&heightFraction>=0.2&&areaFraction>=0.08&&areaFraction<=0.9&&aspectRatio>=0.45&&aspectRatio<=6.5&&tileCoverage>=0.2;
+    if(!eligible)return null;
+    const sizeScore=clamp01((areaFraction-0.08)/0.32), widthScore=clamp01(widthFraction/0.75), heightScore=clamp01(heightFraction/0.7);
+    const shapeScore=1-clamp01(Math.abs(Math.log(aspectRatio/1.5))/2.5), coverageScore=clamp01(tileCoverage), activityScore=clamp01(c.activityScore);
+    const geometricScore=sizeScore*0.25+widthScore*0.15+heightScore*0.15+shapeScore*0.15+coverageScore*0.2+activityScore*0.1;
+    const x0=Math.max(0,Math.min(sourceWidth-1,Math.floor(normalized.x*sourceWidth)));
+    const y0=Math.max(0,Math.min(sourceHeight-1,Math.floor(normalized.y*sourceHeight)));
+    const x1=Math.max(x0+1,Math.min(sourceWidth,Math.ceil((normalized.x+normalized.width)*sourceWidth)));
+    const y1=Math.max(y0+1,Math.min(sourceHeight,Math.ceil((normalized.y+normalized.height)*sourceHeight)));
+    return {normalized,sourcePixels:{x:x0,y:y0,width:x1-x0,height:y1-y0},aspectRatio:Number(aspectRatio.toFixed(3)),areaFraction:Number(areaFraction.toFixed(4)),widthFraction:Number(widthFraction.toFixed(4)),heightFraction:Number(heightFraction.toFixed(4)),tileCoverage:Number(tileCoverage.toFixed(4)),activeTileCount:c.tileCount,geometricScore:Number(geometricScore.toFixed(4))};
+  }).filter(Boolean).sort((a,b)=>b.geometricScore-a.geometricScore);
+  return candidates.slice(0,3).map((c,i)=>({
+    id:"chart-region-candidate-"+(i+1),value:"possible_chart_plot_area",classification:"unconfirmed_candidate",
+    coordinates:{normalized:c.normalized,sourcePixels:c.sourcePixels},confidence:null,geometricScore:c.geometricScore,
+    evidence:{aspectRatio:c.aspectRatio,areaFraction:c.areaFraction,widthFraction:c.widthFraction,heightFraction:c.heightFraction,tileCoverage:c.tileCoverage,activeTileCount:c.activeTileCount},
+    source:"local_pixel_texture_and_region_geometry",status:"candidate_only",
+    note:"Геометрический кандидат; не подтверждён как область графика."
+  }));
 }
 function metric(value, unit) {
   return { value, unit, coordinates: null, confidence: null, source: "decoded_rgba_pixels", status: "measured" };
@@ -108,6 +139,7 @@ function analyzeScreenshotRaster(input) {
   const maxSide = positiveInt(input.maxSampleSide) ? Math.min(input.maxSampleSide,512) : MAX_SAMPLE_SIDE;
   const grid = makeGrid(input.pixels,input.width,input.height,maxSide);
   const components = componentsOfActiveTiles(tileActivity(grid));
+  const chartRegions = buildChartRegionCandidates(components,grid,sourceWidth,sourceHeight);
   const regions = components.slice(0,5).map((c,i) => {
     const normalized = {x:c.x0/grid.gridWidth,y:c.y0/grid.gridHeight,width:c.width/grid.gridWidth,height:c.height/grid.gridHeight};
     return {
@@ -162,6 +194,11 @@ function analyzeScreenshotRaster(input) {
       classification:"unconfirmed",
       regions,
       note:"Области с локальной визуальной детализацией; не подтверждены как график.",
+    },
+    chartRegionCandidates:{
+      status:chartRegions.length ? "candidate_regions_found" : "no_candidate_found",
+      classification:"unconfirmed",regions:chartRegions,
+      note:"Геометрический поиск крупных областей детализации. Ни одна область не подтверждена как график.",
     },
     recognition:{
       status:"not_implemented",chartRegion:"not_confirmed",candles:null,candleBodies:null,candleWicks:null,

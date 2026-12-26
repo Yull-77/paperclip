@@ -29,3 +29,11 @@ Never edit a historical snapshot in place and never delete one. A correction or 
 - `versions/v0.4.8/` — Stage 3.1 bounded local RGBA pixel metrics and unconfirmed visual-detail candidates; chart/candle recognition and physical-device validation pending.
 
 - `versions/v0.4.9/` — Stage 3.1 pure-JS JPEG decoder correction; validation pending.
+
+
+## v0.5.0 — Screenshot Vision chart-region candidate proposals
+
+- Branch: candidate/v0.5.0-chart-region-candidates
+- Base: v0.4.9 at c631b4d27fe33fa66d76cc3f7fafb681b2473d6b
+- Candidate-only geometry proposals; never treated as confirmed chart region or trade input.
+- Immutable source snapshot: `versions/v0.5.0/`

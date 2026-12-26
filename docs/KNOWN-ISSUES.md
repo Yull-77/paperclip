@@ -123,3 +123,8 @@ v0.4.8 measures pixel luminance/contrast/edge activity and extracts connected vi
 ## KI-0009 — v0.4.8 Skia Snack peer dependency failure
 
 Mitigation in v0.4.9 replaces Skia with pure-JS JPEG decode. Automated and device validation pending.
+
+
+## KI-002 — Chart-region geometry is candidate-only (v0.5.0)
+
+The pixel-detail geometry heuristic proposes large textured regions but has not been evaluated on a labelled set of real chart and non-chart screenshots. It must not be presented as confirmed chart recognition or used as engine input. Candidate ranking scores are not calibrated probabilities or confidence values. Physical iPhone and labelled-sample validation remain required.
