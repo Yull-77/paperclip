@@ -590,3 +590,13 @@ Verification at implementation:
 - No app code, package, version snapshot or main branch changed. Test images were not committed to the public repository.
 - Device execution remains pending; see TEST-0035.
 
+
+
+## 2026-12-26 — Controlled v0.5.6 baseline result received
+
+- User ran the no-overlay baseline preview crop (404 × 419) on the iPhone.
+- Analysis completed, but returned zero chart-region and zero candle-shape candidates despite visible candle bars; H/V line candidates were also zero. Two visual-detail regions were reported.
+- Baseline floor effect means subsequent overlay candidate counts on this reduced crop cannot by themselves prove candle retention or line-interference suppression.
+- The input triggered the short-side-below-480 px review warning. Full-resolution source remains needed.
+- Recorded in TEST-0036; no code changed.
+
