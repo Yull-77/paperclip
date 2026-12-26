@@ -1,3 +1,12 @@
+## Controlled test — H3 result received (2026-12-26)
+
+- H3 (3 px magenta horizontal stroke) ran at 404 × 419; contrast 19/255, edge activity 3.1%, mean luminance 38.78/255.
+- App returned 0 chart-region candidates, 0 H/V line candidates, 0 candle-shape candidates and 2 visual-detail candidates. Second detail region: X=336,Y=139,68×140, compared with X=336,Y=209,68×70 for baseline and H1.
+- Baseline and H1 also returned 0 chart-region and candle-shape candidates, so H3's zero-to-zero result does not prove line suppression or candle preservation.
+- H4 and D3 remain pending; full-resolution positive baseline remains necessary. See TEST-0038.
+
+---
+
 ## Controlled test — H1 result received (2026-12-26)
 
 - H1 (1 px magenta horizontal stroke) ran at 404 × 419; contrast 19/255, edge activity 3.1%, mean luminance 38.64/255.
