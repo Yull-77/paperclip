@@ -1,3 +1,13 @@
+## Controlled test — H1 result received (2026-12-26)
+
+- H1 (1 px magenta horizontal stroke) ran at 404 × 419; contrast 19/255, edge activity 3.1%, mean luminance 38.64/255.
+- App returned 0 chart-region candidates, 0 H/V line candidates, 0 candle-shape candidates and 2 visual-detail candidates.
+- Compared with baseline: edge activity +0.2 percentage points; mean luminance +0.07; all candidate counts unchanged.
+- The line is visible in the uploaded image but no horizontal-line candidate was reported. Since baseline already returned zero chart/candle candidates, this zero-to-zero outcome cannot prove successful suppression or candle preservation. See TEST-0037.
+- H3, H4 and D3 remain pending. Full-resolution baseline remains necessary.
+
+---
+
 ## Controlled test — baseline result received (2026-12-26)
 
 - Baseline preview crop (404 × 419): analysis completed; contrast 19/255, edge activity 2.9%, mean luminance 38.57/255.
