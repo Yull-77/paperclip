@@ -193,3 +193,7 @@ v0.5.4 raises the default per-side analysis sampling limit from 256 to 512. For 
 - Compare identical inputs at 256 and 512 sampling against a manually labelled chart/non-chart set.
 - Confirm line geometry does not become less stable and no new false classification is introduced.
 - Keep all extracted objects unconfirmed until measured recognition performance is adequate.
+
+
+**2026-12-26 runner probe addendum:** Added minimal GitHub Actions workflows on `diagnostic/actions-runner-probe`, one using `ubuntu-latest` (run 51912083323, job 160499469818) and one using `ubuntu-24.04` (run 51912198047, job 160499831823). Both contained only an echo command and still failed with `runner_id=0`, empty runner name and zero steps. This confirms the blocker occurs before checkout, package install, tests or Expo. The exact cause remains unconfirmed; check repository Actions settings, account runner entitlement/usage and GitHub Support. Do not count these runs as application-code failures.
+

@@ -364,6 +364,36 @@ The IPA is intentionally unsigned in CI. No Apple credentials are stored in GitH
 
 Append-only test evidence. Include exact command, branch/commit, platform, environment, result, and limitations.
 
+## TEST-0026 — v0.5.4 local Screenshot Vision verification and hosted-runner probe
+
+Candidate: `candidate/v0.5.4-higher-resolution-vision-grid`; commit `e8890ccd9860d1cfb1161503a98766ba5e8492f7`.
+
+- Node.js: v22.16.0, local Linux execution.
+- Local Screenshot Vision Core test harness: 11/11 PASS.
+- The exact core source file's Git blob SHA was verified locally: `56da1f0515efc2d896b71de4bfdb07b630de6a3d`.
+- A portrait raster of 473 × 1024 uses grid 473 × 512 and 242,176 samples.
+- This does not represent the full mobile test suite or Expo bundling.
+
+Runner diagnostics:
+- Minimal `ubuntu-latest` probe run 51912083323 / job 160499469818: `runner_id=0`, zero steps.
+- Minimal `ubuntu-24.04` probe run 51912198047 / job 160499831823: `runner_id=0`, zero steps.
+- Both workflows contained only an echo step and no dependency installation, checkout or application code.
+- This points to a repository/account-level hosted-runner allocation blocker, not a failure in the app test commands. Exact cause remains unconfirmed.
+
+## TEST-0027 — v0.5.5 local high-resolution line-candidate regression
+
+Candidate: `candidate/v0.5.5-high-res-line-regression`; base: `e8890ccd9860d1cfb1161503a98766ba5e8492f7`.
+
+- Node.js: v22.16.0, local Linux execution.
+- Local Screenshot Vision Core test harness: 12/12 PASS.
+- New 473 × 512 synthetic portrait case: 1 unconfirmed chart-region candidate, 8 horizontal and 8 vertical line candidates.
+- All line objects remained `candidate_only`, classification `unconfirmed_visual_line_candidate`, confidence null, with coordinates bounded to the 946 × 1024 source frame.
+- Candle, body, wick and grid recognition fields remained null; trade signals remained disabled.
+- Synthetic desktop processing time after warm-up was ~18–28 ms per pass. This is not a physical iPhone timing or recognition accuracy measurement.
+- Duplicate version-consistency test invocation was removed from package test script.
+- Full mobile suite, Expo export and Snack publication remain pending hosted-runner availability.
+
+
 ## TEST-0025 — v0.5.4 higher-resolution sampling grid
 
 Branch: `candidate/v0.5.4-higher-resolution-vision-grid`; base commit: `a8f8f46002ab1c8e302d09d258d06f1bd796aca4`.

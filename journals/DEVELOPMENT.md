@@ -319,6 +319,28 @@ The v0.3.2 source snapshot and v0.3.0 persistent-storage candidate remain intact
 
 Append-only chronological record. New entries go at the top. If a past entry needs correction, add a dated correction; do not silently erase history.
 
+## 2026-12-26 — v0.5.5 high-resolution line-candidate regression and test-script cleanup
+
+**Branch:** `candidate/v0.5.5-high-res-line-regression`  
+**Baseline:** `candidate/v0.5.4-higher-resolution-vision-grid` at e8890ccd9860d1cfb1161503a98766ba5e8492f7.
+
+Changes:
+- Added a synthetic 473 × 512 portrait test with a chart-like textured region and orthogonal high-contrast strokes.
+- Test asserts that the chart-region geometry proposal and both horizontal/vertical candidate families remain available at the higher resolution.
+- Test asserts candidate-only/unconfirmed status, null confidence, bounded source coordinates, null candle/grid recognition and disabled trade outputs.
+- Removed the duplicate `src/versionConsistency.test.js` argument from the npm test script.
+- Bumped app/package version to 0.5.5 and iOS build to 21; synchronized both visible version labels and the version test.
+- Updated the exact branch/path in the version-specific workflow.
+- Added immutable v0.5.5 snapshot with full mobile source and verification/publication records.
+- No candle classification, trading logic, storage behavior or external data transfer added.
+
+Local validation:
+- Node.js 22.16.0 local Screenshot Vision test harness: 12/12 passed, including the new 473 × 512 case.
+- v0.5.4 Screenshot Vision core source SHA-1 matched GitHub blob `56da1f0515efc2d896b71de4bfdb07b630de6a3d`.
+- A 7-run synthetic processing timing check warmed at ~155/82 ms and then measured ~18–28 ms per pass on the local Linux container. This is not an iPhone benchmark or accuracy result.
+- Full mobile npm suite, Expo iOS export, Snack and physical-device checks remain pending because GitHub hosted runners are not being allocated.
+
+
 ## 2026-12-26 — v0.5.4 higher-resolution Screenshot Vision sampling grid
 
 **Branch:** `candidate/v0.5.4-higher-resolution-vision-grid`  

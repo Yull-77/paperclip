@@ -1,3 +1,15 @@
+## v0.5.5 — 2026-12-26 — High-resolution line-candidate regression
+
+Status: separate candidate; not promoted to `main`.
+
+- Base: v0.5.4 at e8890ccd9860d1cfb1161503a98766ba5e8492f7.
+- Adds a synthetic 473 × 512 portrait regression test confirming chart-region geometry and both horizontal/vertical line candidates remain available at high resolution.
+- Verifies all line outputs remain unconfirmed, candidate-only, confidence null; original-source coordinates remain bounded; candle/grid recognition remains null and trade signals disabled.
+- Fixes duplicate `src/versionConsistency.test.js` entry in the npm test command.
+- Synchronizes app/package metadata to 0.5.5 / iOS build 21.
+- Local Screenshot Vision test harness passed 12/12 on Node.js 22.16.0 using the v0.5.4 core source carried forward; full mobile suite and Expo export pending.
+- GitHub hosted runner allocation remains unavailable, including isolated `ubuntu-latest` and `ubuntu-24.04` probes.
+
 ## v0.5.4 — 2026-12-26 — Higher-resolution Screenshot Vision sampling grid
 
 Status: separate candidate; not promoted to `main`.

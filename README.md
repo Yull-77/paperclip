@@ -6,19 +6,19 @@ An iPhone-first chart-analysis application built around two separate existing an
 
 ## Current candidate
 
-- Latest development candidate: **v0.5.4**.
-- Branch: `candidate/v0.5.4-higher-resolution-vision-grid`.
-- Base: v0.5.3 at a8f8f46002ab1c8e302d09d258d06f1bd796aca4.
-- Expo SDK 58; iOS build 20.
-- Screenshot selection and local persistence lifecycle were physically verified on iPhone in v0.4.7; that persistence foundation is carried forward.
-- Screenshot Vision measures pixel properties, proposes unconfirmed chart-region geometry and unconfirmed horizontal/vertical contrast fragments.
-- v0.5.4 raises the default sampling grid from 256 to 512 per side (still capped at 512); decoded screenshot raster remains capped at 1024.
-- No candles, OHLC, scales, confirmed grid/axes, labels, indicators, instrument/timeframe or market structure are yet recognized.
-- Both analytical engines remain separate and disconnected. Trade outputs remain disabled.
+- Latest development candidate: **v0.5.5**.
+- Branch: `candidate/v0.5.5-high-res-line-regression`.
+- Base: v0.5.4 at e8890ccd9860d1cfb1161503a98766ba5e8492f7.
+- Expo SDK 58; iOS build 21.
+- Screenshot selection and local persistence lifecycle were physically verified on iPhone in v0.4.7; that foundation is carried forward.
+- Screenshot Vision uses a 512-side default grid (capped at 512; decoded raster capped at 1024), local pixel metrics, unconfirmed chart-region geometry proposals and unconfirmed horizontal/vertical line candidates.
+- v0.5.5 adds a synthetic high-resolution regression for line-candidate retention and removes duplicate version-test invocation from the npm script.
+- No candles, OHLC, confirmed grid/axes, labels, indicators, instrument/timeframe or market structure are recognized.
+- Both analytical engines remain separate and disconnected. All trade outputs remain disabled.
 
 ## Verification
 
-A new regression test checks 473 × 1024 → 473 × 512 sampling. Repository test execution, Expo export, Snack publication, physical iPhone performance and labelled-image validation remain pending.
+Local Screenshot Vision Core harness: 12/12 PASS on Node.js 22.16.0. Full mobile suite, Expo export, Snack publication and physical iPhone review remain pending. GitHub Actions probes on both ubuntu-latest and ubuntu-24.04 failed before allocating a runner.
 
 ## Project rules
 

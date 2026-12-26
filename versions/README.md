@@ -45,3 +45,5 @@ Never edit a historical snapshot in place and never delete one. A correction or 
 - `versions/v0.5.3/` — refines horizontal/vertical line-candidate thickness by trimming adjacent-contrast response bands; synthetic numeric simulation passed, repository tests/CI/device evaluation pending.
 
 - `versions/v0.5.4/` — raises default pixel-analysis sampling side from 256 to 512, adds 473 × 1024 sampling test, and displays actual grid size; tests/device performance validation pending.
+
+- `versions/v0.5.5/` — adds high-resolution 473 × 512 synthetic line-candidate regression, removes duplicate version test invocation, synchronizes app/package to 0.5.5 / iOS build 21; local vision harness 12/12 passed, full CI/device validation pending.
