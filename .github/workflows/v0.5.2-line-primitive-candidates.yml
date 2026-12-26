@@ -1,7 +1,7 @@
-name: Publish Binary Intelligence v0.5.2 Chart Region Geometry Candidate Proposals
+name: Publish Binary Intelligence v0.5.2 Visual Line Primitive Candidates
 on:
   push:
-    branches: [candidate/v0.5.2-chart-region-candidates]
+    branches: [candidate/v0.5.2-line-primitive-candidates]
     paths: ["mobile/App.js","mobile/app.json","mobile/package.json","mobile/src/analysis/**","mobile/src/storage/**",".github/workflows/v0.5.2-line-primitive-candidates.yml"]
   workflow_dispatch:
 permissions:
@@ -52,8 +52,9 @@ jobs:
           const all=Object.values(files).map(x=>x.contents).join('\n');
           if(/expo-file-system|@shopify\/react-native-skia/.test(all)) throw new Error('Removed dependency import found');
           if(!files['src/analysis/screenshotVisionRuntime.js'].contents.includes('jpeg.decode')) throw new Error('Pure JS JPEG decoder missing');
+          if(!files['src/analysis/screenshotVisionCore.js'].contents.includes('buildVisualLineCandidates')) throw new Error('Visual line candidate module missing');
           const expectedDeps=Object.fromEntries(Object.entries(expected).map(([n,v])=>[n,{version:v}]));
-          const preflight=new Snack({name:'Binary Intelligence v0.5.2 preflight',description:'Screenshot chart-region geometry candidates',sdkVersion:'58.0.0',files,dependencies:expectedDeps});
+          const preflight=new Snack({name:'Binary Intelligence v0.5.2 preflight',description:'Screenshot geometry and line candidates',sdkVersion:'58.0.0',files,dependencies:expectedDeps});
           console.log('SNACK_RESOLUTION_STAGE=started');
           const state=await preflight.getStateAsync(), deps=state.dependencies||{};
           if(Object.keys(state.missingDependencies||{}).length) throw new Error('Missing peer dependencies '+JSON.stringify(state.missingDependencies));
@@ -62,7 +63,7 @@ jobs:
           for(const n of ['expo-image-manipulator','@react-native-async-storage/async-storage']) if(deps[n].handle) throw new Error('Expected SDK58 module '+n);
           if(deps['expo-file-system']||deps['@shopify/react-native-skia']||deps['react-native-worklets']||deps['react-native-reanimated']) throw new Error('Unexpected native dependency');
           console.log('SNACK_RESOLUTION_STAGE=complete');
-          const snack=new Snack({name:'Binary Intelligence v0.5.2 — Screenshot Vision pure-JS pixel decoder',description:'Stage 3.1 local pixel metrics and unconfirmed detail candidates only; no chart recognition or signals.',sdkVersion:'58.0.0',files,dependencies:deps});
+          const snack=new Snack({name:'Binary Intelligence v0.5.2 — Screenshot Vision line primitive candidates',description:'Stage 3.1 local pixel metrics and unconfirmed detail candidates only; no chart recognition or signals.',sdkVersion:'58.0.0',files,dependencies:deps});
           const saved=await snack.saveAsync({ignoreUser:true});
           if(!saved?.id||!saved?.url) throw new Error('Snack save did not return URL');
           const url='https://snack.expo.dev/'+saved.id;
