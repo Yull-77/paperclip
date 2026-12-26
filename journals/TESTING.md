@@ -1,3 +1,44 @@
+## TEST-0038 — Controlled line-interference run: horizontal 3 px overlay (H3)
+
+**Date:** 2026-12-26  
+**Variant:** `03_horizontal_3px.png` — magenta horizontal line, 3 px.  
+**Device evidence:** user-provided iPhone screenshots IMG_0504.png–IMG_0508.png.  
+**App:** Binary Intelligence v0.5.6; iOS build 22; Expo SDK 58.
+
+### Observed app output
+- [x] Image loaded: 404 × 419 px; JPEG; 112.2 KB.
+- [x] Pixel analysis completed.
+- [x] Analysis raster and sampling grid: 404 × 419.
+- [x] Contrast P90–P10: 19/255.
+- [x] Edge activity: 3.1%.
+- [x] Mean luminance: 38.78/255.
+- [x] Chart-region candidates: 0.
+- [x] Straight-line candidates: H=0, V=0.
+- [x] Candle-shape candidates: 0.
+- [x] Visual-detail candidates: 2; full image 404 × 419 and second region X=336, Y=139, 68 × 140 px.
+- [x] Low-resolution review flag remains visible (short side below 480 px).
+
+### Comparison against TEST-0036 baseline and TEST-0037 H1
+- Contrast: unchanged at 19/255 across all three.
+- Edge activity: baseline 2.9%, H1 3.1%, H3 3.1%.
+- Mean luminance: baseline 38.57, H1 38.64, H3 38.78.
+- Chart-region candidates remain 0; straight-line candidates remain H=0/V=0; candle-shape candidates remain 0.
+- Visual-detail candidates remain 2, but the second region's vertical extent differs: baseline X=336,Y=209,68×70; H1 X=336,Y=209,68×70; H3 X=336,Y=139,68×140.
+
+### Assessment
+**H3 executed; suppression effect not established.** The added 3 px magenta stroke is visibly present in the supplied screenshot, but no horizontal line candidate is reported. As with baseline and H1, the detector returns zero chart-region and zero candle-shape candidates. Therefore this zero-to-zero result cannot demonstrate that the 3 px stroke was correctly ignored while candle geometry was preserved.
+
+The shift/expansion of the second visual-detail region (68×70 to 68×140) is an observed change worth tracking, but the region is explicitly unclassified and does not establish chart or candle detection. The input remains below the 480 px short-side review threshold.
+
+### Remaining
+- [ ] Run H4 and D3 with the same app build.
+- [ ] Obtain the full original 1170 × 1217 chart image or another sufficiently detailed source on which baseline candle candidates are present.
+- [ ] Repeat controlled overlays on a positive baseline and compare candidate geometry in source-image coordinates.
+
+**No code changed. No application version or promotion.**
+ 
+---
+
 ## TEST-0037 — Controlled line-interference run: horizontal 1 px overlay (H1)
 
 **Date:** 2026-12-26  
