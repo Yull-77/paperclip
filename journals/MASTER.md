@@ -1,3 +1,12 @@
+## Controlled v0.5.6 line-interference test preparation — 2026-12-26
+
+- Prepared one baseline and four overlay variants from the only currently available chart preview crop (404 × 419); the full original chart image 1170 × 1217 is not available in the uploaded files.
+- Inputs cover horizontal magenta strokes at 1, 3 and 4 px and a diagonal cyan stroke at 3 px. Each variant is pixel-identical to the same baseline except for its designed overlay.
+- The set is attached in the conversation as `Binary_Intelligence_v0.5.6_controlled_test_set.zip`; no chart data was committed to GitHub.
+- Device execution in the v0.5.6 app is pending. This is a preliminary low-resolution test only; final validation requires the full original chart image. See TEST-0035.
+
+---
+
 ## Latest v0.5.6 iPhone test update — 2026-12-26
 
 - User-provided iPhone screenshots show the v0.5.6 app rendering, loading a 1170 × 1217 JPEG and completing one pixel-analysis pass on a 984 × 1024 raster with a 512 × 512 grid.
