@@ -11,6 +11,7 @@ Last updated: 2026-12-26
 - Source color samples remain intact. Candidate body/full-shape geometry, source coordinates, null confidence/direction and candidate-only semantics are preserved.
 - Regression fixtures cover horizontal overlays of 1/3/4 samples, diagonal overlays, and a horizontal colored line without candle bodies.
 - Focused source-level smoke: baseline=4, horizontal overlay thickness 1/3/4=4 each, diagonal overlay=4, horizontal-line-only=0. The exact Screenshot Vision core test file passed in an isolated JavaScript compatibility harness (16/16); this is not native Node/full npm test. GitHub workflow run 51920850632 remains blocked before steps by runner_id=0; full npm test, Expo export, Snack and physical-device verification remain pending.
+- Direct Expo Snack publication was attempted from the available execution environment after confirming the v0.5.6 six-file source set and SDK dependencies; outbound DNS to `api.expo.dev` failed, so no Snack ID/URL was created. GitHub Actions Runner was not used. Snack publication and physical iPhone/Expo Go verification remain pending; see `versions/v0.5.6/PUBLICATION.md` and TEST-0032 in `journals/TESTING.md`.
 - Also removes a duplicate version-consistency test entry from the npm test script.
 - No BUY/SELL, OHLC, confirmed candle direction, engine integration or trading logic changed. `main` unchanged; no promotion.
 
