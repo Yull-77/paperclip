@@ -1,8 +1,8 @@
 name: Publish Binary Intelligence v0.5.3 Visual Line Response-Band Refinement
 on:
   push:
-    branches: [candidate/v0.5.3-line-primitive-candidates]
-    paths: ["mobile/App.js","mobile/app.json","mobile/package.json","mobile/src/analysis/**","mobile/src/storage/**",".github/workflows/v0.5.3-line-primitive-candidates.yml"]
+    branches: [candidate/v0.5.3-line-response-band-fix]
+    paths: ["mobile/App.js","mobile/app.json","mobile/package.json","mobile/src/analysis/**","mobile/src/storage/**",".github/workflows/v0.5.3-line-response-band-fix.yml"]
   workflow_dispatch:
 permissions:
   contents: read
