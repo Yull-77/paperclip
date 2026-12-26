@@ -104,6 +104,17 @@ Do not bundle unrelated improvements into one change. Do not claim completion wh
 - All privacy and security rules remain in force: do not put secrets, credentials, confidential user data, or private chart screenshots into a shareable Snack.
 
 
+### Preferred Snack link format for this project (added 2026-12-26)
+
+- For future Expo Snack previews, use the direct Snack editor URL with a `files` query parameter containing a URL-encoded JSON object of the candidate's required source files.
+- Each source entry should use the Snack `CODE` file shape with a direct public `raw.githubusercontent.com` URL, for example: `{"type":"CODE","url":"https://raw.githubusercontent.com/<owner>/<repo>/<exact-ref>/<path>"}`.
+- Pin every raw source URL to the exact candidate commit SHA whenever possible; if a branch ref is used, it must be a dedicated immutable preview ref for that exact source commit. Do not use a moving default branch.
+- Include the exact Expo SDK version and the dependency versions taken from that candidate's `package.json`; do not guess or silently upgrade packages.
+- Build and URL-encode the complete `files` JSON and query parameters. Check the final URL length before sending it. If it exceeds the delivery endpoint's limits, do not send a broken oversized URL; report the blocker and choose a supported alternative.
+- This `files` + raw GitHub URL method is the preferred/default handoff for this project. Do not use the `@git` import URL as the first choice; prior attempts for this project returned Snack not-found pages. Retry `@git` only if the user explicitly requests it or a separately verified change makes it viable.
+- A link containing source URLs is an editor/import handoff, not proof that Snack imported, saved, or published the project. Confirm the editor loaded the expected app files, then save/publish and record the actual Snack ID/direct URL before asking the user to open it in Expo Go.
+- Keep the exact candidate version, branch and source commit visible in the publication record. Never reuse an older Snack URL as the new candidate's handoff.
+
 ## 7. Verification vocabulary
 
 Use these statuses consistently:
