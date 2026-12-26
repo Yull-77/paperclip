@@ -1183,3 +1183,21 @@ The app and Snack source contain no connected analytics engine and do not genera
 - Physical iPhone / Expo Go, picker permission, selection, preview, and remove flow: pending.
 - Persistent storage is intentionally not part of v0.3.2; remains under v0.3.0.
 
+
+
+## TEST-0048 result — v0.6.6 automated CI
+
+Date: 2026-12-27
+Tested code commit: 42d28074c94b3d2adf5462382a025f56b972ad70
+Branch: candidate/v0.6.6-chart-region-monochrome-compat
+GitHub Actions run: 52008067185
+
+- Full mobile npm test suite: **72 passed, 0 failed** (Node.js 22.24.0).
+- Expo SDK 58 iOS JavaScript export: **passed**.
+- Dependency installation: passed.
+- Snack direct publication/editor load: not verified.
+- Physical iPhone re-scan of the chart screenshot: pending.
+- Real screenshot chart-region/candle precision and false-positive rate: pending.
+- Native OCR development build: pending; Expo Go remains without expo-ocr-kit native module.
+
+The previous v0.6.5 failed run remains documented above and is not overwritten. v0.6.6 is an automated-checks-passed candidate, not device verified or promoted.

@@ -7,7 +7,7 @@ Status: separate candidate; not promoted to main.
 - Retains the minimum count, distinct-X, horizontal-span and vertical-span requirements, plus the width/height filter that excludes broad horizontal controls.
 - Fixes the stale processing-mode expectation in the test suite and makes the monochrome geometry test non-vacuous by requiring four candle candidates.
 - App/package version 0.6.6; iOS build 29. v0.6.5 remains a preserved candidate with its original test result.
-- Full test suite, Expo export, Snack/device retest and real screenshot accuracy remain pending.
+- Automated checks passed in GitHub Actions on the v0.6.6 code commit: 72/72 Node tests; Expo SDK 58 iOS JavaScript export succeeded. Snack/device retest and real screenshot accuracy remain pending.
 - Adds immutable versions/v0.6.6/ snapshot. v0.6.5, v0.6.4 and main remain unchanged.
 
 ## v0.6.5 — 2026-12-27 — Chart-region localization before candle geometry

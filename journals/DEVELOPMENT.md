@@ -742,3 +742,12 @@ Verification at implementation:
 - Prepared a corrected full-resolution v2 overlay archive. Source line widths account for the app's 1170→984 downsampling. Due to a difference in displayed file size between the app-imported JPEG (474.7 KB) and chat-uploaded source (220,218 bytes), re-run the v2 baseline once before overlay tests.
 - See TEST-0041. No app code or version changed.
 
+
+
+## 2026-12-27 — v0.6.6 automated verification result
+
+- Tested code commit: 42d28074c94b3d2adf5462382a025f56b972ad70 on candidate/v0.6.6-chart-region-monochrome-compat.
+- GitHub Actions run: 52008067185.
+- Node.js: 22.24.0. Full mobile npm test command completed with 72 tests passed, 0 failed (516.78 ms reported by Node test runner).
+- Expo SDK 58 iOS JavaScript export step completed successfully.
+- These results verify automated tests and JS bundling only. Snack save/publication, physical iPhone re-run and accuracy on labelled real screenshots remain pending.

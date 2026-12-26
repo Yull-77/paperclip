@@ -28,7 +28,7 @@ Prioritization: blockers first, then prerequisites, then dependent capabilities.
 
 | W-021 | P1 | Localize chart band before candle-geometry search; keep UI controls outside the candle pass | Implemented in v0.6.5 candidate; automated execution and real-image/device validation pending | W-013 |
 
-| W-022 | P1 | Support mixed neutral/chromatic candle clusters in chart-region localization and enforce non-vacuous mono-candle tests | Implemented in v0.6.6 candidate; full CI and real-image validation pending | W-021 |
+| W-022 | P1 | Support mixed neutral/chromatic candle clusters in chart-region localization and enforce non-vacuous mono-candle tests | Automated checks passed (72/72 tests; Expo iOS JS export); Snack/device and real-image validation pending | W-021 |
 
 ## Queue rules
 
