@@ -1,3 +1,11 @@
+## 2026-12-26 — v0.5.5 isolated smoke result and GitHub runner block
+
+- Executed the actual v0.5.5 Screenshot Vision core source in an isolated JavaScript runtime. The colored synthetic chart fixture returned 4 unconfirmed candle-shape candidates; monochrome grid returned 0; non-chart/no-chart-region returned `unavailable_no_chart_region_candidate`; BUY/SELL remained null and trade output disabled.
+- This is a focused module smoke check, not a repository test-suite execution.
+- Mobile candidate validation run 51919845675 (job 160524269768) and v0.5.5 publish run 51919946642 (job 160524587738) failed before the first workflow step: `runner_id=0`, no runner name, no steps. The tests/export/Snack commands did not run.
+- Corrected the v0.5.5 workflow branch filter and version/build guard in commit 77afdf03e7b0b69d6b56c5e2d5ee7ad0f4c93f85. The corrected publish workflow was triggered but remains blocked at runner allocation.
+- Exact Snack publication and physical iPhone/Expo Go verification remain pending. Candidate stays unpromoted; main unchanged.
+
 ## 2026-12-26 — v0.5.5 Stage 3.4 first increment: RGB candle-shape candidates
 
 **Branch:** `candidate/v0.5.5-candle-shape-candidates`  

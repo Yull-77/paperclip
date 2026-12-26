@@ -1,3 +1,26 @@
+## TEST-0028 — v0.5.5 isolated Screenshot Vision smoke and runner allocation block
+
+**Date:** 2026-12-26  
+**Branch:** `candidate/v0.5.5-candle-shape-candidates`  
+**Source commit:** `c5f3f6f8923a28c046179d8bc7984a65dcf12dd4`  
+**Workflow correction commit:** `77afdf03e7b0b69d6b56c5e2d5ee7ad0f4c93f85`
+
+### Isolated source smoke — PASS for the listed scenarios only
+The actual `screenshotVisionCore.js` source was loaded and evaluated in an isolated JavaScript runtime. The source parsed successfully. Synthetic raster checks produced:
+- Colored candle-like chart fixture: chart-region geometry candidate found; 4 candle-shape candidates emitted.
+- Candidate metadata: `candidate_only`, `confidence: null`, `direction: null`, `directionStatus: unknown`.
+- Monochrome grid fixture: chart-region geometry candidate found; 0 candle-shape candidates emitted.
+- Non-chart texture fixture: no chart-region proposal; candle-shape status `unavailable_no_chart_region_candidate`.
+- Trade output remained `disabled`; BUY and SELL remained null.
+
+This was a focused source-level smoke harness. It was **not** the repository's `node --test` suite, Expo export, Snack publication, or a physical-device test.
+
+### GitHub Actions infrastructure result — BLOCKED before execution
+- Mobile candidate validation run `51919845675`, job `160524269768`: `ubuntu-latest`, `runner_id=0`, empty runner name, zero steps; failed before checkout/test execution.
+- v0.5.5 publish workflow run `51919946642`, job `160524587738`: `ubuntu-latest`, `runner_id=0`, empty runner name, zero steps; failed before checkout, tests, iOS export, or Snack publication.
+- Related runs `51919844160` and `51919945253` also failed without jobs.
+
+**Conclusion:** the isolated geometry smoke scenarios above passed. Repository tests, platform export, Snack publication, and all physical-device checks remain pending/blocked; these Actions results are runner-allocation failures, not application-code test failures. No v0.5.5 Snack URL is available, so Expo Go device verification cannot yet begin.
 ## TEST-0027 — v0.5.5 RGB candle-shape candidates (validation pending)
 
 **Date:** 2026-12-26  

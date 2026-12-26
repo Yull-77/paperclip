@@ -10,8 +10,8 @@ Last updated: 2026-12-26
 - Adds RGB-aware geometry proposals for colored, narrow vertical forms with a wider multi-row body and optional upper/lower extensions inside the first unconfirmed chart-region candidate.
 - Emits full/body coordinates in original-image pixels, sampled body color, geometry measurements, and provenance. Every result is `candidate_only`, `confidence: null`, `direction: null`.
 - UI displays up to six candidates and states that direction is unknown. Monochrome/hollow candles may not be detected.
-- Synthetic regression cases added for colored body/wick-like forms, monochrome grid rejection, and no-chart-region behavior; execution remains pending.
-- Automated tests/iOS export/Snack, physical iPhone checks, and labelled real-image validation remain pending. Snack publication is pending.
+- Synthetic regression cases added for colored body/wick-like forms, monochrome grid rejection, and no-chart-region behavior. A focused source-level smoke harness passed (4 colored candidates; 0 monochrome candidates; no-chart case unavailable; trade output disabled). The repository test suite itself remains pending.
+- Automated tests/iOS export/Snack remain blocked before execution by GitHub runner allocation (`runner_id=0`, no steps); physical iPhone checks and labelled real-image validation remain pending. Snack publication is pending.
 - No BUY/SELL, OHLC, market-object confirmation, engine integration, or trading logic changed. `main` unchanged; no promotion.
 
 ## Preserved candidates

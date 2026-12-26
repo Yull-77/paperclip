@@ -31,3 +31,18 @@ No automated or physical-device pass is claimed. GitHub runner allocation failur
 - Color is not mapped to bullish/bearish direction; direction and recognition confidence remain null.
 - No OHLC, scales, labels, indicators, instrument/timeframe, market structure, engine integration, or trading signals are produced.
 - The original screenshot remains local; no screenshot upload or new network transfer is added.
+
+## Isolated source-level smoke check — PASS for limited scenarios
+- Loaded the actual Screenshot Vision core source in an isolated JavaScript runtime; source parsed.
+- Colored synthetic chart-like fixture: 4 candle-shape candidates.
+- Candidate status remained `candidate_only`; confidence and direction remained null; direction status unknown.
+- Monochrome grid fixture: 0 candle-shape candidates.
+- Non-chart fixture: no chart-region candidate; candle-shape status unavailable.
+- Trade output remained disabled; BUY/SELL remained null.
+
+This does not constitute execution of the repository Node test suite, Expo export, Snack publication, or a device test.
+
+## GitHub Actions runner allocation — BLOCKED
+- Mobile candidate validation: run 51919845675, job 160524269768; `runner_id=0`, empty runner name, zero steps.
+- v0.5.5 publish workflow after branch/version correction: run 51919946642, job 160524587738; `runner_id=0`, empty runner name, zero steps.
+- Therefore full tests, iOS export, and Snack publish commands did not execute. Snack publication and physical iPhone/Expo Go checks remain pending.
