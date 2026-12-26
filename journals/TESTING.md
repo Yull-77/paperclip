@@ -1,3 +1,46 @@
+## TEST-0039 — Controlled line-interference run: horizontal 4 px overlay (H4)
+
+**Date:** 2026-12-26  
+**Variant:** `04_horizontal_4px.png` — magenta horizontal line, 4 px.  
+**Device evidence:** user-provided iPhone screenshots IMG_0510.png–IMG_0513.png.  
+**App:** Binary Intelligence v0.5.6; iOS build 22; Expo SDK 58.
+
+### Observed app output
+- [x] Image loaded: 404 × 419 px; JPEG; 112.1 KB.
+- [x] Pixel analysis completed.
+- [x] Analysis raster and sampling grid: 404 × 419.
+- [x] Contrast P90–P10: 20/255.
+- [x] Edge activity: 3.1%.
+- [x] Mean luminance: 38.85/255.
+- [x] Chart-region candidates: 0.
+- [x] Straight-line candidates: H=0, V=0.
+- [x] Candle-shape candidates: 0.
+- [x] Visual-detail candidates: 2; full image 404 × 419 and second region X=336, Y=139, 68 × 140 px.
+- [x] Low-resolution review flag remains visible (short side below 480 px).
+
+### Comparison against baseline, H1 and H3
+- Contrast: baseline 19, H1 19, H3 19, H4 20.
+- Edge activity: baseline 2.9%, H1 3.1%, H3 3.1%, H4 3.1%.
+- Mean luminance: baseline 38.57, H1 38.64, H3 38.78, H4 38.85.
+- Chart-region candidates: 0 in all four variants.
+- Straight-line candidates: H=0/V=0 in all four variants.
+- Candle-shape candidates: 0 in all four variants.
+- Visual-detail candidates: 2 in all four variants. H4 retained the H3 second detail region coordinates X=336,Y=139,68×140.
+
+### Assessment
+**H4 executed; suppression effect not established.** The 4 px magenta stroke is visible in the user-provided screenshot but no horizontal-line candidate was reported. The result is still zero chart-region and zero candle-shape candidates, matching the zero-candidate baseline. It therefore cannot establish that the line was excluded while candles were preserved.
+
+The contrast metric increased from 19 to 20; edge activity remained at 3.1%; mean luminance increased to 38.85. These measurements describe image statistics only and do not establish detection quality. The second visual-detail region remains unclassified and is not evidence of a confirmed chart region.
+
+### Remaining
+- [ ] Run D3, the 3 px diagonal overlay.
+- [ ] Obtain the original 1170 × 1217 chart image or another sufficiently detailed chart on which the baseline generates candle candidates.
+- [ ] Repeat baseline and overlays using identical original pixels and settings; compare candidate geometry against manually labelled candles.
+
+**No code changed. No application version or promotion.**
+ 
+---
+
 ## TEST-0038 — Controlled line-interference run: horizontal 3 px overlay (H3)
 
 **Date:** 2026-12-26  
