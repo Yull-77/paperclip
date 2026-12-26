@@ -1,8 +1,8 @@
-name: Publish Binary Intelligence v0.5.5 Higher-Resolution Vision Grid
+name: Publish Binary Intelligence v0.5.5 RGB Candle Shape Candidates
 on:
   push:
-    branches: [candidate/v0.5.5-higher-resolution-vision-grid]
-    paths: ["mobile/App.js","mobile/app.json","mobile/package.json","mobile/src/analysis/**","mobile/src/storage/**",".github/workflows/v0.5.5-higher-resolution-vision-grid.yml"]
+    branches: [candidate/v0.5.5-candle-shape-candidates]
+    paths: ["mobile/App.js","mobile/app.json","mobile/package.json","mobile/src/analysis/**","mobile/src/storage/**",".github/workflows/v0.5.5-candle-shape-candidates.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,7 +37,7 @@ jobs:
           const read = p => readFileSync(p,'utf8');
           const pkg = JSON.parse(read('mobile/package.json'));
           const expo = JSON.parse(read('mobile/app.json')).expo;
-          if(pkg.version!=='0.5.4'||expo.version!=='0.5.4'||expo.ios?.buildNumber!=='20') throw new Error('Version/build mismatch');
+          if(pkg.version!=='0.5.5'||expo.version!=='0.5.5'||expo.ios?.buildNumber!=='21') throw new Error('Version/build mismatch');
           if(pkg.dependencies['@shopify/react-native-skia']||pkg.dependencies['expo-file-system']) throw new Error('Removed native dependency reintroduced');
           const expected={'expo-image-picker':'58.0.10','expo-image-manipulator':'58.0.16','@react-native-async-storage/async-storage':'2.2.0','jpeg-js':'0.4.4','base64-js':'1.5.1'};
           for(const [n,v] of Object.entries(expected)) if((pkg.dependencies[n]||'').replace(/^[~^]/,'')!==v) throw new Error('Manifest mismatch '+n);
