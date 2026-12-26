@@ -1,3 +1,11 @@
+## 2026-12-26 — v0.5.6 direct Snack publication attempt blocked by network access
+
+- Re-inspected the current v0.5.6 app entry, required module imports, app config and dependency manifest and prepared the exact six-file Snack source set.
+- Confirmed Expo's documented multi-file Snack route and that a persistent Snack link requires a successful save to Expo servers through `Snack.saveAsync()`.
+- The current execution environment cannot resolve `api.expo.dev` (`Could not resolve host`); no direct Expo publishing action is connected. No Snack ID or direct share URL was created.
+- Did not use, rerun or troubleshoot GitHub Actions Runner. Did not substitute an old Snack URL or an unverified query-string draft link.
+- Recorded TEST-0032 and updated the v0.5.6 publication record. App source, version, immutable app snapshot and `main` remain unchanged; no promotion.
+
 ## 2026-12-26 — Explicit prohibition on Runner-based app preview; direct Snack → Expo Go required
 
 - Clarified `agents.md` with a standalone mandatory rule: publish the exact candidate as an Expo Snack and send its direct URL; the user opens that link on iPhone in Expo Go.
