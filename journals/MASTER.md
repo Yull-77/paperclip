@@ -40,6 +40,14 @@ Last updated: 2026-12-26
 - Remaining Stage 3: validate candidate precision/recall against labelled real screenshots; extend to monochrome/hollow candle styles only with evidence; then determine candle direction, price/time scales, grid, labels, visible indicators, instrument/timeframe, image-quality interpretation and complete structured observations with provenance/confidence.
 - Binary Indicator Lab and Интеллект700 remain separate and unconnected. No trade instructions enabled.
 
+## Default iPhone test workflow
+
+- Primary manual delivery is a version-specific **Expo Snack URL** prepared from the exact candidate source commit.
+- The user opens that URL directly in **Expo Go on the iPhone**. A computer or local Expo CLI workflow is not required for ordinary candidate previews and manual checks.
+- Record the exact Snack URL, app version, branch and source commit. Never reuse an older Snack URL to claim a newer candidate was published or tested.
+- Record publication, opening/launch, user-exercised physical-device testing and accepted device verification as separate states. Snack publication alone is not device verification.
+- If publishing is blocked, investigate/report the Snack publication blocker; do not silently require the user to run a local build on a computer.
+
 ## Main project constraints
 
 1. Keep both analytical systems separate.
