@@ -37,7 +37,7 @@ jobs:
           const read = p => readFileSync(p,'utf8');
           const pkg = JSON.parse(read('mobile/package.json'));
           const expo = JSON.parse(read('mobile/app.json')).expo;
-          if(pkg.version!=='0.5.5'||expo.version!=='0.5.5'||expo.ios?.buildNumber!=='21') throw new Error('Version/build mismatch');
+          if(pkg.version!=='0.5.6'||expo.version!=='0.5.6'||expo.ios?.buildNumber!=='22') throw new Error('Version/build mismatch');
           if(pkg.dependencies['@shopify/react-native-skia']||pkg.dependencies['expo-file-system']) throw new Error('Removed native dependency reintroduced');
           const expected={'expo-image-picker':'58.0.10','expo-image-manipulator':'58.0.16','@react-native-async-storage/async-storage':'2.2.0','jpeg-js':'0.4.4','base64-js':'1.5.1'};
           for(const [n,v] of Object.entries(expected)) if((pkg.dependencies[n]||'').replace(/^[~^]/,'')!==v) throw new Error('Manifest mismatch '+n);
