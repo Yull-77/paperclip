@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Binary Intelligence",
+    "slug": "binary-intelligence",
+    "version": "0.5.4",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "binaryintelligence",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.yull77.binaryintelligence",
+      "buildNumber": "20",
+      "supportsTablet": false
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Разрешить Binary Intelligence выбирать скриншоты графиков из медиатеки.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}
