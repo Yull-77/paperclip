@@ -1,3 +1,22 @@
+## TEST-0031 — v0.5.6 Snack publication retry (failed before steps; device test not available)
+
+**Date:** 2026-12-26  
+**Branch:** `candidate/v0.5.6-candle-line-interference-fix`  
+**App/package:** 0.5.6; iOS build 22  
+**Workflow:** [GitHub Actions run 51920850632](https://github.com/Yull-77/Binary-Intelligence/actions/runs/51920850632)
+
+### Retry result
+- [x] Requested a rerun of the current failed `validate-and-publish` job (latest job id returned: `160529761329`).
+- [x] GitHub accepted the rerun request.
+- [x] Latest job result: `completed / failure`; the returned step list is empty (`steps=[]`) and no job log artifact was available.
+- [ ] Dependency installation, full `npm test`, Expo iOS export, Snack dependency resolution and Snack publication did not execute.
+- [ ] No exact v0.5.6 Snack URL was produced.
+- [ ] Physical iPhone / Expo Go testing of v0.5.6 remains pending.
+
+**Interpretation:** this retry did not reach application validation or Snack publishing. The result is an Actions job/runner infrastructure block, not a failing app test. The previously recorded `runner_id=0` / empty-runner failure remains the known cause from the earlier attempt; the retry exposed no new code-level failure.
+
+**Status:** v0.5.6 remains implemented but not fully validated; Snack publication and device verification are blocked/pending. Do not use the older v0.4.7 Snack URL as a substitute.
+
 ## TEST-0030 — v0.5.6 Screenshot Vision core regression cases (isolated harness 16/16; repository CI blocked)
 
 **Date:** 2026-12-26  
