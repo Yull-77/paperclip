@@ -1,3 +1,12 @@
+## 2026-12-26 — v0.5.6 Screenshot Vision core test-file execution and CI runner block
+
+- Loaded the exact v0.5.6 Screenshot Vision core and its 16-test `screenshotVisionCore.test.js` file from the GitHub candidate branch into an isolated JavaScript compatibility harness.
+- All 16 synchronous test definitions passed (16/16, 0 failed), including the 3 newly added line-interference regression cases.
+- This is not a native Node `node --test` process and does not execute the full mobile test suite.
+- Corrected the v0.5.6 workflow version/build guard to package/Expo 0.5.6 and iOS build 22 in commit 6ae3839c381de1e11cfe4a8796c431e31a86b087.
+- The resulting publish workflow run 51920850632 / job 160527483036 still failed before any step (`runner_id=0`, empty runner name).
+- Full `npm test`, Expo export, Snack publication and physical-device verification remain pending; candidate unpromoted.
+
 ## 2026-12-26 — v0.5.6 candle line-interference correction
 
 **Branch:** `candidate/v0.5.6-candle-line-interference-fix`  

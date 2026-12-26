@@ -1,3 +1,26 @@
+## TEST-0030 — v0.5.6 Screenshot Vision core regression cases (isolated harness 16/16; repository CI blocked)
+
+**Date:** 2026-12-26  
+**Branch:** `candidate/v0.5.6-candle-line-interference-fix`  
+**Source commit:** `839c91200053adc03bb47e10eb143cba8387c41e`  
+**Workflow version-guard correction:** `6ae3839c381de1e11cfe4a8796c431e31a86b087`
+
+### Exact Screenshot Vision test file in isolated compatibility harness
+- [x] Loaded the current `screenshotVisionCore.js` source and the exact `screenshotVisionCore.test.js` contents from the candidate branch.
+- [x] Executed all 16 synchronous test definitions through an isolated JavaScript harness implementing the test registration and strict assertion methods used by this test file.
+- [x] Result: **16 passed, 0 failed**.
+- [x] The three new line-interference tests passed: horizontal overlay, diagonal overlay, and line-only negative case.
+
+**Important boundary:** this was not the repository's `node --test` process or full `npm test` command. It did not run tests from storage, observation, or version modules. It is a focused test-file compatibility execution only.
+
+### GitHub Actions infrastructure — BLOCKED
+- Corrected v0.5.6 workflow version/build guard matches package/Expo 0.5.6 and iOS build 22.
+- Publish run `51920850632`, job `160527483036`: failed before first step with `runner_id=0`, empty runner name, zero steps.
+- No repository `npm test`, Expo iOS export, Snack dependency resolution or Snack publication step executed in GitHub Actions.
+- Physical iPhone/Expo Go and labelled real-chart validation remain pending.
+
+**Status:** focused Screenshot Vision test file passed in the isolated harness; full repository test/build/publication and device verification remain unverified/blocked.
+
 ## TEST-0029 — v0.5.6 candle line-interference regression (source smoke passed; full validation pending)
 
 **Date:** 2026-12-26  

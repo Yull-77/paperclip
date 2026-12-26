@@ -32,3 +32,15 @@ This is not execution of the repository `node --test` suite.
 - Runtime latency, memory and persistence regression: pending.
 
 No automated suite or physical device pass is claimed.
+
+## Exact Screenshot Vision test file — isolated compatibility harness
+- Loaded the exact candidate core source and `screenshotVisionCore.test.js`.
+- Executed all 16 synchronous test definitions in an isolated V8 compatibility harness for the test-registration and strict-assertion APIs used in that file.
+- Result: **16 passed, 0 failed**.
+- This is not the repository's native Node `node --test` command and does not include the other test files.
+
+## GitHub Actions runner block
+- Workflow version/build guard corrected to 0.5.6 / iOS build 22.
+- Publish run 51920850632, job 160527483036: `runner_id=0`, empty runner name, no steps.
+- Full `npm test`, Expo iOS export, Snack dependency validation/publication did not run.
+- Physical iPhone/Expo Go and labelled real-chart evaluation remain pending.
