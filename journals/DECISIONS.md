@@ -65,3 +65,7 @@ The repository may produce an unsigned iOS IPA on a GitHub-hosted macOS/Xcode ru
 **Status:** Adopted for v0.4.8 Stage 3.1 candidate; pending device verification.
 
 Use a reduced local analysis copy and deterministic RGBA metrics. Connected regions remain unconfirmed visual-detail candidates with source coordinates and null confidence. This is not chart recognition. The original screenshot remains local and unchanged. Further candle/scale/label/indicator recognition must arrive in separate increments. No engine outputs or trade signals are allowed from this initial pixel layer.
+
+## DEC-0010 — Prefer pure-JS JPEG decoding over Skia for SDK58 Snack compatibility
+
+Adopted for v0.4.9 candidate pending verification. Avoid adding missing native peer dependencies speculatively; use ImageManipulator plus jpeg-js/base64-js. Revisit native decode only after compatibility and device performance evidence.

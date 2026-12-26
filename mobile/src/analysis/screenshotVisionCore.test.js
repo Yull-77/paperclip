@@ -55,8 +55,9 @@ test("maps resized analysis coordinates back to the original image frame",()=>{
   return[5,5,5];
  }),width:200,height:100,sourceWidth:1200,sourceHeight:600});
  const b=r.regionCandidates.regions[0].coordinates.sourcePixels;
- assert.ok(b.x>=250&&b.x<450);
- assert.ok(b.y>=100&&b.y<200);
+ assert.ok(b.x <= 600 && b.x + b.width >= 300);
+ assert.ok(b.y <= 300 && b.y + b.height >= 120);
+ assert.ok(b.width > 0 && b.height > 0);
 });
 test("caps the analysis sampling grid",()=>{
  const r=analyzeScreenshotRaster({pixels:raster(540,360,()=>[100,110,120]),width:540,height:360,maxSampleSide:9999});

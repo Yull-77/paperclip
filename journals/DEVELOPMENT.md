@@ -1,3 +1,9 @@
+## 2026-12-26 — v0.4.9 Stage 3.1 decoder correction
+
+Base: v0.4.8 at 92a86c27a1caa9d4b079d3db4e164892895a7a42. New branch: candidate/v0.4.9-purejs-jpeg-pixel-decoder.
+
+v0.4.8 Snack preflight found missing Skia peer modules react-native-worklets and react-native-reanimated; its coordinate test also overconstrained tile rounding. v0.4.9 replaces Skia with jpeg-js/base64-js, keeps bounded ImageManipulator JPEG, adds a decoded pixel cap, relaxes coordinate assertion to overlap, and guards screenshot clear during active analysis. Validation remains pending.
+
 ## 2026-12-26 — v0.4.8 Stage 3.1 Screenshot Vision pixel foundation
 
 **Branch:** candidate/v0.4.8-screenshot-vision-pixel-foundation  

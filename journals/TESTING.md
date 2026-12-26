@@ -1,3 +1,15 @@
+## TEST-0019 — v0.4.9 Stage 3.1 decoder correction
+
+Branch: candidate/v0.4.9-purejs-jpeg-pixel-decoder; base: 92a86c27a1caa9d4b079d3db4e164892895a7a42.
+
+- [ ] Full mobile test suite.
+- [ ] Expo iOS export.
+- [ ] Snack dependency resolution/publication.
+- [ ] Physical iPhone JPEG decode and memory/latency.
+- [ ] Chart/non-chart samples; candidate coordinate inspection.
+- [ ] Persistence lifecycle and clear guard regression.
+- [ ] Confirm no chart/candle/OHLC claims or trade signals.
+
 ## TEST-0018 — v0.4.8 Stage 3.1 Screenshot Vision pixel foundation
 
 **Date:** 2026-12-26  

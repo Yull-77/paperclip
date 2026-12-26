@@ -3,7 +3,16 @@
 Last updated: 2026-12-26  
 Repository: `Yull-77/Binary-Intelligence` (private)
 
-## Current candidate — v0.4.8 Screenshot Vision pixel foundation
+## Current candidate — v0.4.9 Screenshot Vision pure-JS pixel decoder
+
+- Branch: candidate/v0.4.9-purejs-jpeg-pixel-decoder
+- Base v0.4.8 commit: 92a86c27a1caa9d4b079d3db4e164892895a7a42
+- App/package 0.4.9; iOS build 15; Expo SDK58.
+- ImageManipulator bounded JPEG + jpeg-js/base64-js pure-JS RGBA decode.
+- v0.4.8 Skia peer dependency blocker recorded; v0.4.8 preserved.
+- Automated validation and physical iPhone decode pending.
+
+## Preserved v0.4.8 Screenshot Vision pixel foundation
 
 - Candidate branch: candidate/v0.4.8-screenshot-vision-pixel-foundation
 - Base branch: candidate/v0.4.7-asyncstorage-base64-screenshot

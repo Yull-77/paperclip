@@ -1,3 +1,7 @@
+## 2026-12-26 — v0.4.9 decoder correction
+
+v0.4.8 Snack dependency preflight identified missing Skia peer dependencies react-native-worklets and react-native-reanimated. v0.4.9 uses jpeg-js 0.4.4 and base64-js 1.5.1 pure JS after ImageManipulator creates a <=1024px JPEG. Decoder uses useTArray true, RGBA, 1.1 MP cap and strict decoding. Original image is unchanged. Physical iPhone performance remains unverified.
+
 ## 2026-12-26 — Screenshot Vision feasibility and initial pixel pipeline
 
 Question: add local image-content inspection in Expo Go SDK58 without repeating module-resolution failures or sending screenshots to a remote service?

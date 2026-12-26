@@ -1,3 +1,12 @@
+## v0.4.9 — 2026-12-26 — Stage 3.1 pure-JS decoder correction
+
+- Base v0.4.8 commit 92a86c27a1caa9d4b079d3db4e164892895a7a42.
+- Replaces Skia with jpeg-js 0.4.4 + base64-js 1.5.1 after SDK58 Snack peer dependency failure.
+- Keeps ImageManipulator downscale to 1024 px and 1,048,576-pixel decoded buffer guard.
+- Relaxes coordinate test to assert overlap, not exact tile rounding.
+- Prevents screenshot deletion while pixel analysis is active.
+- Full chart recognition and trade signals remain unimplemented; automated/device validation pending.
+
 ## v0.4.8 — 2026-12-26 — Stage 3.1 Screenshot Vision pixel foundation
 
 Status: separate candidate; not promoted to main.

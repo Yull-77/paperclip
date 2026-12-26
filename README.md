@@ -9,8 +9,8 @@ The app is being developed incrementally. The two engines must remain independen
 
 ## Current status
 
-- Latest application candidate: **v0.4.8** — Stage 3.1 Screenshot Vision pixel foundation (based on v0.4.7 persistence).
-- Candidate branch: candidate/v0.4.7-asyncstorage-base64-screenshot.
+- Latest application candidate: **v0.4.9** — Stage 3.1 Screenshot Vision pixel foundation (based on v0.4.7 persistence).
+- Candidate branch: candidate/v0.4.9-purejs-jpeg-pixel-decoder.
 - Baseline: candidate/v0.4.6-snack-preloaded-dependency-manifest at 2d946ee117b25a8fb3e7da5c900dd5f98e13cbea.
 - v0.4.5 and v0.4.6 are preserved; the user reproduced Unable to resolve module expo-file-system.js on iPhone in both.
 - v0.4.7 removes the application's FileSystem import and package dependency, stores JPEG Base64 locally with AsyncStorage, and keeps screenshot save/restore/replace/clear behavior.

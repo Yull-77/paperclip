@@ -1,0 +1,71 @@
+name: Publish Binary Intelligence v0.4.9 pure-JS Screenshot Vision
+on:
+  push:
+    branches: [candidate/v0.4.9-purejs-jpeg-pixel-decoder]
+    paths: ["mobile/App.js","mobile/app.json","mobile/package.json","mobile/src/analysis/**","mobile/src/storage/**",".github/workflows/v0.4.9-snack-publish.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: binary-intelligence-v049-snack
+  cancel-in-progress: false
+jobs:
+  validate-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.1"
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm install --no-audit --no-fund
+      - name: Run full mobile tests
+        working-directory: mobile
+        run: npm test
+      - name: Export iOS bundle
+        working-directory: mobile
+        run: npx expo export --platform ios
+      - name: Install Snack SDK
+        run: npm install --no-save --no-audit --no-fund snack-sdk@latest
+      - name: Validate dependencies and publish Snack
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          import { Snack } from 'snack-sdk';
+          const read = p => readFileSync(p,'utf8');
+          const pkg = JSON.parse(read('mobile/package.json'));
+          const expo = JSON.parse(read('mobile/app.json')).expo;
+          if(pkg.version!=='0.4.9'||expo.version!=='0.4.9'||expo.ios?.buildNumber!=='15') throw new Error('Version/build mismatch');
+          if(pkg.dependencies['@shopify/react-native-skia']||pkg.dependencies['expo-file-system']) throw new Error('Removed native dependency reintroduced');
+          const expected={'expo-image-picker':'58.0.10','expo-image-manipulator':'58.0.16','@react-native-async-storage/async-storage':'2.2.0','jpeg-js':'0.4.4','base64-js':'1.5.1'};
+          for(const [n,v] of Object.entries(expected)) if((pkg.dependencies[n]||'').replace(/^[~^]/,'')!==v) throw new Error('Manifest mismatch '+n);
+          const files={
+            'App.js':{type:'CODE',contents:read('mobile/App.js')},
+            'src/analysis/screenshotObservation.js':{type:'CODE',contents:read('mobile/src/analysis/screenshotObservation.js')},
+            'src/analysis/screenshotVisionCore.js':{type:'CODE',contents:read('mobile/src/analysis/screenshotVisionCore.js')},
+            'src/analysis/screenshotVisionRuntime.js':{type:'CODE',contents:read('mobile/src/analysis/screenshotVisionRuntime.js')},
+            'src/storage/screenshotStorage.js':{type:'CODE',contents:read('mobile/src/storage/screenshotStorage.js')},
+            'src/storage/screenshotBase64StorageCore.js':{type:'CODE',contents:read('mobile/src/storage/screenshotBase64StorageCore.js')}
+          };
+          const all=Object.values(files).map(x=>x.contents).join('\n');
+          if(/expo-file-system|@shopify\/react-native-skia/.test(all)) throw new Error('Removed dependency import found');
+          if(!files['src/analysis/screenshotVisionRuntime.js'].contents.includes('jpeg.decode')) throw new Error('Pure JS JPEG decoder missing');
+          const expectedDeps=Object.fromEntries(Object.entries(expected).map(([n,v])=>[n,{version:v}]));
+          const preflight=new Snack({name:'Binary Intelligence v0.4.9 preflight',description:'Pure JS screenshot pixel analysis',sdkVersion:'58.0.0',files,dependencies:expectedDeps});
+          console.log('SNACK_RESOLUTION_STAGE=started');
+          const state=await preflight.getStateAsync(), deps=state.dependencies||{};
+          if(Object.keys(state.missingDependencies||{}).length) throw new Error('Missing peer dependencies '+JSON.stringify(state.missingDependencies));
+          for(const [n,v] of Object.entries(expected)) if(!deps[n]||deps[n].version!==v||deps[n].error) throw new Error('Invalid Snack dependency '+n);
+          if(!deps['expo-image-picker'].handle) throw new Error('ImagePicker external bundle missing');
+          for(const n of ['expo-image-manipulator','@react-native-async-storage/async-storage']) if(deps[n].handle) throw new Error('Expected SDK58 module '+n);
+          if(deps['expo-file-system']||deps['@shopify/react-native-skia']||deps['react-native-worklets']||deps['react-native-reanimated']) throw new Error('Unexpected native dependency');
+          console.log('SNACK_RESOLUTION_STAGE=complete');
+          const snack=new Snack({name:'Binary Intelligence v0.4.9 — Screenshot Vision pure-JS pixel decoder',description:'Stage 3.1 local pixel metrics and unconfirmed detail candidates only; no chart recognition or signals.',sdkVersion:'58.0.0',files,dependencies:deps});
+          const saved=await snack.saveAsync({ignoreUser:true});
+          if(!saved?.id||!saved?.url) throw new Error('Snack save did not return URL');
+          const url='https://snack.expo.dev/'+saved.id;
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# Binary Intelligence v0.4.9 Snack\n\n'+url+'\n');
+          console.log('EXPO_SNACK_URL='+url);
+          NODE

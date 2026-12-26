@@ -27,3 +27,5 @@ Version snapshots:
 Never edit a historical snapshot in place and never delete one. A correction or improvement receives a new version directory. Each snapshot should include a README and a verification record. The current candidate and approval state are tracked in `journals/MASTER.md`.
 
 - `versions/v0.4.8/` — Stage 3.1 bounded local RGBA pixel metrics and unconfirmed visual-detail candidates; chart/candle recognition and physical-device validation pending.
+
+- `versions/v0.4.9/` — Stage 3.1 pure-JS JPEG decoder correction; validation pending.
