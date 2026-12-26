@@ -18,3 +18,12 @@ test("visible app version labels match the package version", () => {
   assert.equal(visibleVersions.length, 2, "Expected the header badge and footer labels.");
   assert.ok(visibleVersions.every(version => version === `v${packageInfo.version}`));
 });
+
+test("OCR UI is rendered independently of the geometry scan card", () => {
+  const sceneStart = appSource.indexOf("{chartImage && sceneScan ? (");
+  const sceneEnd = appSource.indexOf("        ) : null}\n\n        {chartImage ? (", sceneStart);
+  const ocrPanel = appSource.indexOf("Локальное OCR и текстовые метки");
+  assert.ok(sceneStart >= 0, "Expected the independent scene scan card.");
+  assert.ok(sceneEnd > sceneStart, "Expected the scene scan card to close before the OCR card.");
+  assert.ok(ocrPanel > sceneEnd, "OCR panel must not be nested inside the scene scan card.");
+});

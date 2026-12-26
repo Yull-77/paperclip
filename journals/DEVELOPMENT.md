@@ -1,3 +1,17 @@
+## 2026-12-27 — v0.6.3 independent visual scan and background OCR
+
+- Baseline: candidate/v0.6.2-on-device-ocr-and-label-mapping at 07424bbe646925e3498baa0eec9edec93c839b6c.
+- Removed the awaited OCR call from the visual-scan critical path. OCR starts as a separate promise while image rasterization/geometry run independently.
+- The visual report is published and its busy state cleared without waiting for native text recognition.
+- Added an independent OCR busy state, result handling and failure report. OCR failures no longer clear the already-computed geometry results.
+- Added request-token checks. Results from an older scan are ignored and the task runner avoids starting native OCR if the scan has already become stale before it begins.
+- Added reusable asynchronous task helper and four focused tests.
+- Four tests passed in Node.js v22.16.0; local git object hashes match committed helper/test blobs.
+- Package remains expo-ocr-kit 0.1.4; app version 0.6.3, iOS build 26.
+- Full repository test suite, Expo SDK 58 prebuild/native build, Expo Go and development-build checks, real screenshot accuracy and device verification are pending. No promotion.
+
+---
+
 ## 2026-12-27 — v0.6.2 native OCR and text-label mapping
 
 - Baseline: candidate/v0.6.1-candlestick-geometry-recognition at 0bb3bb8c3314b165f30c2b4608b9c0df3b532f18.

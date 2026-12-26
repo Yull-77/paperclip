@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Alert,
   Image,
@@ -17,6 +17,8 @@ import { analyzeScreenshotRaster } from "./src/analysis/screenshotVisionCore";
 import { scanScreenshotScene } from "./src/analysis/screenshotSceneScanner";
 import { createScreenshotRaster } from "./src/analysis/screenshotVisionRuntime";
 import { recognizeScreenshotText } from "./src/analysis/screenshotTextRecognitionRuntime";
+import { buildTextRecognitionUnavailableReport } from "./src/analysis/screenshotTextRecognition";
+import { startTextRecognitionTask } from "./src/analysis/screenshotTextRecognitionTask";
 import {
   loadSavedScreenshot,
   removeSavedScreenshot,
@@ -35,18 +37,58 @@ export default function App() {
   const [textRecognition, setTextRecognition] = useState(null);
   const [visionStatus, setVisionStatus] = useState("Полный визуальный скан ещё не выполнялся.");
   const [isVisionBusy, setIsVisionBusy] = useState(false);
+  const [isTextRecognitionBusy, setIsTextRecognitionBusy] = useState(false);
+  const analysisRequestId = useRef(0);
+
+  const runTextRecognition = (asset, shouldCommit) => {
+    const sourceWidth = asset && Number.isFinite(asset.width) ? asset.width : null;
+    const sourceHeight = asset && Number.isFinite(asset.height) ? asset.height : null;
+    return startTextRecognitionTask({
+      recognize: () => recognizeScreenshotText(asset.uri, sourceWidth, sourceHeight),
+      shouldCommit,
+      onStart: () => setIsTextRecognitionBusy(true),
+      onResult: (report) => setTextRecognition(report),
+      onError: (error) => {
+        const message = error && typeof error.message === "string"
+          ? error.message
+          : "Native OCR recognition failed.";
+        setTextRecognition(buildTextRecognitionUnavailableReport(
+          "recognition_failed",
+          message,
+          sourceWidth,
+          sourceHeight
+        ));
+      },
+      onFinally: () => setIsTextRecognitionBusy(false),
+    });
+  };
 
   const runVisionAnalysis = async (asset, shouldCommit = () => true) => {
+    const requestId = ++analysisRequestId.current;
+    const isCurrent = () => shouldCommit() && analysisRequestId.current === requestId;
+
     if (!asset || typeof asset.uri !== "string" || !asset.uri) {
-      setVisionStatus("Нет изображения для пиксельной оценки.");
-      setVisionAnalysis(null);
-      setSceneScan(null);
-      setTextRecognition(null);
+      if (isCurrent()) {
+        setVisionStatus("Нет изображения для пиксельной оценки.");
+        setVisionAnalysis(null);
+        setSceneScan(null);
+        setTextRecognition(null);
+        setIsVisionBusy(false);
+        setIsTextRecognitionBusy(false);
+      }
       return;
     }
-    setIsVisionBusy(true);
-    setTextRecognition(null);
-    setVisionStatus("Сканируем всю площадь изображения на нескольких масштабах...");
+
+    if (isCurrent()) {
+      setIsVisionBusy(true);
+      setIsTextRecognitionBusy(false);
+      setTextRecognition(null);
+      setVisionStatus("Сканируем всю площадь изображения на нескольких масштабах...");
+    }
+
+    // OCR is deliberately detached: a slow native text pass must not delay visual geometry.
+    void runTextRecognition(asset, isCurrent);
+
     try {
       const raster = await createScreenshotRaster(asset.uri);
       const report = analyzeScreenshotRaster({
@@ -57,22 +99,19 @@ export default function App() {
         pixels:raster.pixels,width:raster.width,height:raster.height,
         sourceWidth:asset.width,sourceHeight:asset.height,
       });
-      const ocrReport = await recognizeScreenshotText(asset.uri,asset.width||raster.width,asset.height||raster.height);
-      if (shouldCommit()) {
+      if (isCurrent()) {
         setVisionAnalysis(report);
         setSceneScan(fullSceneReport);
-        setTextRecognition(ocrReport);
-        setVisionStatus("Полный визуальный скан завершён. Текстовые и семантические роли остаются неподтверждёнными кандидатами.");
+        setVisionStatus("Пиксельная и геометрическая карта готова. OCR выполняется отдельным процессом.");
       }
     } catch (error) {
-      if (shouldCommit()) {
+      if (isCurrent()) {
         setVisionAnalysis(null);
         setSceneScan(null);
-        setTextRecognition(null);
-        setVisionStatus("Не удалось выполнить визуальный скан. Повтори проверку; исходный скриншот не изменён.");
+        setVisionStatus("Не удалось выполнить пиксельный скан. Результат OCR обрабатывается независимо; исходный скриншот не изменён.");
       }
     } finally {
-      if (shouldCommit()) setIsVisionBusy(false);
+      if (isCurrent()) setIsVisionBusy(false);
     }
   };
 
@@ -108,7 +147,7 @@ export default function App() {
   }, []);
 
   const chooseScreenshot = async () => {
-    if (isBusy || isRestoring || isVisionBusy) return;
+    if (isBusy || isRestoring || isVisionBusy || isTextRecognitionBusy) return;
     setIsBusy(true);
 
     try {
@@ -149,7 +188,8 @@ export default function App() {
   };
 
   const clearScreenshot = async () => {
-    if (isBusy || isRestoring || isVisionBusy) return;
+    if (isBusy || isRestoring || isVisionBusy || isTextRecognitionBusy) return;
+    analysisRequestId.current += 1;
     setIsBusy(true);
     setPersistenceStatus("Удаляем сохранённый скриншот...");
 
@@ -160,6 +200,7 @@ export default function App() {
       setVisionAnalysis(null);
       setSceneScan(null);
       setTextRecognition(null);
+      setIsTextRecognitionBusy(false);
       setVisionStatus("Визуальный скан ожидает новый скриншот.");
       setPersistenceStatus(
         result.dataCleared
@@ -193,7 +234,7 @@ export default function App() {
             </Text>
           </View>
           <View style={styles.versionBadge}>
-            <Text style={styles.versionText}>v0.6.2</Text>
+            <Text style={styles.versionText}>v0.6.3</Text>
           </View>
         </View>
 
@@ -222,7 +263,7 @@ export default function App() {
               </View>
               <Pressable
                 onPress={clearScreenshot}
-                disabled={isBusy || isRestoring}
+                disabled={isBusy || isRestoring || isVisionBusy || isTextRecognitionBusy}
                 style={({ pressed }) => [
                   styles.secondaryButton,
                   pressed && styles.buttonPressed,
@@ -246,7 +287,7 @@ export default function App() {
               </Text>
               <Pressable
                 onPress={chooseScreenshot}
-                disabled={isBusy || isRestoring}
+                disabled={isBusy || isRestoring || isVisionBusy || isTextRecognitionBusy}
                 style={({ pressed }) => [
                   styles.primaryButton,
                   pressed && styles.buttonPressed,
@@ -399,7 +440,7 @@ export default function App() {
                 Пиксельные метрики пока недоступны. Исходное изображение сохранено; распознавание графика не заявляется.
               </Text>
             )}
-            {!isVisionBusy ? (
+            {!isVisionBusy && !isTextRecognitionBusy ? (
               <Pressable onPress={() => runVisionAnalysis(chartImage)} style={styles.visionRetryButton} accessibilityRole="button">
                 <Text style={styles.visionRetryText}>Повторить визуальное сканирование</Text>
               </Pressable>
@@ -442,43 +483,48 @@ export default function App() {
                 <Text style={styles.visionRegionText}>Направление не выводится · геометрический балл {item.geometry.shapeScore} (не вероятность)</Text>
               </View>
             ))}
-            <Text style={styles.visionSubheading}>Локальное OCR и текстовые метки</Text>
-            {textRecognition ? (
-              <>
-                <View style={styles.visionMetricRow}>
-                  <Text style={styles.visionMetricLabel}>Статус OCR</Text>
-                  <Text style={styles.visionMetricValue}>{textRecognition.status}</Text>
-                </View>
-                <View style={styles.visionMetricRow}>
-                  <Text style={styles.visionMetricLabel}>Текстовых блоков</Text>
-                  <Text style={styles.visionMetricValue}>{textRecognition.returnedBlockCount || 0}</Text>
-                </View>
-                {textRecognition.status === "native_module_unavailable" ? (
-                  <Text style={styles.visionDisclaimer}>Нативный OCR недоступен в этом runtime. Для распознавания через Apple Vision на iPhone нужен development build с expo-ocr-kit. Остальные пиксельные и геометрические проверки продолжают работать.</Text>
-                ) : null}
-                {textRecognition.status === "recognition_failed" || textRecognition.status === "invalid_ocr_result" ? (
-                  <Text style={styles.visionDisclaimer}>OCR завершился ошибкой. Текст не подменяется догадками. {textRecognition.note}</Text>
-                ) : null}
-                {textRecognition.blocks.slice(0, 12).map(item => (
-                  <View key={item.id} style={styles.visionRegion}>
-                    <Text style={styles.visionRegionTitle}>{item.classification.replace(/_/g, " ").toUpperCase()} · КАНДИДАТ</Text>
-                    <Text style={styles.visionRegionText}>{item.text}</Text>
-                    <Text style={styles.visionRegionText}>
-                      X {Math.round(item.coordinates.sourcePixels.x)}, Y {Math.round(item.coordinates.sourcePixels.y)}
-                      {" · "} {Math.round(item.coordinates.sourcePixels.width)} × {Math.round(item.coordinates.sourcePixels.height)} px
-                    </Text>
-                    <Text style={styles.visionRegionText}>Источник: локальный OCR · уверенность провайдера не передана</Text>
-                  </View>
-                ))}
-                {textRecognition.status === "no_text_detected" ? (
-                  <Text style={styles.visionDisclaimer}>OCR-модуль вернул 0 текстовых блоков. Это не доказывает отсутствие текста на изображении.</Text>
-                ) : null}
-              </>
-            ) : (
-              <Text style={styles.visionDisclaimer}>Результат OCR ещё не получен.</Text>
-            )}
-            <Text style={styles.visionDisclaimer}>Цифры у краёв и временные метки классифицируются только как кандидаты осей. Названия инструмента, таймфрейма и индикаторов не подтверждаются без отдельной проверки.</Text>
             <Text style={styles.visionDisclaimer}>Сканер не определяет направление рынка, не создаёт BUY/SELL и не выбирает вход. Это самостоятельный модуль восприятия изображения.</Text>
+          </View>
+        ) : null}
+
+        {chartImage ? (
+          <View style={styles.visionCard}>
+            <Text style={styles.visionTitle}>Локальное OCR и текстовые метки</Text>
+            <View style={styles.visionMetricRow}>
+              <Text style={styles.visionMetricLabel}>Статус OCR</Text>
+              <Text style={styles.visionMetricValue}>{isTextRecognitionBusy ? "ВЫПОЛНЯЕТСЯ ОТДЕЛЬНО" : textRecognition ? textRecognition.status : "ожидает"}</Text>
+            </View>
+            <View style={styles.visionMetricRow}>
+              <Text style={styles.visionMetricLabel}>Текстовых блоков</Text>
+              <Text style={styles.visionMetricValue}>{textRecognition ? textRecognition.returnedBlockCount || 0 : "—"}</Text>
+            </View>
+            {isTextRecognitionBusy ? (
+              <Text style={styles.visionDisclaimer}>OCR выполняется независимо от геометрического сканирования. Карта пикселей и свечных кандидатов может быть готова раньше.</Text>
+            ) : null}
+            {textRecognition && textRecognition.status === "native_module_unavailable" ? (
+              <Text style={styles.visionDisclaimer}>Нативный OCR недоступен в этом runtime. Для распознавания через Apple Vision на iPhone нужен development build с expo-ocr-kit. Пиксельное и геометрическое зрение работает независимо.</Text>
+            ) : null}
+            {textRecognition && (textRecognition.status === "recognition_failed" || textRecognition.status === "invalid_ocr_result") ? (
+              <Text style={styles.visionDisclaimer}>OCR завершился ошибкой. Текст не подменяется догадками. {textRecognition.note}</Text>
+            ) : null}
+            {textRecognition ? textRecognition.blocks.slice(0, 12).map(item => (
+              <View key={item.id} style={styles.visionRegion}>
+                <Text style={styles.visionRegionTitle}>{item.classification.replace(/_/g, " ").toUpperCase()} · КАНДИДАТ</Text>
+                <Text style={styles.visionRegionText}>{item.text}</Text>
+                <Text style={styles.visionRegionText}>
+                  X {Math.round(item.coordinates.sourcePixels.x)}, Y {Math.round(item.coordinates.sourcePixels.y)}
+                  {" · "} {Math.round(item.coordinates.sourcePixels.width)} × {Math.round(item.coordinates.sourcePixels.height)} px
+                </Text>
+                <Text style={styles.visionRegionText}>Источник: локальный OCR · уверенность провайдера не передана</Text>
+              </View>
+            )) : null}
+            {textRecognition && textRecognition.status === "no_text_detected" ? (
+              <Text style={styles.visionDisclaimer}>OCR-модуль вернул 0 текстовых блоков. Это не доказывает отсутствие текста на изображении.</Text>
+            ) : null}
+            {!textRecognition && !isTextRecognitionBusy ? (
+              <Text style={styles.visionDisclaimer}>Результат OCR ещё не получен.</Text>
+            ) : null}
+            <Text style={styles.visionDisclaimer}>Цифры у краёв и временные метки классифицируются только как кандидаты осей. Названия инструмента, таймфрейма и индикаторов не подтверждаются без отдельной проверки.</Text>
           </View>
         ) : null}
 
@@ -529,7 +575,7 @@ export default function App() {
         </View>
 
         <Text style={styles.footer}>
-          Binary Intelligence · v0.6.2 · 26.12.2026
+          Binary Intelligence · v0.6.3 · 26.12.2026
         </Text>
       </ScrollView>
     </SafeAreaView>

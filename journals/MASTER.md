@@ -1,3 +1,14 @@
+## Super Vision Scanner v0.6.3 — independent OCR pipeline candidate (2026-12-27)
+
+- Candidate branch: candidate/v0.6.3-independent-ocr-pipeline; baseline: candidate/v0.6.2-on-device-ocr-and-label-mapping at 07424bbe646925e3498baa0eec9edec93c839b6c.
+- Separates the native OCR task from the full-frame pixel/geometric scanner. The visual pass no longer waits for OCR.
+- OCR status and results update independently; an older OCR task cannot overwrite a newer screenshot's output.
+- Four isolated Node.js 22.16.0 tests passed for asynchronous completion, error isolation, stale-task suppression and input validation.
+- Full repository tests, Expo SDK 58 prebuild/native build, Snack/Expo Go fallback, native OCR runtime and physical iPhone verification remain pending.
+- Immutable snapshot: versions/v0.6.3/. Candidate only; main and approved working version unchanged.
+
+---
+
 ## Super Vision Scanner v0.6.2 — native OCR candidate status (2026-12-27)
 
 - Candidate branch: candidate/v0.6.2-on-device-ocr-and-label-mapping; baseline: candidate/v0.6.1-candlestick-geometry-recognition at 0bb3bb8c3314b165f30c2b4608b9c0df3b532f18.

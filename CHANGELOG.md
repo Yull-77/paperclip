@@ -1,3 +1,18 @@
+## v0.6.3 — 2026-12-27 — Independent visual scan and background OCR
+
+Status: separate candidate; not promoted to main.
+
+- Base: v0.6.2 at 07424bbe646925e3498baa0eec9edec93c839b6c.
+- Separates OCR execution from the pixel/geometric screenshot scan. The visual map is committed as soon as its own pass finishes and is not blocked by a slow or failed OCR call.
+- Adds independent OCR busy/result state and UI status.
+- Adds an asynchronous OCR task coordinator with error isolation, finalization and stale-request suppression.
+- A new screenshot invalidates older OCR callbacks; a stale job cannot overwrite the latest scan state.
+- Keeps expo-ocr-kit 0.1.4 and existing local-only OCR behavior. No screenshot upload or remote service is introduced.
+- Adds four Node.js task-runner tests; 4/4 passed in Node.js v22.16.0, matching the exact committed helper/test blobs.
+- App/package version: 0.6.3; iOS build number: 26.
+- Full repository npm test, Expo SDK 58 prebuild/native build, Snack, native OCR runtime and physical iPhone verification remain pending.
+- Adds immutable versions/v0.6.3/ snapshot. v0.6.2 and main remain unchanged.
+
 ## v0.6.2 — 2026-12-27 — Local native OCR and candidate label mapping
 
 Status: separate candidate; not promoted to main.

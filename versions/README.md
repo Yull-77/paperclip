@@ -50,3 +50,5 @@ Never edit a historical snapshot in place and never delete one. A correction or 
 - `versions/v0.5.6/` — corrects false negatives from long horizontal and thin diagonal colored overlays during candle-shape candidate detection; validation pending.
 
 - versions/v0.6.2/ — local native OCR through expo-ocr-kit 0.1.4; text blocks and candidate mappings for axes, instrument, timeframe and indicator labels; Expo Go fallback explicit; native/device validation pending.
+
+- versions/v0.6.3/ — separates full-frame visual scanning from background native OCR, adds a separate OCR state and stale-result suppression; focused task runner tests 4/4 passed, full Expo/native/device verification pending.

@@ -1,3 +1,35 @@
+## TEST-0045 — v0.6.3 independent visual scan and asynchronous OCR task
+
+Date: 2026-12-27
+Branch: candidate/v0.6.3-independent-ocr-pipeline
+Base commit: 07424bbe646925e3498baa0eec9edec93c839b6c
+
+### Focused task-runner tests
+Command: `node --test screenshotTextRecognitionTask.test.js`
+Environment: Node.js v22.16.0.
+Files were checked against committed Git blob SHA-1 values:
+- Helper: `941a48e0cea0a0bf09daa51c5f184d288e5eefa0`
+- Test: `d9d1bbecdf4c6d9a2703b7a784dfdefb68bbf6dc`
+
+Result: **4/4 passed**
+- [x] OCR task returns control independently while the OCR promise is still pending.
+- [x] OCR error is isolated and the task finalizer runs.
+- [x] Stale OCR work cannot publish a result after a newer scan begins.
+- [x] Missing recognizer input is rejected.
+
+### Pending
+- [ ] Full repository npm test.
+- [ ] Expo SDK 58 dependency resolution / expo prebuild and iOS export.
+- [ ] Native iOS development build with expo-ocr-kit 0.1.4.
+- [ ] Expo Go fallback on iPhone.
+- [ ] Native OCR runtime on iPhone and timing/memory observation.
+- [ ] Real labelled chart screenshots and OCR/category accuracy.
+- [ ] End-to-end UI test proving the visual report renders before a deliberately delayed OCR result.
+
+The container could not resolve the public GitHub host when attempting a local repository checkout, so a complete dependency install/build was not available in this session. This is an environment/network limitation, not a failed application build. No SDK 58 native compatibility claim is made.
+
+---
+
 ## TEST-0044 — v0.6.2 native OCR adapter and candidate text mapping
 
 Date: 2026-12-27

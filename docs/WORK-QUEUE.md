@@ -33,3 +33,5 @@ Prioritization: blockers first, then prerequisites, then dependent capabilities.
 - Never reduce feature scope silently to make a test pass.
 
 | W-018 | P1 | Validate v0.6.2 local native OCR and candidate label mapping against real chart screenshots | Implemented in candidate; repository tests, Expo prebuild/native iOS build, development-build OCR runtime and labelled-set accuracy pending | W-004 |
+
+| W-019 | P1 | Verify independent visual/OCR lifecycles and stale-result suppression in v0.6.3 | Focused task runner tests 4/4 passed; full app tests, Expo SDK 58 native build and iPhone UI/runtime checks pending | W-018 |

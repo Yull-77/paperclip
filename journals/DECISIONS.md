@@ -91,3 +91,11 @@ Date: 2026-12-27
 Status: Adopted for v0.6.2 candidate; runtime verification pending
 
 Use a local native OCR engine rather than sending screenshots to a remote OCR service. The v0.6.2 candidate uses expo-ocr-kit 0.1.4 (Apple Vision on iOS; Google ML Kit on Android) behind an isolated adapter. OCR blocks retain source-image coordinates and provenance. Text, scale labels, instrument/timeframe names and indicator names remain unverified candidates until separately validated. Because the module is not supported by Expo Go, the app must explicitly fall back to the existing pixel/geometric scan there; actual OCR requires a development build. Do not remove native OCR merely to make a Snack preview appear complete.
+
+
+## DEC-0013 — Visual perception and OCR use independent asynchronous lifecycles
+
+Date: 2026-12-27  
+Status: Adopted for v0.6.3 candidate; UI/device verification pending
+
+The pixel/geometric visual map must not wait for OCR. A slow, failed or unavailable text-recognition backend must not suppress visual observations already computed. OCR has its own busy/result/error state. Each screenshot analysis has a request identity so late results from an earlier image cannot overwrite the current one. No trade interpretation is added to the scanner.
