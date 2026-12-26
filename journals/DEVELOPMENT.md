@@ -562,3 +562,20 @@ Verification at implementation:
 - This is a documentation-only rule update. No application code, package versions, source candidate, or `main` branch changed.
 - The `files`-query editor link has been supplied as the next test method, but successful import/save and Expo Go device verification are not yet confirmed.
 
+
+
+
+## 2026-12-26 — v0.5.6 iPhone runtime smoke test
+
+**Branch:** `candidate/v0.5.6-candle-line-interference-fix`  
+**Application source commit:** `c2f303d65710a40eeaa1dc1ef2871651f89886d4`.  
+**Snack import mirror:** `snackpreview056` at `3c4d8777745578b28f5f5c4d57a07052e44bddbc`.
+
+- Reviewed six user-provided iPhone screenshots from the v0.5.6 application.
+- The application rendered, displayed the selected 1170 × 1217 JPEG, and completed the pixel-analysis report.
+- The report contained 2 unconfirmed chart-region candidates, 3 unconfirmed visual-detail candidates, 21 unconfirmed candle-shape candidates and H=0/V=0 straight-line candidates.
+- Both engines remained disconnected and no trade decision or BUY/SELL/WAIT output was produced.
+- Recorded as a **partial runtime pass**, not as recognition acceptance: the chart-region proposals are broad and some candle candidate bounds are unusually tall; no controlled overlay comparison or labelled real-chart accuracy evaluation has been completed.
+- Local-save success was displayed, but full restart persistence, replacement and deletion on this candidate remain pending.
+- No application code, version, or `main` branch changed. See TEST-0034.
+
