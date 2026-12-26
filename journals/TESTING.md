@@ -1,3 +1,46 @@
+## TEST-0034 — v0.5.6 iPhone runtime and real-image analysis smoke (partial pass)
+
+**Date:** 2026-12-26  
+**Application:** Binary Intelligence v0.5.6; iOS build 22; Expo SDK 58.  
+**Application source:** `candidate/v0.5.6-candle-line-interference-fix`, commit `c2f303d65710a40eeaa1dc1ef2871651f89886d4`.  
+**Snack import mirror:** branch `snackpreview056`, commit `3c4d8777745578b28f5f5c4d57a07052e44bddbc`; the eight app files at the mirror root were verified to have the same Git blob SHAs as their source files under `mobile/` in the v0.5.6 candidate.  
+**Import method:** Snack editor URL using `files=` with six `CODE` entries sourced from public `raw.githubusercontent.com` URLs on `snackpreview056`. The user-provided screenshots show the application running, but do not expose a persistent saved Snack ID/direct share URL; that publication identifier remains unrecorded.
+
+### Evidence supplied by the user
+Six iPhone screenshots showing the v0.5.6 application with one imported chart screenshot and the completed Screenshot Vision result.
+
+### Observed results
+- [x] App interface rendered on the iPhone; version badge displayed `v0.5.6`.
+- [x] A chart screenshot was present in the application: 1170 × 1217 px, JPEG, 397.3 KB.
+- [x] The UI reported the screenshot as saved locally. This confirms the save operation's displayed success state only; a full app-restart persistence check was not shown in this evidence.
+- [x] Screenshot metadata card rendered with dimensions, file size and MIME type.
+- [x] Pixel analysis completed and displayed its report.
+- [x] Analysis raster: 984 × 1024 px; sampling grid: 512 × 512.
+- [x] Reported image metrics: contrast P90–P10 = 19/255; edge activity = 2.6%; mean brightness = 39.01/255.
+- [x] Reported 2 unconfirmed chart-region candidates; 3 unconfirmed visual-detail candidates.
+- [x] Reported 21 unconfirmed candle-shape candidates. The UI showed sample entries; all remained `НЕ ПОДТВЕРЖДЕНО` and direction remained `НЕ ОПРЕДЕЛЕНО`.
+- [x] Straight-line candidate count in this particular image: H = 0, V = 0.
+- [x] Both analytical engines remained labelled `НЕ ПОДКЛЮЧЕНО`; final decision remained unformed; BUY/SELL/WAIT were not produced.
+
+### Assessment
+**PARTIAL PASS — iPhone runtime and one real-image pixel-analysis pass are evidenced.** The screens show that the v0.5.6 app loads and its local image-analysis path completes on the tested iPhone. No application crash is visible in the supplied evidence.
+
+This does **not** validate candle recognition accuracy or prove the line-interference correction against a labelled real chart. The image does not provide a controlled before/after overlay comparison. The H=0/V=0 line result is only the count for this one image, not proof that chart lines were correctly recognized or suppressed. The two chart-region proposals are broad, and several displayed candle candidate bounds have unusually large vertical extents relative to their bodies; these remain unconfirmed geometric proposals and require review against source-image pixels/labels.
+
+### Still pending
+- [ ] Record the persistent Snack ID/direct share URL, if a Snack was saved.
+- [ ] Confirm app launch specifically through the saved Snack in Expo Go; the supplied in-app screenshots do not identify the Snack ID.
+- [ ] Fully close and reopen Expo Go to verify screenshot restoration.
+- [ ] Exercise image replacement and deletion on the current v0.5.6 candidate.
+- [ ] Run controlled real-chart comparisons: baseline image, same image with horizontal colored overlay, and same image with diagonal colored overlay.
+- [ ] Compare each candidate box against manually labelled candle bodies/wicks; measure false positives and missed candles.
+- [ ] Review tall candle-shape candidates and broad chart-region candidates in original-image coordinates.
+- [ ] Run full repository `npm test` and Expo iOS export; prior isolated Screenshot Vision harness result (16/16) does not replace these checks.
+
+**Status:** iPhone runtime smoke = passed for the visible flow; real-image analysis = executed, quality not validated; full physical-device verification = pending; v0.5.6 acceptance and promotion = not granted. No application code changed by this test. `main` remains unchanged.
+ 
+---
+
 ## TEST-0033 — v0.5.6 inline Snack URL method (blocked by URL length)
 
 **Date:** 2026-12-26  
