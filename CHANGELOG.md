@@ -1,3 +1,18 @@
+## v0.6.1 — 2026-12-27 — Full-frame candlestick body and wick geometry candidates
+
+Status: separate candidate; not promoted to main.
+
+- Base: v0.6.0 at 99fa960f080d5b0d278e6d007c380c46876c4da8.
+- Adds a full-frame candle-geometry pass that does not require a previously selected chart crop.
+- Finds paired horizontal body-edge runs, checks their alignment and vertical side support, and estimates possible wick extensions along the body centerline.
+- Supports filled, monochrome and hollow/outline body appearances using local contrast and geometric evidence.
+- Emits separate full-form, body, upper-wick and lower-wick coordinates mapped to source-image pixels.
+- Stores sampled body/interior color, geometric measurements, provenance and candidate-only status. Direction, OHLC and confidence probability remain unassigned.
+- Updates the app to display candle-geometry candidates and their visual measurements.
+- Adds three synthetic regression tests; source-level synthetic harness: 9/9 checks passed. A single synthetic 512 × 512 run measured 487 ms in isolated V8, not on iPhone.
+- OCR, semantic confirmation, labels, scales, indicator identity, instrument/timeframe, repository Node test run, Expo export, Snack and device verification remain pending.
+- Adds immutable versions/v0.6.1/ source snapshot and verification record. v0.6.0 and main remain unchanged.
+
 ## v0.6.0 — 2026-12-27 — Super Vision Scanner full-frame foundation
 
 Status: separate candidate; not promoted to main.

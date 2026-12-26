@@ -1,3 +1,16 @@
+## 2026-12-27 — v0.6.1 full-frame candle geometry candidates
+
+- Baseline: candidate/v0.6.0-super-vision-scanner-foundation @ 99fa960f080d5b0d278e6d007c380c46876c4da8.
+- Added row-wise horizontal edge runs merged across tiny gaps, so a wick crossing the top/bottom boundary does not split the candle body candidate.
+- Added paired top/bottom body-edge alignment, left/right side-support checks, filled-versus-hollow appearance estimates, body/interior RGB means and upper/lower wick continuity measurements.
+- Search is performed across the entire sampled image; no chart-only crop is required.
+- Candidate list uses body-rectangle overlap suppression to reduce duplicate detections; matching is optimized by x-ordered lower-bound search.
+- App now displays candle candidate count, body/full coordinates, upper/lower wick measurements, body appearance and sampled RGB.
+- Direction, OHLC and confidence probability remain deliberately unset. No trading logic was added.
+- Exact scanner/test source was run through an isolated JavaScript V8 test shim: 9/9 synthetic checks passed. A synthetic 512 × 512 scan completed in 487 ms in that harness; this does not establish iPhone performance.
+- Repository npm test, Expo export, Snack publication, physical iPhone test and labelled real-chart precision/recall remain pending.
+- Added immutable versions/v0.6.1/ source snapshot. Candidate only; no promotion.
+
 ## 2026-12-27 — v0.6.0 Super Vision Scanner foundation
 
 - Baseline: candidate/v0.5.6-candle-line-interference-fix at 142f2a463abff7eaa802ad5efa1300983c860331; no change to main.

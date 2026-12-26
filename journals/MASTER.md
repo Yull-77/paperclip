@@ -1,3 +1,15 @@
+## Super Vision Scanner v0.6.1 — candle geometry candidate status (2026-12-27)
+
+- Candidate branch: candidate/v0.6.1-candlestick-geometry-recognition; baseline: candidate/v0.6.0-super-vision-scanner-foundation at 99fa960f080d5b0d278e6d007c380c46876c4da8.
+- Added full-frame geometry proposals for candle bodies and possible upper/lower wick extensions.
+- Filled, monochrome and hollow/outline fixture candles are represented separately; source coordinates map back to the original screenshot.
+- Candidate output remains unconfirmed. Direction and OHLC are not inferred; no trade analysis is present in the scanner.
+- Source-level synthetic tests: 9/9 passed. One 512 × 512 synthetic scan: 487 ms in isolated V8; not an iPhone benchmark.
+- OCR, chart-region confirmation, time/price scale reading, indicator recognition, instrument/timeframe, real-chart labelled validation, Expo export and physical device verification remain pending.
+- Immutable snapshot: versions/v0.6.1/. Candidate only; main and approved working version unchanged.
+
+---
+
 ## Super Vision Scanner v0.6.0 — candidate status (2026-12-27)
 
 - Candidate branch: candidate/v0.6.0-super-vision-scanner-foundation; baseline: candidate/v0.5.6-candle-line-interference-fix at 142f2a463abff7eaa802ad5efa1300983c860331.

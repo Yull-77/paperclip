@@ -10,7 +10,7 @@ const appSource = fs.readFileSync(path.join(mobileRoot, "App.js"), "utf8");
 
 test("package and Expo application versions stay synchronized", () => {
   assert.equal(expoConfig.version, packageInfo.version);
-  assert.equal(expoConfig.ios.buildNumber, "23");
+  assert.equal(expoConfig.ios.buildNumber, "24");
 });
 
 test("visible app version labels match the package version", () => {

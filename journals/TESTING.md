@@ -1,3 +1,42 @@
+## TEST-0043 — v0.6.1 full-frame candle body and wick geometry
+
+Date: 2026-12-27
+Branch: candidate/v0.6.1-candlestick-geometry-recognition
+Base commit: 99fa960f080d5b0d278e6d007c380c46876c4da8
+
+### Source-level synthetic checks
+The exact v0.6.1 scanner source and its updated scanner tests were executed through an isolated JavaScript V8 harness with a minimal Node test/assert shim.
+
+- [x] Existing full-frame visual scan and coordinate mapping.
+- [x] Three-level 16/32/64-pixel tile pyramid.
+- [x] Whole-frame horizontal and vertical line fragments.
+- [x] OCR remains unavailable; trading output remains outside scanner scope.
+- [x] Deterministic scan and sample coverage accounting.
+- [x] Four synthetic candlestick fixtures detected: two filled (one monochrome, one colored) and two hollow/outline.
+- [x] Body bounds separated from full-form bounds and upper/lower wick bounds.
+- [x] Candidate direction remains null; confidence remains null.
+- [x] Flat image does not generate candle candidates.
+
+Result: **9/9 source-level synthetic tests passed**.
+
+### Synthetic performance observation
+- Image: 512 × 512 RGBA synthetic grid.
+- Full scanner run: 487 ms in the isolated V8 harness.
+- This is one synthetic execution and not an iPhone/Expo Go benchmark. No device latency or memory claim is made.
+
+### Not run / pending
+- [ ] Repository Node test runner (`npm test`).
+- [ ] Expo iOS export and bundling.
+- [ ] Snack publication for this exact candidate commit.
+- [ ] Physical iPhone / Expo Go runtime and performance.
+- [ ] Real chart screenshots with manually labelled candle body/wick coordinates.
+- [ ] Precision, recall, duplicate rate and false-positive rate on labelled real images.
+- [ ] Validate filled/hollow detection across multiple chart themes, zoom levels and overlays.
+
+No real-image recognition accuracy is claimed. No user-device verification is claimed.
+
+---
+
 ## TEST-0042 — v0.6.0 Super Vision Scanner synthetic source checks
 
 Date: 2026-12-27

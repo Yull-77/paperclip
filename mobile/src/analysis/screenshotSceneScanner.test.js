@@ -26,12 +26,54 @@ test("finds horizontal and vertical line fragments throughout the frame",()=>{
 });
 test("keeps OCR and semantic recognition unavailable and excludes trade outputs",()=>{
  const r=scanScreenshotScene({pixels:raster(64,64,()=>[30,30,30]),width:64,height:64});
- assert.equal(r.ocr.status,"not_implemented");assert.equal(r.semanticRecognition.status,"not_implemented");
- assert.equal(r.semanticRecognition.candles,null);assert.equal(r.tradingAnalysis.status,"outside_scanner_scope");assert.equal(r.tradingAnalysis.signals,null);
+ assert.equal(r.ocr.status,"not_implemented");assert.equal(r.semanticRecognition.status,"partial_unconfirmed_geometry");
+ assert.deepEqual(r.semanticRecognition.candles,[]);assert.equal(r.tradingAnalysis.status,"outside_scanner_scope");assert.equal(r.tradingAnalysis.signals,null);
 });
 test("is deterministic and distinguishes sample density from full-frame coverage",()=>{
  const p=raster(256,192,x=>x%20<4?[40,210,150]:[22,22,22]),args={pixels:p,width:256,height:192,sourceWidth:1024,sourceHeight:768,maxSampleSide:64};
  const a=scanScreenshotScene(args),b=scanScreenshotScene(args);assert.deepEqual(a,b);
  assert.equal(a.source.sampling.sampledFractionOfAnalysisRaster,.0833);assert.equal(a.source.sampling.fullFrameSpatialCoverage,true);
  assert.equal(a.semanticRecognition.instrument,null);
+});
+
+
+function candlestickFixture(){
+ const items=[
+  {x:34,top:34,bodyTop:43,bodyBottom:66,bottom:76,kind:"filled",color:[235,235,235]},
+  {x:72,top:48,bodyTop:57,bodyBottom:79,bottom:88,kind:"hollow",color:[235,235,235]},
+  {x:110,top:30,bodyTop:40,bodyBottom:60,bottom:72,kind:"filled",color:[40,210,155]},
+  {x:148,top:53,bodyTop:62,bodyBottom:85,bottom:96,kind:"hollow",color:[230,230,230]}
+ ];
+ return raster(220,128,(x,y)=>{
+  for(const candle of items){
+   const left=candle.x,right=candle.x+8,wick=x===candle.x+4&&y>=candle.top&&y<candle.bottom;
+   const inside=x>=left&&x<right&&y>=candle.bodyTop&&y<candle.bodyBottom;
+   const border=inside&&(x===left||x===right-1||y===candle.bodyTop||y===candle.bodyBottom-1);
+   if(wick)return candle.color;
+   if(inside&&(candle.kind==="filled"||border))return candle.color;
+  }
+  return[34,38,44];
+ });
+}
+test("detects four monochrome and colored filled/hollow candlestick geometries across the full frame",()=>{
+ const r=scanScreenshotScene({pixels:candlestickFixture(),width:220,height:128,sourceWidth:880,sourceHeight:512});
+ assert.equal(r.candleCandidates.count,4);
+ assert.ok(r.candleCandidates.candidates.every(v=>v.status==="candidate_only"&&v.confidence===null&&v.direction===null));
+ assert.ok(r.candleCandidates.candidates.some(v=>v.bodyAppearance==="filled"));
+ assert.ok(r.candleCandidates.candidates.some(v=>v.bodyAppearance==="hollow_or_outline"));
+ assert.equal(r.semanticRecognition.candles.length,4);
+});
+test("separates candle body and upper/lower wick coordinates",()=>{
+ const r=scanScreenshotScene({pixels:candlestickFixture(),width:220,height:128});
+ assert.ok(r.candleCandidates.candidates.every(v=>v.geometry.upperWickSamples>0&&v.geometry.lowerWickSamples>0));
+ for(const c of r.candleCandidates.candidates){
+  assert.ok(c.coordinates.body.sourcePixels.width>0);
+  assert.ok(c.coordinates.full.sourcePixels.height>=c.coordinates.body.sourcePixels.height);
+  assert.ok(c.coordinates.upperWick&&c.coordinates.lowerWick);
+ }
+});
+test("does not invent candle candidates on a flat image",()=>{
+ const r=scanScreenshotScene({pixels:raster(128,96,()=>[32,32,32]),width:128,height:96});
+ assert.equal(r.candleCandidates.count,0);
+ assert.equal(r.semanticRecognition.candles.length,0);
 });

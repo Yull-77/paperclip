@@ -147,17 +147,98 @@ function spatialRelations(items){
   if(out.length>=160)return out;
  }return out;
 }
+function rowEdgeRuns(grid,threshold,minWidth,maxWidth){
+ const runs=[],w=grid.gridWidth,h=grid.gridHeight;
+ for(let y=1;y<h;y++){
+  const segments=[];let start=-1;
+  const flush=end=>{if(start>=0){segments.push({y,x0:start,x1:end,width:end-start});start=-1;}};
+  for(let x=0;x<w;x++){const i=y*w+x,a=i-w,gd=Math.abs(grid.gray[i]-grid.gray[a]),cd=(Math.abs(grid.red[i]-grid.red[a])+Math.abs(grid.green[i]-grid.green[a])+Math.abs(grid.blue[i]-grid.blue[a]))/3;
+   const edge=Math.max(gd,cd)>=threshold;if(edge&&start<0)start=x;if(!edge&&start>=0)flush(x);}
+  flush(w);const merged=[];
+  for(const segment of segments){const last=merged[merged.length-1];if(last&&segment.x0-last.x1<=2){last.x1=segment.x1;last.width=last.x1-last.x0;}else merged.push({...segment});}
+  for(const run of merged)if(run.width>=minWidth&&run.width<=maxWidth)runs.push(run);
+ }return runs;
+}
+function horizontalContrast(grid,x,y){
+ if(x<=0||x>=grid.gridWidth-1||y<0||y>=grid.gridHeight)return 0;
+ const i=y*grid.gridWidth+x,l=i-1,r=i+1,gd=Math.abs(grid.gray[i]-(grid.gray[l]+grid.gray[r])/2);
+ const cd=(Math.abs(grid.red[i]-(grid.red[l]+grid.red[r])/2)+Math.abs(grid.green[i]-(grid.green[l]+grid.green[r])/2)+Math.abs(grid.blue[i]-(grid.blue[l]+grid.blue[r])/2))/3;return Math.max(gd,cd);
+}
+function detectWickExtension(grid,x0,x1,bodyY,direction,maxLength,threshold){
+ const center=Math.floor((x0+x1-1)/2),step=direction==="upper"?-1:1,start=direction==="upper"?bodyY-1:bodyY;let length=0;
+ for(let n=0;n<maxLength;n++){const y=start+step*n;if(y<1||y>=grid.gridHeight-1)break;if(horizontalContrast(grid,center,y)<threshold)break;length++;}return length;
+}
+function rectIoU(a,b){
+ const l=Math.max(a.x0,b.x0),t=Math.max(a.y0,b.y0),r=Math.min(a.x1,b.x1),bt=Math.min(a.y1,b.y1);
+ const intersection=Math.max(0,r-l)*Math.max(0,bt-t),union=(a.x1-a.x0)*(a.y1-a.y0)+(b.x1-b.x0)*(b.y1-b.y0)-intersection;
+ return union>0?intersection/union:0;
+}
+function detectCandlestickGeometry(grid,sourceWidth,sourceHeight){
+ const minWidth=2,maxWidth=Math.max(5,Math.min(24,Math.ceil(grid.gridWidth*.06))),maxHeight=Math.max(12,Math.min(80,Math.ceil(grid.gridHeight*.22)));
+ const runs=rowEdgeRuns(grid,17,minWidth,maxWidth),byY=new Map(),raw=[];
+ for(const run of runs){if(!byY.has(run.y))byY.set(run.y,[]);byY.get(run.y).push(run);}
+ for(const top of runs)for(let height=3;height<=maxHeight;height++){
+  const bottomY=top.y+height,bottomRuns=byY.get(bottomY);if(!bottomRuns)continue;
+  let lo=0,hi=bottomRuns.length;while(lo<hi){const mid=(lo+hi)>>1;if(bottomRuns[mid].x1<top.x0-2)lo=mid+1;else hi=mid;}
+  for(let k=lo;k<bottomRuns.length&&bottomRuns[k].x0<=top.x1+2;k++){
+   const bottom=bottomRuns[k],overlap=Math.max(0,Math.min(top.x1,bottom.x1)-Math.max(top.x0,bottom.x0)),minRun=Math.min(top.width,bottom.width);
+   const overlapRatio=minRun?overlap/minRun:0,widthRatio=Math.min(top.width,bottom.width)/Math.max(top.width,bottom.width);
+   if(overlapRatio<.72||widthRatio<.68)continue;
+   const x0=Math.round((top.x0+bottom.x0)/2),x1=Math.round((top.x1+bottom.x1)/2),bodyWidth=x1-x0;
+   if(bodyWidth<minWidth||bodyWidth>maxWidth)continue;
+   let left=0,right=0,samples=0;
+   for(let y=top.y+1;y<bottomY;y++){samples++;if(horizontalContrast(grid,x0,y)>=15)left++;if(horizontalContrast(grid,x1-1,y)>=15)right++;}
+   const leftRatio=samples?left/samples:0,rightRatio=samples?right/samples:0,sideSupport=(leftRatio+rightRatio)/2;if(sideSupport<.36)continue;
+   let interiorN=0,interiorDiff=0,interiorR=0,interiorG=0,interiorB=0,bodyN=0,bodyR=0,bodyG=0,bodyB=0;
+   for(let y=top.y;y<bottomY;y++)for(let x=x0;x<x1;x++){const i=y*grid.gridWidth+x;bodyN++;bodyR+=grid.red[i];bodyG+=grid.green[i];bodyB+=grid.blue[i];}
+   for(let y=top.y+1;y<bottomY-1;y++)for(let x=x0+1;x<x1-1;x++){
+    if(x<=0||x>=grid.gridWidth-1)continue;const i=y*grid.gridWidth+x,bg=(grid.gray[i-bodyWidth]+grid.gray[i+(x1-x)])/2;
+    if(Math.abs(grid.gray[i]-bg)>=18)interiorDiff++;interiorN++;interiorR+=grid.red[i];interiorG+=grid.green[i];interiorB+=grid.blue[i];
+   }
+   const fill=interiorN?interiorDiff/interiorN:0,appearance=interiorN<2?"unresolved":fill>=.55?"filled":fill<=.22?"hollow_or_outline":"mixed_or_unresolved";
+   const bodyColor=bodyN?{red:Math.round(bodyR/bodyN),green:Math.round(bodyG/bodyN),blue:Math.round(bodyB/bodyN)}:null;
+   const interiorColor=interiorN?{red:Math.round(interiorR/interiorN),green:Math.round(interiorG/interiorN),blue:Math.round(interiorB/interiorN)}:null;
+   const upper=detectWickExtension(grid,x0,x1,top.y,"upper",Math.min(80,top.y),14),lower=detectWickExtension(grid,x0,x1,bottomY,"lower",Math.min(80,grid.gridHeight-bottomY),14);
+   const topY=top.y-upper,lowerY=Math.min(grid.gridHeight,bottomY+lower),centerX=Math.floor((x0+x1-1)/2);
+   const full=bounds(x0,topY,x1,lowerY,grid,sourceWidth,sourceHeight),body=bounds(x0,top.y,x1,bottomY,grid,sourceWidth,sourceHeight);
+   const upperBounds=upper?bounds(centerX,topY,centerX+1,top.y,grid,sourceWidth,sourceHeight):null,lowerBounds=lower?bounds(centerX,bottomY,centerX+1,lowerY,grid,sourceWidth,sourceHeight):null;
+   const score=+(0.5*sideSupport+0.3*overlapRatio+0.2*widthRatio).toFixed(4);
+   raw.push({bodyBox:{x0,x1,y0:top.y,y1:bottomY},candidate:{value:"possible_candlestick_geometry",classification:"unconfirmed_candlestick_candidate",
+    status:"candidate_only",confidence:null,direction:null,directionStatus:"not_inferred_from_shape_or_color",bodyAppearance:appearance,bodyColor,interiorColor,
+    coordinates:{full,body,upperWick:upperBounds,lowerWick:lowerBounds},
+    geometryEvidence:{bodyWidthSamples:bodyWidth,bodyHeightSamples:height,upperWickSamples:upper,lowerWickSamples:lower,
+     leftSideSupport:+leftRatio.toFixed(3),rightSideSupport:+rightRatio.toFixed(3),topBottomAlignment:+overlapRatio.toFixed(3),
+     interiorFillRatio:+fill.toFixed(3),shapeScore:score,scoreMeaning:"geometric_evidence_not_probability"},
+    source:"full_frame_horizontal_edges_vertical_sides_and_wick_continuity",
+    note:"Свечной геометрический кандидат; требуется проверка на реальном размеченном изображении. Направление не выводится."}});
+  }
+ }
+ raw.sort((a,b)=>b.candidate.geometryEvidence.shapeScore-a.candidate.geometryEvidence.shapeScore);
+ const selected=[];for(const item of raw){if(selected.some(v=>rectIoU(v.bodyBox,item.bodyBox)>=.48))continue;selected.push(item);if(selected.length>=160)break;}
+ selected.sort((a,b)=>a.bodyBox.x0-b.bodyBox.x0||a.bodyBox.y0-b.bodyBox.y0);
+ const candidates=selected.map((item,index)=>{const c=item.candidate,body=c.coordinates.body.sourcePixels;return{
+  id:"candle-geometry-candidate-"+String(index+1).padStart(3,"0"),objectType:c.value,classification:c.classification,status:c.status,
+  confidence:c.confidence,direction:c.direction,directionStatus:c.directionStatus,bodyAppearance:c.bodyAppearance,bodyColor:c.bodyColor,interiorColor:c.interiorColor,
+  coordinates:c.coordinates,geometry:{...c.geometryEvidence,centerXSourcePixels:body.x+body.width/2,centerYSourcePixels:body.y+body.height/2},
+  source:c.source,note:c.note};});
+ return{status:candidates.length?"unconfirmed_candlestick_candidates_found":"no_candlestick_candidates_found",count:candidates.length,candidates,
+  method:"full_frame_rectangular_body_and_wick_geometry",searchScope:"entire_image",
+  limits:["candidates_are_not_confirmed_candles","visual_direction_is_not_inferred","no_ohlc_or_price_values_are_claimed",
+   "monochrome_and_hollow_body_support_is_geometry_based_and_requires_real_image_validation"],
+  note:"Объекты найдены по геометрии всего изображения. Это кандидаты тел свечей и возможных теней, а не подтверждённая семантика."};
+}
+
 function scanScreenshotScene(input){
  assertSceneRaster(input);
  const sw=positiveInt(input.sourceWidth)?input.sourceWidth:input.width,sh=positiveInt(input.sourceHeight)?input.sourceHeight:input.height;
  const maxSide=positiveInt(input.maxSampleSide)?Math.min(input.maxSampleSide,DEFAULT_MAX_SAMPLE_SIDE):DEFAULT_MAX_SAMPLE_SIDE;
  const grid=sample(input,maxSide),maps=tileMaps(grid,sw,sh),colors=colorComponents(grid,sw,sh),lines=lineCandidates(grid,sw,sh);
- const textRegions=textLikeRegions(maps[0],grid,sw,sh),relations=spatialRelations(colors.candidates.slice(0,36).concat(lines.candidates.slice(0,12),textRegions.slice(0,12))),flags=[];
+ const textRegions=textLikeRegions(maps[0],grid,sw,sh),candles=detectCandlestickGeometry(grid,sw,sh),relations=spatialRelations(colors.candidates.slice(0,36).concat(lines.candidates.slice(0,12),textRegions.slice(0,12),candles.candidates.slice(0,24).map(c=>({id:c.id,coordinates:c.coordinates.body})))),flags=[];
  if(Math.min(sw,sh)<480)flags.push("low_source_resolution_review");
  if(grid.standardDeviation<8)flags.push("very_low_luminance_variation");
  if(grid.chromaticDensity<.002)flags.push("few_chromatic_pixels_in_sample");
  if(grid.count<4096)flags.push("small_analysis_sample");
- return{schemaVersion:"0.2.0",scanner:"Super Vision Scanner",scannerVersion:"0.1.0",processingMode:"full_frame_multiscale_visual_scan",
+ return{schemaVersion:"0.3.0",scanner:"Super Vision Scanner",scannerVersion:"0.2.0",processingMode:"full_frame_multiscale_visual_scan",
   source:{analysisWidth:input.width,analysisHeight:input.height,sourceWidth:sw,sourceHeight:sh,
    sampling:{method:"uniform_full_frame_center_sampling",gridWidth:grid.gridWidth,gridHeight:grid.gridHeight,sampledPixelCount:grid.count,
     sampledFractionOfAnalysisRaster:+(grid.count/(input.width*input.height)).toFixed(4),fullFrameSpatialCoverage:true}},
@@ -168,10 +249,11 @@ function scanScreenshotScene(input){
   colorComponents:{status:colors.totalDetected?"unconfirmed_components_found":"no_chromatic_components_found",count:colors.totalDetected,
    returnedCount:colors.candidates.length,recordsTruncated:colors.recordsTruncated,candidates:colors.candidates},
   lineCandidates:lines,
+  candleCandidates:candles,
   textLikeRegions:{status:textRegions.length?"unconfirmed_regions_found":"no_text_like_regions_found",count:textRegions.length,
    candidates:textRegions,ocrStatus:"not_implemented",recognizedText:null},
   spatialRelations:{status:"geometric_candidate_relations_only",count:relations.length,relations},
-  semanticRecognition:{status:"not_implemented",chartRegion:null,candles:null,candleBodies:null,candleWicks:null,
+  semanticRecognition:{status:"partial_unconfirmed_geometry",chartRegion:null,candles:candles.candidates,candleBodies:null,candleWicks:null,
    priceScale:null,timeScale:null,indicatorIdentity:null,instrument:null,timeframe:null},
   ocr:{status:"not_implemented",recognizedText:null,textRegions:textRegions.map(x=>x.id)},
   tradingAnalysis:{status:"outside_scanner_scope",signals:null,direction:null,entryDecision:null}};

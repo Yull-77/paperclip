@@ -4,12 +4,14 @@ iPhone-first screenshot application with independent visual perception and separ
 
 ## Current development candidate
 
-- v0.6.0 — Super Vision Scanner foundation.
-- Branch: candidate/v0.6.0-super-vision-scanner-foundation.
-- Base: v0.5.6 at 142f2a463abff7eaa802ad5efa1300983c860331.
-- Local full-frame scan with 16/32/64-pixel tile maps, chromatic components, full-frame line candidates, text-like regions and geometric candidate relationships.
-- Observations remain visual candidates with coordinates and provenance. Unavailable semantic recognition is never invented.
-- OCR and confirmed recognition of candles, wicks, axes, indicators, labels, instrument and timeframe are still pending.
+- v0.6.1 — Super Vision Scanner candle-geometry recognition.
+- Branch: candidate/v0.6.1-candlestick-geometry-recognition.
+- Base: v0.6.0 at 99fa960f080d5b0d278e6d007c380c46876c4da8.
+- Scans the full screenshot and constructs multi-scale visual maps.
+- Adds full-frame geometric candidates for filled and hollow candlestick bodies, plus possible upper/lower wick extensions.
+- Candidate bodies include source-image coordinates, body appearance, sampled color, geometric support and provenance.
+- All candle findings remain unconfirmed candidates; no confidence probability or market direction is invented.
+- OCR, price/time scale reading, indicator identity, instrument and timeframe recognition remain pending.
 - The scanner does not produce market analysis or trade signals.
 
 ## Separate systems
@@ -18,7 +20,7 @@ Binary Indicator Lab and Интеллект700 remain independent analytical eng
 
 ## Verification status
 
-Five synthetic source checks passed in an isolated JavaScript V8 harness. The repository Node suite, Expo export, Snack publication, physical iPhone runtime and labelled real-chart validation remain pending. This candidate is not promoted to main.
+Nine source-level synthetic tests passed in an isolated JavaScript V8 harness. One synthetic 512 × 512 full scan completed in 487 ms in that harness; this is not an iPhone performance benchmark. Repository Node test suite, Expo export, Snack publication, physical iPhone runtime and labelled real-chart validation remain pending. This candidate is not promoted to main.
 
 ## Project rules
 

@@ -1,6 +1,6 @@
 {
   "name": "binary-intelligence-mobile",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
@@ -18,5 +18,5 @@
     "jpeg-js": "0.4.4",
     "base64-js": "1.5.1"
   },
-  "description": "Binary Intelligence v0.6.0 — full-frame Super Vision Scanner foundation."
+  "description": "Binary Intelligence v0.6.1 — full-frame candle body and wick geometry candidates."
 }

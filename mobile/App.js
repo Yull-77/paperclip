@@ -185,7 +185,7 @@ export default function App() {
             </Text>
           </View>
           <View style={styles.versionBadge}>
-            <Text style={styles.versionText}>v0.6.0</Text>
+            <Text style={styles.versionText}>v0.6.1</Text>
           </View>
         </View>
 
@@ -406,6 +406,7 @@ export default function App() {
             <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Пространственный охват</Text><Text style={styles.visionMetricValue}>100% кадра · выборочная сетка</Text></View>
             <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Образцы / сетка</Text><Text style={styles.visionMetricValue}>{sceneScan.source.sampling.sampledPixelCount} · {sceneScan.source.sampling.gridWidth} × {sceneScan.source.sampling.gridHeight}</Text></View>
             <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Цветовые компоненты</Text><Text style={styles.visionMetricValue}>{sceneScan.colorComponents.count}</Text></View>
+            <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Кандидаты геометрии свечей</Text><Text style={styles.visionMetricValue}>{sceneScan.candleCandidates.count}</Text></View>
             <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Линейные фрагменты</Text><Text style={styles.visionMetricValue}>H {sceneScan.lineCandidates.horizontalCount} · V {sceneScan.lineCandidates.verticalCount}</Text></View>
             <View style={styles.visionMetricRow}><Text style={styles.visionMetricLabel}>Текстоподобные области</Text><Text style={styles.visionMetricValue}>{sceneScan.textLikeRegions.count}</Text></View>
             <Text style={styles.visionSubheading}>Многоуровневая карта</Text>
@@ -421,6 +422,16 @@ export default function App() {
                 <Text style={styles.visionRegionTitle}>{item.colorFamily.toUpperCase()} · {item.shapeHint}</Text>
                 <Text style={styles.visionRegionText}>X {item.coordinates.sourcePixels.x}, Y {item.coordinates.sourcePixels.y} · {item.coordinates.sourcePixels.width} × {item.coordinates.sourcePixels.height} px · {item.pixelCount} образцов</Text>
                 <Text style={styles.visionRegionText}>RGB {item.meanColor.red}, {item.meanColor.green}, {item.meanColor.blue} · НЕ ПОДТВЕРЖДЕНО</Text>
+              </View>
+            ))}
+            <Text style={styles.visionSubheading}>Геометрия свечей — неподтверждённые кандидаты</Text>
+            {sceneScan.candleCandidates.candidates.slice(0, 8).map(item => (
+              <View key={item.id} style={styles.visionRegion}>
+                <Text style={styles.visionRegionTitle}>{item.bodyAppearance === "filled" ? "ЗАПОЛНЕННОЕ ТЕЛО" : item.bodyAppearance === "hollow_or_outline" ? "ПОЛОЕ / КОНТУРНОЕ ТЕЛО" : "ФОРМА НЕ ОПРЕДЕЛЕНА"} · НЕ ПОДТВЕРЖДЕНО</Text>
+                <Text style={styles.visionRegionText}>Тело: X {item.coordinates.body.sourcePixels.x}, Y {item.coordinates.body.sourcePixels.y} · {item.coordinates.body.sourcePixels.width} × {item.coordinates.body.sourcePixels.height} px</Text>
+                <Text style={styles.visionRegionText}>Полная форма: X {item.coordinates.full.sourcePixels.x}, Y {item.coordinates.full.sourcePixels.y} · {item.coordinates.full.sourcePixels.width} × {item.coordinates.full.sourcePixels.height} px</Text>
+                <Text style={styles.visionRegionText}>Верхняя тень: {item.geometry.upperWickSamples} образцов · нижняя: {item.geometry.lowerWickSamples} · RGB {item.bodyColor ? item.bodyColor.red + "/" + item.bodyColor.green + "/" + item.bodyColor.blue : "не определён"}</Text>
+                <Text style={styles.visionRegionText}>Направление не выводится · геометрический балл {item.geometry.shapeScore} (не вероятность)</Text>
               </View>
             ))}
             <Text style={styles.visionDisclaimer}>OCR пока не реализован: текст и цифры не прочитаны. Семантическое распознавание свечей, теней, шкал и индикаторов ещё не подключено. Все найденные формы остаются кандидатами.</Text>
@@ -475,7 +486,7 @@ export default function App() {
         </View>
 
         <Text style={styles.footer}>
-          Binary Intelligence · v0.6.0 · 26.12.2026
+          Binary Intelligence · v0.6.1 · 26.12.2026
         </Text>
       </ScrollView>
     </SafeAreaView>
