@@ -548,3 +548,17 @@ Verification at implementation:
 - Automated suite and Expo iOS export: pending.
 - Previous v0.4.9 Actions runs failed before runner allocation (runner_id=0; no steps/logs), so no test command result is available.
 - Physical iPhone and labelled-sample validation: pending.
+
+
+## 2026-12-26 — Expo Snack import handoff rule
+
+**Branch:** `candidate/v0.5.6-candle-line-interference-fix`  
+**Baseline:** v0.5.6 candidate; Snack import packaging tested from commit `3c4d8777745578b28f5f5c4d57a07052e44bddbc`.
+
+- Added a permanent project rule to `agents.md`: prefer a Snack editor URL built with the `files` query parameter and direct public `raw.githubusercontent.com` source URLs pinned to the exact candidate commit.
+- The link must include the candidate's actual Expo SDK and dependency versions; the encoded URL length must be checked before it is sent.
+- Do not use Snack's `@git` import URL as the default for this project after repeated Snack not-found responses.
+- Distinguish a generated editor/import URL from a confirmed import, saved Snack, published direct Snack URL, and physical-device verification.
+- This is a documentation-only rule update. No application code, package versions, source candidate, or `main` branch changed.
+- The `files`-query editor link has been supplied as the next test method, but successful import/save and Expo Go device verification are not yet confirmed.
+
